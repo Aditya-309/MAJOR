@@ -156,6 +156,12 @@ function RunInfo = GenerateProductionRun(Options)
         sensorsimulation.BuildSensorSimulation( ...
             NoisySensorTelemetry, SimulationConfig);
 
+    % Realize declared scenario SENSOR events in the streams (a genuine
+    % GPS outage must interrupt measurements - event metadata alone is
+    % never presented as a simulated event).
+    [RealisticSensorTelemetry, EventReport] = ...
+        ApplyScenarioSensorEvents(RealisticSensorTelemetry, Scenario);
+
     %% P3-compatible run result
 
     RunResult.RunID = RunContext.RunID;
@@ -197,6 +203,7 @@ function RunInfo = GenerateProductionRun(Options)
     GenerationConfig = BuildGenerationConfig(ProductionConfig, ...
         Scenario, Timeline, SensorConfig, NoiseConfig, ...
         SimulationConfig, Corruption, NoiseSeed, ExperimentLabel);
+    GenerationConfig.Scenario.AppliedSensorEvents = EventReport;
 
     MetadataPath = WriteRunMetadata( ...
         ProductionConfig, RunContext, RunResult, ValidationResult, ...
