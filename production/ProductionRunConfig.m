@@ -26,11 +26,11 @@ function Config = ProductionRunConfig(ScenarioSelector)
             'ScenarioSelector must be a finite integer scalar.');
     end
 
-    if ScenarioSelector < 1 || ScenarioSelector > 6
+    if ScenarioSelector < 1 || ScenarioSelector > 7
         error( ...
             'Production:ProductionRunConfig:InvalidScenarioSelector', ...
-            ['ScenarioSelector must be one of the six frozen Block 6 ' ...
-             'scenario selectors (1 through 6).']);
+            ['ScenarioSelector must be one of the seven Block 6 ' ...
+             'scenario selectors (1 through 7).']);
     end
 
 

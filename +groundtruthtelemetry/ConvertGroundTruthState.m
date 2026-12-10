@@ -1,5 +1,20 @@
-function GroundTruth = ConvertGroundTruthState(TelemetryFile)
+function [GroundTruth, RawExtras] = ConvertGroundTruthState(TelemetryFile)
 %CONVERTGROUNDTRUTHSTATE Convert raw JSBSim telemetry to canonical SI state.
+%
+%   [GroundTruth, RawExtras] = ConvertGroundTruthState(TelemetryFile)
+%
+%   RawExtras is an additive second output carrying optional raw columns
+%   used for termination detection (A5) and motion validation (A6):
+%
+%       RawExtras.Time_s
+%       RawExtras.AltitudeAGL_m        (from position/h-agl-ft)
+%       RawExtras.ElevatorCmd_norm
+%       RawExtras.AileronCmd_norm
+%       RawExtras.RudderCmd_norm
+%       RawExtras.ThrottleCmd_norm
+%
+%   RawExtras is empty when the raw telemetry predates the optional
+%   columns. The canonical GroundTruth schema is unchanged.
 
     %% Input Validation
 
@@ -397,5 +412,50 @@ function GroundTruth = ConvertGroundTruthState(TelemetryFile)
 
     GroundTruth.SourceFile = ...
         TelemetryFile;
+
+    %% Optional raw extras (additive; never affects GroundTruth)
+    %
+    % Optional columns are located by name and ignored when absent so
+    % that telemetry produced before the A5/A6 columns remain readable.
+
+    RawExtras = struct();
+
+    OptionalColumns = { ...
+        'position/h-agl-ft',        'AltitudeAGL_m',  0.3048; ...
+        'fcs/elevator-cmd-norm',    'ElevatorCmd_norm', 1; ...
+        'fcs/aileron-cmd-norm',     'AileronCmd_norm',  1; ...
+        'fcs/rudder-cmd-norm',      'RudderCmd_norm',   1; ...
+        'fcs/throttle-cmd-norm',    'ThrottleCmd_norm', 1};
+
+    RawExtras.Time_s = Time_s;
+
+    AllExtrasFound = true;
+
+    for OptionalIndex = 1:size(OptionalColumns, 1)
+
+        PropertyName = OptionalColumns{OptionalIndex, 1};
+        FieldName = OptionalColumns{OptionalIndex, 2};
+        Scale = OptionalColumns{OptionalIndex, 3};
+
+        ColumnIndex = find(strcmp(HeaderNames, PropertyName), 1);
+
+        if isempty(ColumnIndex)
+            ColumnIndex = find( ...
+                strcmp(HeaderNames, ['/fdm/jsbsim/' PropertyName]), 1);
+        end
+
+        if isempty(ColumnIndex)
+            AllExtrasFound = false;
+            continue
+        end
+
+        RawExtras.(FieldName) = ...
+            RawMatrix(:, ColumnIndex) .* Scale;
+
+    end
+
+    if ~AllExtrasFound
+        RawExtras = [];
+    end
 
 end

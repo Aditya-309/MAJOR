@@ -157,9 +157,11 @@ function Noise = GNSSNoiseModel(Time_s, Config)
     % A local stream prevents this function from modifying MATLAB's global
     % RNG state. A fixed seed therefore produces reproducible GNSS noise.
 
-    Stream = RandStream( ...
-        'mt19937ar', ...
-        'Seed', double(Seed));
+    % Independent per-axis streams (B1/B4): position N/E/D and velocity
+    % N/E/D each draw from their own derived stream so no channel or axis
+    % replays another's sequence.
+    PositionStreams = noisemodels.MakeAxisStreams(Seed, 'GNSS.Position', 3);
+    VelocityStreams = noisemodels.MakeAxisStreams(Seed, 'GNSS.Velocity', 3);
 
     N = numel(Time_s);
 
@@ -168,18 +170,18 @@ function Noise = GNSSNoiseModel(Time_s, Config)
     PositionNoise_m = zeros(N, 3);
 
     PositionNoise_m(:, 1) = ...
-        HorizontalSigma .* randn(Stream, N, 1);
+        HorizontalSigma .* randn(PositionStreams{1}, N, 1);
 
     PositionNoise_m(:, 2) = ...
-        HorizontalSigma .* randn(Stream, N, 1);
+        HorizontalSigma .* randn(PositionStreams{2}, N, 1);
 
     PositionNoise_m(:, 3) = ...
-        VerticalSigma .* randn(Stream, N, 1);
+        VerticalSigma .* randn(PositionStreams{3}, N, 1);
 
     %% Generate velocity noise
 
     VelocityNoise_mps = ...
-        VelocitySigma .* randn(Stream, N, 3);
+        VelocitySigma .* noisemodels.RandnAxes(VelocityStreams, N);
 
     %% Assemble output
 

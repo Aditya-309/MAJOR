@@ -1,12 +1,14 @@
 %% ================================================================
 % ASRTE — PRODUCTION RUN EXPERIMENT LAUNCHER
 %
-% Frozen project:
-%   Blocks 1–8
-%   Production P1–P9
+% Project (Blocks 1-8 corrected under Phases A/B/C):
+%   Blocks 1-8 + Production P1-P9
+%   Scenario 7 (SimulatedControlFailure) added in Phase A.
+%   Noise uses independent per-axis streams (Phase B) - the base seed
+%   below still drives full reproducibility.
 %
 % User controls:
-%   1. Scenario
+%   1. Scenario (1-7)
 %   2. Block 8 corruption: AUTO / MANUAL
 %   3. Noise seed
 %   4. Persistence
@@ -53,18 +55,19 @@ fprintf('  2 = ControlledClimb\n');
 fprintf('  3 = CoordinatedTurn\n');
 fprintf('  4 = CombinedManeuver\n');
 fprintf('  5 = WindDisturbance\n');
-fprintf('  6 = GPSOutageReference\n\n');
+fprintf('  6 = GPSOutageReference\n');
+fprintf('  7 = SimulatedControlFailure  (SIMULATED failure, not a crash model)\n\n');
 
-ScenarioSelector = input('Select scenario [1-6]: ');
+ScenarioSelector = input('Select scenario [1-7]: ');
 
 if isempty(ScenarioSelector) || ...
         ~isscalar(ScenarioSelector) || ...
         ~isfinite(ScenarioSelector) || ...
         ScenarioSelector ~= floor(ScenarioSelector) || ...
         ScenarioSelector < 1 || ...
-        ScenarioSelector > 6
+        ScenarioSelector > 7
 
-    error('Scenario must be an integer from 1 to 6.');
+    error('Scenario must be an integer from 1 to 7.');
 
 end
 
@@ -124,7 +127,8 @@ end
 
 fprintf('\nNOISE SEED\n');
 fprintf('Default frozen Block 5 seed = 20260801\n');
-fprintf('Press ENTER to use the default.\n\n');
+fprintf('Press ENTER to use the default.\n');
+fprintf('(The base seed drives independent per-axis streams.)\n\n');
 
 SeedInput = input('Enter noise seed: ');
 
@@ -196,6 +200,11 @@ fprintf('============================================================\n');
 
 fprintf('Scenario       : %s\n', Scenario.Name);
 fprintf('Scenario ID    : %g\n', Scenario.ID);
+
+if Scenario.ID == 7
+    fprintf('Note           : SIMULATED control-failure scenario\n');
+    fprintf('                 (not a validated real-world crash model)\n');
+end
 
 if ManualCorruption
 
@@ -276,7 +285,8 @@ Timeline = flightscenario.BuildScenarioTimeline(Scenario);
 
 GroundTruth = ...
     groundtruthtelemetry.BuildGroundTruthTelemetry( ...
-        Scenario, Timeline);
+        Scenario, ...
+        Timeline);
 
 if ~isfield(GroundTruth,'SourceFile') || ...
         ~isfile(GroundTruth.SourceFile)
@@ -319,6 +329,14 @@ for k = 1:numel(RequiredBlock7Files)
 
     end
 
+end
+
+% Phase A: for scenario 7 the canonical ground truth is truncated at the
+% simulated impact and GroundTruth.Termination records the event.
+if isfield(GroundTruth,'Termination') && GroundTruth.Termination.Occurred
+    fprintf('Termination    : %s (impact at %.2f s)\n', ...
+        GroundTruth.Termination.Reason, ...
+        GroundTruth.Termination.ImpactTime_s);
 end
 
 %% ---------------------------------------------------------------
@@ -533,6 +551,22 @@ fprintf('  Airspeed       : %.2f %%\n', ...
     SimulationConfig.Corruption.Airspeed);
 fprintf('  Magnetometer   : %.2f %%\n', ...
     SimulationConfig.Corruption.Magnetometer);
+
+% Phase A: record the simulated-failure event/termination for scenario 7.
+if isfield(GroundTruth,'Termination') && GroundTruth.Termination.Occurred
+    fprintf('\nFailure termination (scenario 7):\n');
+    fprintf('  Reason         : %s\n', GroundTruth.Termination.Reason);
+    fprintf('  Failure type   : %s\n', GroundTruth.Termination.FailureType);
+    fprintf('  Trigger time   : %.2f s\n', ...
+        GroundTruth.Termination.FailureTriggerTime_s);
+    fprintf('  Impact time    : %.2f s\n', ...
+        GroundTruth.Termination.ImpactTime_s);
+    fprintf('  Impact altitude: %.2f m\n', ...
+        GroundTruth.Termination.ImpactAltitude_m);
+    fprintf('  Samples removed: %d (post-impact)\n', ...
+        GroundTruth.Termination.TruncatedSamples);
+    fprintf('  NOTE: SIMULATED failure, not a validated crash model.\n');
+end
 
 fprintf('\nFinal status     : %s\n', ...
     RegistryEntry.Status);

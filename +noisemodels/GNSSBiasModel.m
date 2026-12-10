@@ -173,9 +173,7 @@ function Bias = GNSSBiasModel(Time_s, Config)
 
     %% Create local reproducible random stream
 
-    Stream = RandStream( ...
-        'mt19937ar', ...
-        'Seed', double(Seed));
+    Streams = noisemodels.MakeAxisStreams(Seed, 'GNSS.Bias', 3);
 
     N = numel(Time_s);
 
@@ -200,9 +198,9 @@ function Bias = GNSSBiasModel(Time_s, Config)
                 SigmaVertical * sqrt(1 - Phi^2);
 
             Innovation = [ ...
-                InnovationScaleHorizontal * randn(Stream, 1);
-                InnovationScaleHorizontal * randn(Stream, 1);
-                InnovationScaleVertical   * randn(Stream, 1)];
+                InnovationScaleHorizontal * randn(Streams{1}, 1);
+                InnovationScaleHorizontal * randn(Streams{2}, 1);
+                InnovationScaleVertical   * randn(Streams{3}, 1)];
 
             Bias_m(k, :) = ...
                 Phi .* Bias_m(k - 1, :) + Innovation.';

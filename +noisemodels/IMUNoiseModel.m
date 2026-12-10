@@ -161,9 +161,8 @@ function Noise = IMUNoiseModel(Time_s, Config)
 
     %% Create local reproducible random stream
 
-    Stream = RandStream( ...
-        'mt19937ar', ...
-        'Seed', double(Seed));
+    AccelStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Accel', 3);
+    GyroStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Gyro', 3);
 
     N = numel(Time_s);
 
@@ -187,10 +186,12 @@ function Noise = IMUNoiseModel(Time_s, Config)
                 GyroARW / sqrt(dt);
 
             AccelerometerNoise(k, :) = ...
-                DiscreteAccelSigma .* randn(Stream, 1, 3);
+                DiscreteAccelSigma .* ...
+                noisemodels.RandnAxes(AccelStreams, 1);
 
             GyroscopeNoise(k, :) = ...
-                DiscreteGyroSigma .* randn(Stream, 1, 3);
+                DiscreteGyroSigma .* ...
+                noisemodels.RandnAxes(GyroStreams, 1);
 
         end
 

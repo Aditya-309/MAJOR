@@ -45,20 +45,41 @@ function RunConfig = BuildJSBSimRun(Scenario, Timeline)
         mkdir(RunsRoot);
     end
 
-    if isfield(Scenario, 'ScenarioID') && ...
-            ~(isempty(Scenario.ScenarioID))
-        ScenarioID = string(Scenario.ScenarioID);
+    % Run identity: Scenario.Name / Scenario.ID (correction A4). The
+    % previous implementation looked up a nonexistent Scenario.ScenarioID
+    % field and silently fell back to one shared "Scenario" folder that
+    % every run overwrote.
+    if isfield(Scenario, 'Name') && ...
+            ~(isempty(Scenario.Name))
+        ScenarioName = string(Scenario.Name);
+    elseif isfield(Scenario, 'ID') && ...
+            ~(isempty(Scenario.ID))
+        ScenarioName = "Scenario_" + string(Scenario.ID);
     else
-        ScenarioID = "Scenario";
+        ScenarioName = "Scenario";
     end
 
-    ScenarioID = regexprep(ScenarioID, '[^\w\-]', '_');
+    ScenarioName = regexprep(ScenarioName, '[^\w\-]', '_');
 
-    RunDirectory = fullfile(RunsRoot, char(ScenarioID));
+    % Run-specific directory: scenario name plus a millisecond-precision
+    % creation stamp so consecutive executions never overwrite each
+    % other's generated artifacts.
+    RunStamp = char(datetime('now', ...
+        'Format', 'yyyyMMdd_HHmmss_SSS'));
 
-    if ~isfolder(RunDirectory)
-        mkdir(RunDirectory);
+    RunFolderName = sprintf('%s_%s', ScenarioName, RunStamp);
+
+    RunDirectory = fullfile(RunsRoot, RunFolderName);
+
+    if isfolder(RunDirectory)
+        error( ...
+            'Block7:BuildJSBSimRun:RunDirectoryCollision', ...
+            ['Run-specific directory already exists (rerun within the ' ...
+             'same millisecond): %s'], ...
+            RunDirectory);
     end
+
+    mkdir(RunDirectory);
 
     Duration_s = Time_s(end) - Time_s(1);
 
@@ -69,7 +90,9 @@ function RunConfig = BuildJSBSimRun(Scenario, Timeline)
     RunConfig.RunsRoot = RunsRoot;
     RunConfig.RunDirectory = RunDirectory;
 
-    RunConfig.ScenarioID = char(ScenarioID);
+    RunConfig.ScenarioID = char(ScenarioName);
+    RunConfig.ScenarioName = char(ScenarioName);
+    RunConfig.RunFolderName = RunFolderName;
 
     RunConfig.Aircraft = 'c172p';
 

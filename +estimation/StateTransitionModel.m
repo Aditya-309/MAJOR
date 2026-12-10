@@ -49,7 +49,8 @@ function xNext = StateTransitionModel(x, dt, Accel_mps2, Gyro_radps, ...
 %
 %   See also: StateTransitionJacobian, StateDefinition, MeasurementModel.
 
-    Definition = estimation.StateDefinition(numel(x) > 15);
+    Definition = estimation.StateDefinition( ...
+        numel(x) > 15, numel(x) > 18);
 
     if ~(isnumeric(x) && isreal(x) && ...
             isequal(size(x), [Definition.Count, 1]) && all(isfinite(x)))

@@ -105,12 +105,18 @@ function OutputFile = BuildJSBSimOutput(RunConfig)
     end
 
     %% Property List
+    %
+    % position/h-agl-ft and the fcs command channels are additional
+    % columns included for termination detection (A5) and motion
+    % validation (A6). The canonical conversion reads the original
+    % fourteen properties by name and ignores the rest.
 
     PropertyList = { ...
         'simulation/sim-time-sec'
         'position/lat-geod-deg'
         'position/long-gc-deg'
         'position/h-sl-ft'
+        'position/h-agl-ft'
         'velocities/u-fps'
         'velocities/v-fps'
         'velocities/w-fps'
@@ -121,6 +127,10 @@ function OutputFile = BuildJSBSimOutput(RunConfig)
         'attitude/theta-rad'
         'attitude/psi-rad'
         'atmosphere/rho-slugs_ft3'
+        'fcs/elevator-cmd-norm'
+        'fcs/aileron-cmd-norm'
+        'fcs/rudder-cmd-norm'
+        'fcs/throttle-cmd-norm'
         };
 
     %% Build XML

@@ -34,7 +34,8 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
 %
 %   See also: EvaluateAgainstGroundTruth, CompareEstimators.
 
-    Definition = estimation.StateDefinition(size(Estimate.State, 2) > 15);
+    Definition = estimation.StateDefinition( ...
+        size(Estimate.State, 2) > 15, size(Estimate.State, 2) > 18);
     Idx = Definition.Index;
 
     Steps = numel(Estimate.Time_s);

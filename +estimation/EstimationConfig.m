@@ -190,6 +190,13 @@ function Config = EstimationConfig(varargin)
     % 3 Gauss-Markov GNSS position-bias states (15 -> 18). Default FALSE
     % preserves the approved 15-state behavior exactly.
     Config.State.EnableGNSSBiasStates = false;
+    Config.State.EnableGNSSVelocityBiasStates = false;
+    % RC2: prior sigma of the GNSS velocity-bias states, per axis (m/s).
+    % Default = declared Block 8 fault envelope full scale / 3
+    % (SimulateGNSS MaximumFault = [5 5 2.5] m/s; 3-sigma covers the
+    % declared worst case). A declared fault-model parameter, never an
+    % observed error.
+    Config.State.GNSSVelocityBiasPriorSigma_mps = [5, 5, 2.5] / 3;
     Config.State.PitchWarning_deg = 85;
     Config.State.PitchHardStop_deg = 89;
 
@@ -287,6 +294,14 @@ function Config = EstimationConfig(varargin)
     Config.Smoothing = struct();
     Config.Smoothing.FullFlight = true;
     Config.Smoothing.MemoryLimit_MB = 4096;
+
+    % Experimental: reversible vertical-consistency consider correction.
+    % Default-OFF. When true, RunFilter applies the vertical-only consider
+    % parameter covariance floor (ProtectVerticalConsiderCovariance) and feeds
+    % it back through StateCovariance. The production default path (false) is
+    % unchanged. Diagnostic output records when it is active.
+    Config.Experimental = struct();
+    Config.Experimental.VerticalConsider = false;
 
     Config.Integrity = struct();
     Config.Integrity.Weights = struct( ...
@@ -390,6 +405,15 @@ function Config = EstimationConfig(varargin)
 
             case 'enablegroundtruthevaluation'
                 Config.Evaluation.EnableGroundTruthEvaluation = Value;
+
+            case 'enablegnssbiasstates'
+                Config.State.EnableGNSSBiasStates = Value;
+
+            case 'enablegnssvelocitybiasstates'
+                Config.State.EnableGNSSVelocityBiasStates = Value;
+
+            case 'gnssvelocitybiaspriorsigma_mps'
+                Config.State.GNSSVelocityBiasPriorSigma_mps = Value;
 
             case 'estimationroot'
                 Config.Output.EstimationRoot = Value;

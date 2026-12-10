@@ -145,17 +145,16 @@ function ScaleFactor = IMUScaleFactorModel(Time_s, Config)
              'finite, real, scalar, and nonnegative.']);
     end
 
-    Stream = RandStream( ...
-        'mt19937ar', ...
-        'Seed', double(Seed));
+    AccelStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Scale.Accel', 3);
+    GyroStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Scale.Gyro', 3);
 
     N = numel(Time_s);
 
     AccelScaleFactor = ...
-        AccelSigma .* randn(Stream, 1, 3);
+        AccelSigma .* noisemodels.RandnAxes(AccelStreams, 1);
 
     GyroScaleFactor = ...
-        GyroSigma .* randn(Stream, 1, 3);
+        GyroSigma .* noisemodels.RandnAxes(GyroStreams, 1);
 
     AccelScaleFactorTimeline = ...
         repmat(AccelScaleFactor, N, 1);

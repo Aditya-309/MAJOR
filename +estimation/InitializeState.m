@@ -97,7 +97,9 @@ function [x0, P0, InitInfo] = InitializeState(Data, Timeline, Config)
 
     Definition = estimation.StateDefinition( ...
         isfield(Config.State, 'EnableGNSSBiasStates') && ...
-        Config.State.EnableGNSSBiasStates);
+        Config.State.EnableGNSSBiasStates, ...
+        isfield(Config.State, 'EnableGNSSVelocityBiasStates') && ...
+        Config.State.EnableGNSSVelocityBiasStates);
     Warnings = {};
 
     Events = Timeline.Events;
@@ -732,11 +734,45 @@ function [x0, P0, InitInfo] = InitializeState(Data, Timeline, Config)
         P0(GSpan, PSpan) = -diag(BiasVar);
     end
 
+    % GNSS velocity-bias states (RC2 correction, 2026-12-10): the same
+    % honest-joint-prior treatment as the A1 position block above. The
+    % first velocity fix z_v = v + b_v + n initializes v, so the prior
+    % carries the exact joint moments:
+    %   P0(v)     = sigma_nv^2 + sigma_bv^2
+    %   P0(b_v)   = sigma_bv^2
+    %   P0(v,b_v) = -sigma_bv^2   (Cov(b + n, -b) = -Var(b))
+    % sigma_bv defaults to the DECLARED Block 8 fault envelope full
+    % scale / 3 (3-sigma covers the declared worst case of
+    % SimulateGNSS MaximumFault = [5 5 2.5] m/s) - a declared fault-
+    % model parameter, never an observed error. Overridable via
+    % Config.State.GNSSVelocityBiasPriorSigma_mps (old configs without
+    % the field use the documented default).
+    if Definition.EnableGNSSVelocityBiasStates
+        VSpan = Definition.Index.vN:Definition.Index.vD;
+        BVSpan = Definition.Index.bvn:Definition.Index.bvd;
+
+        if isfield(Config.State, 'GNSSVelocityBiasPriorSigma_mps') && ...
+                ~isempty(Config.State.GNSSVelocityBiasPriorSigma_mps)
+            VelBiasSigma = Config.State.GNSSVelocityBiasPriorSigma_mps(:);
+        else
+            VelBiasSigma = [5; 5; 2.5] / 3;
+        end
+
+        VelBiasVar = VelBiasSigma .^ 2;
+        P0(VSpan, VSpan) = diag(VelVar + VelBiasVar);
+        P0(BVSpan, BVSpan) = diag(VelBiasVar);
+        P0(VSpan, BVSpan) = -diag(VelBiasVar);
+        P0(BVSpan, VSpan) = -diag(VelBiasVar);
+    else
+        VelBiasSigma = [];
+    end
+
     %% Init info
 
     InitInfo = struct();
     InitInfo.LevelingJacobian = LevelingJ;
     InitInfo.AttBiasCrossCovariance = AttBiasCross;
+    InitInfo.GNSSVelocityBiasPriorSigma_mps = VelBiasSigma;
     % Reviewer finding F3: the initial propagation input. The documented
     % ZOH rule is "the most recent eligible IMU sample at or before the
     % interval start"; the first interval [t_init, first event] therefore

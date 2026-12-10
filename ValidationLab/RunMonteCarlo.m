@@ -1,13 +1,19 @@
 function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
-        Duration_s, ValRoot)
+        Duration_s, ValRoot, EnableGNSSVelocityBiasStates)
 %RUNMONTECARLO Seeded Monte-Carlo validation battery (change A2).
 %
 %   Summary = RUNMONTECARLO(ScenarioName, NSamples, Seed0, Duration_s,
-%   ValRoot) generates NSamples independent noise realizations
-%   (seeds Seed0+1 .. Seed0+NSamples), each through the full chain
-%       truth (B1) -> sensors -> preprocessing -> estimation (18-state)
+%   ValRoot, EnableGNSSVelocityBiasStates) generates NSamples
+%   independent noise realizations (seeds Seed0+1 .. Seed0+NSamples),
+%   each through the full chain
+%       truth (B1) -> sensors -> preprocessing -> estimation
 %   inside ValRoot, then computes trial-level NEES/NIS statistics and a
 %   reproducible seed manifest. Nothing touches the production project.
+%
+%   Estimator: 18-state (EnableGNSSBiasStates=true) by default; pass
+%   EnableGNSSVelocityBiasStates = true (final-cycle RC2) for the
+%   21-state fault-handling model. The optional 6th argument defaults to
+%   false, so existing calls are unchanged.
 %
 %   Statistical use: per-run NEES means across the trials are compared
 %   against the chi-square-derived distribution of run means (Bar-Shalom
@@ -29,6 +35,10 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
         ValRoot = 'C:\Users\lalit\OneDrive\Documents\Aditya Docs\ENGINEERING\MAJOR_ValidationLab';
     end
 
+    if nargin < 6 || isempty(EnableGNSSVelocityBiasStates)
+        EnableGNSSVelocityBiasStates = false;
+    end
+
     % Packages: frozen via ValRoot junctions, estimator from workspace.
     % A neutral working directory is mandatory: MATLAB searches pwd BEFORE
     % the path, so leaving cwd inside the real project root would shadow
@@ -45,6 +55,8 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
     PPCfg = preprocessing.PreprocessingConfig();
     EstCfg = estimation.EstimationConfig();
     EstCfg.State.EnableGNSSBiasStates = true;
+    EstCfg.State.EnableGNSSVelocityBiasStates = ...
+        logical(EnableGNSSVelocityBiasStates);
 
     % Results is derived from the Row template below so the two struct
     % schemas can never desynchronize (2026-11-23: the DoF field was

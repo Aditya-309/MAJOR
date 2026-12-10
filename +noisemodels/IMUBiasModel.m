@@ -199,19 +199,20 @@ end
 
     %% Local reproducible random stream
 
-    Stream = RandStream( ...
-        'mt19937ar', ...
-        'Seed', double(Seed));
+    AccelTurnOnStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Bias.AccelTurnOn', 3);
+    GyroTurnOnStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Bias.GyroTurnOn', 3);
+    AccelInRunStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Bias.AccelInRun', 3);
+    GyroInRunStreams = noisemodels.MakeAxisStreams(Seed, 'IMU.Bias.GyroInRun', 3);
 
     N = numel(Time_s);
 
     %% Generate constant turn-on biases
 
     AccelTurnOnBias = ...
-        AccelTurnOnSigma .* randn(Stream, 1, 3);
+        AccelTurnOnSigma .* noisemodels.RandnAxes(AccelTurnOnStreams, 1);
 
     GyroTurnOnBias = ...
-        GyroTurnOnSigma .* randn(Stream, 1, 3);
+        GyroTurnOnSigma .* noisemodels.RandnAxes(GyroTurnOnStreams, 1);
 
     %% Allocate in-run bias
 
@@ -234,7 +235,8 @@ end
                 AccelInRunSigma * sqrt(1 - PhiAccel^2);
 
             AccelInnovation = ...
-                AccelInnovationSigma .* randn(Stream, 1, 3);
+                AccelInnovationSigma .* ...
+                noisemodels.RandnAxes(AccelInRunStreams, 1);
 
             AccelInRunBias(k, :) = ...
                 PhiAccel .* AccelInRunBias(k - 1, :) + ...
@@ -248,7 +250,8 @@ end
                 GyroInRunSigma * sqrt(1 - PhiGyro^2);
 
             GyroInnovation = ...
-                GyroInnovationSigma .* randn(Stream, 1, 3);
+                GyroInnovationSigma .* ...
+                noisemodels.RandnAxes(GyroInRunStreams, 1);
 
             GyroInRunBias(k, :) = ...
                 PhiGyro .* GyroInRunBias(k - 1, :) + ...

@@ -2,7 +2,8 @@ function OutputPath = WriteRunMetadata( ...
     ProductionConfig, ...
     RunContext, ...
     RunResult, ...
-    ValidationResult)
+    ValidationResult, ...
+    GenerationConfig)
 % WriteRunMetadata
 %
 % Production persistence layer for run-level metadata.
@@ -12,6 +13,18 @@ function OutputPath = WriteRunMetadata( ...
 %   RunContext       - Production working-run context
 %   RunResult        - Executed production result
 %   ValidationResult - Passed production validation result
+%   GenerationConfig - OPTIONAL provenance record (FINAL_CYCLE
+%                      2026-12-10, directive section 6). When supplied,
+%                      the run metadata gains a GenerationConfig section
+%                      carrying the ACTUAL generation configuration:
+%                      per-sensor corruption severity, fault-envelope
+%                      parameters and units, fault type/enable state, RNG
+%                      seed and stream configuration, scenario identity
+%                      and configuration, sample rates and timing,
+%                      sensor-model revisions, generation timestamp and
+%                      software versions. Four-input calls produce the
+%                      exact legacy schema (backward compatible);
+%                      historical metadata is never rewritten.
 %
 % Output:
 %   OutputPath       - Full path to RunMetadata.json
@@ -25,9 +38,9 @@ function OutputPath = WriteRunMetadata( ...
 
 %% Validate input count
 
-if nargin ~= 4
+if nargin < 4 || nargin > 5
     error('WriteRunMetadata:InputCount', ...
-        'Exactly four inputs are required.');
+        'Four inputs are required; an optional fifth is GenerationConfig.');
 end
 
 %% Validate ProductionConfig
@@ -302,6 +315,34 @@ Metadata.Telemetry.AirDataSampleCount = ...
     RunResult.IdealSensorTelemetry.AirData.SampleCount;
 Metadata.Telemetry.MagnetometerSampleCount = ...
     RunResult.IdealSensorTelemetry.Magnetometer.SampleCount;
+
+%% Optional generation-configuration record (provenance, directive 6)
+
+if nargin >= 5 && ~isempty(GenerationConfig)
+
+    if ~isstruct(GenerationConfig)
+        error('WriteRunMetadata:InvalidGenerationConfig', ...
+            'GenerationConfig must be a structure when supplied.');
+    end
+
+    RequiredGenerationFields = { ...
+        'Launcher', 'Corruption', 'Envelope', 'RNG', 'Scenario', ...
+        'Timing', 'Revisions', 'GeneratedAt', 'Software'};
+
+    for k = 1:numel(RequiredGenerationFields)
+
+        if ~isfield(GenerationConfig, RequiredGenerationFields{k})
+            error( ...
+                'WriteRunMetadata:MissingGenerationField', ...
+                'GenerationConfig is missing required field "%s".', ...
+                RequiredGenerationFields{k});
+        end
+
+    end
+
+    Metadata.GenerationConfig = GenerationConfig;
+
+end
 
 %% Output path
 

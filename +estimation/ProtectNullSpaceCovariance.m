@@ -97,6 +97,13 @@ function P = ProtectNullSpaceCovariance(P, P0, Definition, tElapsed_s)
         Pairs(end + 1, :) = {Idx.pN:Idx.pD, Idx.bgn:Idx.bgd};
     end
 
+    % RC2: the GNSS velocity-bias pair z_v = v + b_v observes only the
+    % sum, same structure as the position pair above; static-growth
+    % treatment is identical.
+    if isfield(Idx, 'bvn')
+        Pairs(end + 1, :) = {Idx.vN:Idx.vD, Idx.bvn:Idx.bvd};
+    end
+
     for p = 1:size(Pairs, 1)
         Xs = Pairs{p, 1};
         Bs = Pairs{p, 2};

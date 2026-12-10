@@ -133,14 +133,12 @@ function Noise = MagnetometerNoiseModel(Time_s, Config)
              'finite, real, nonnegative scalar.']);
     end
 
-    Stream = RandStream( ...
-        'mt19937ar', ...
-        'Seed', double(Seed));
+    Streams = noisemodels.MakeAxisStreams(Seed, 'Magnetometer', 3);
 
     N = numel(Time_s);
 
     MagnetometerNoise = ...
-        Sigma .* randn(Stream, N, 3);
+        Sigma .* noisemodels.RandnAxes(Streams, N);
 
     Noise = struct();
 

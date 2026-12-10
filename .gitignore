@@ -1,0 +1,21 @@
+# Generated outputs and scratch - regenerable, not source (pipeline
+# cleanliness, final stabilization 2026-12-10). Tracked files inside
+# these areas remain tracked; nothing on disk is deleted by this file.
+
+# JSBSim generation scratch (run-specific dirs, rewritten every run)
++groundtruthtelemetry/Runs/
+
+# Production data areas (registered runs and their outputs)
+production/Runs/
+production/WorkingRuns/
+production/Preprocessed/
+production/Estimation/
+
+# Evidence, logs and packages (historical evidence preserved on disk)
+MAJOR_IntegrationTests/Evidence/
+MAJOR_IntegrationTests/*.zip
+*.log
+
+# MATLAB session litter
+*.asv
+*.m~

@@ -180,13 +180,14 @@ function NoiseModels = BuildNoiseModels(Config)
 end
 
 function Q = buildQ(x, dt, QcDiag, GNSSBiasVar, GNSSBiasTau)
-    Definition = estimation.StateDefinition(numel(x) > 15);
+    Definition = estimation.StateDefinition( ...
+        numel(x) > 15, numel(x) > 18);
     Idx = Definition.Index;
 
     eta = x(Idx.roll:Idx.yaw);
     K = estimation.AttitudeKinematics(eta(1), eta(2), eta(3));
 
-    G = zeros(15, 12);
+    G = zeros(Definition.Count, 12);
     G(Idx.vN:Idx.vD, 1:3) = K.Cbn;
     G(Idx.roll:Idx.yaw, 4:6) = K.T;
     G(Idx.bax:Idx.baz, 7:9) = eye(3);

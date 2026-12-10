@@ -19,7 +19,8 @@ function Filter = CreateUKF(x0, P0, Config, NoiseModels, MaxSmoothingSteps)
 %
 %   See also: CreateEKF, RunFilter, BuildNoiseModels.
 
-    Definition = estimation.StateDefinition(numel(x0) > 15);
+    Definition = estimation.StateDefinition( ...
+        numel(x0) > 15, numel(x0) > 18);
 
     if ~(isnumeric(x0) && isequal(size(x0), [Definition.Count, 1]))
 

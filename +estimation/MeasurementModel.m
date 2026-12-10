@@ -30,7 +30,8 @@ function [zPredicted, Extra] = MeasurementModel(x, Type, Params)
 %   See also: MeasurementJacobian, StateTransitionModel,
 %   MagneticReferenceNED.
 
-    Definition = estimation.StateDefinition(numel(x) > 15);
+    Definition = estimation.StateDefinition( ...
+        numel(x) > 15, numel(x) > 18);
 
     if ~(isnumeric(x) && isreal(x) && ...
             isequal(size(x), [Definition.Count, 1]) && all(isfinite(x)))
@@ -69,6 +70,14 @@ function [zPredicted, Extra] = MeasurementModel(x, Type, Params)
         case 'GNSSVelocity'
 
             zPredicted = x(Idx.vN:Idx.vD);
+
+            % RC2 correction: the GNSS velocity measurement carries the
+            % velocity bias state when those states are enabled (the
+            % same convention as the A1 position bias above:
+            % z = v + b_v, matching realistic = ideal + bias + noise).
+            if Definition.EnableGNSSVelocityBiasStates
+                zPredicted = zPredicted + x(Idx.bvn:Idx.bvd);
+            end
 
         case 'MagneticField'
 

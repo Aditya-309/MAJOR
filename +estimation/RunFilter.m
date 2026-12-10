@@ -60,7 +60,9 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
 
     Definition = estimation.StateDefinition( ...
         isfield(Config.State, 'EnableGNSSBiasStates') && ...
-        Config.State.EnableGNSSBiasStates);
+        Config.State.EnableGNSSBiasStates, ...
+        isfield(Config.State, 'EnableGNSSVelocityBiasStates') && ...
+        Config.State.EnableGNSSVelocityBiasStates);
     Events = Timeline.Events;
     Codes = Timeline.EventCodes;
 
@@ -101,6 +103,45 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
             Config.MeasurementPolicy.Gate.Probability, 3);
     else
         GateThreshold = Inf;
+    end
+
+    %% Optional vertical-channel trace (default OFF; read-only diagnostics)
+    %
+    %   Config.Debug.TraceFile (opt-in) enables a per-event CSV trace of
+    %   the state/covariance around every predict and correct so the
+    %   position increment identity can be verified step by step:
+    %       position change = prediction contribution
+    %                       + measurement-update contribution
+    %   The trace ONLY READS state and covariance; it never modifies the
+    %   recursion. When the field is absent the code path is untouched.
+    %   Each filter writes its own file (the label is inserted before the
+    %   extension) so EKF and UKF traces never interleave.
+    TraceFid = -1;
+
+    if isfield(Config, 'Debug') && isfield(Config.Debug, 'TraceFile') && ...
+            ~isempty(Config.Debug.TraceFile)
+
+        [TraceDir, TraceStem, TraceExt] = fileparts( ...
+            char(Config.Debug.TraceFile));
+        TracePath = fullfile(TraceDir, ...
+            [TraceStem '_' FilterLabel TraceExt]);
+        TraceFid = fopen(TracePath, 'w');
+
+        if TraceFid < 0
+
+            error( ...
+                'Estimation:RunFilter:TraceFileOpenFailed', ...
+                'Could not open trace file "%s" for writing.', TracePath);
+
+        end
+
+        fprintf(TraceFid, ['Time_s,Type,Phase,dt_s,' ...
+            'pN_m,pE_m,pD_m,vN_mps,vE_mps,vD_mps,' ...
+            'P_pD,P_vD,P_pDvD,' ...
+            'z1,z2,z3,innov1,innov2,innov3,S1,S2,S3,' ...
+            'K_pD_z1,K_pD_z2,K_pD_z3,K_vD_z1,K_vD_z2,K_vD_z3,' ...
+            'Outcome\n']);
+
     end
 
     %% Preallocate recording (upper bounds)
@@ -288,10 +329,16 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                         DegradedEventRecorded = false;
                     end
 
+                    writeTraceRow(TraceFid, t_e, Events.Type(k), ...
+                        'PrePredict', dt, Filter.State, ...
+                        Filter.StateCovariance, [], [], [], [], '');
                     Filter.ProcessNoise = ...
                         NoiseModels.QHandle(Filter.State, dt);
                     predict(Filter, dt, AccelHeld, GyroHeld);
                     PredictCount = PredictCount + 1;
+                    writeTraceRow(TraceFid, t_e, Events.Type(k), ...
+                        'PostPredict', dt, Filter.State, ...
+                        Filter.StateCovariance, [], [], [], [], '');
 
                 % Pitch-singularity policy on the propagated attitude.
                 pitch_deg = rad2deg(Filter.State(Definition.Index.pitch));
@@ -456,6 +503,17 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
 
                     else
 
+                        if TraceFid > 0
+                            TraceH = Binding.Jacobian(Filter.State);
+                            TraceP = Filter.StateCovariance;
+                            TraceK = TraceP * TraceH' / ...
+                                (TraceH * TraceP * TraceH' + ...
+                                Filter.MeasurementNoise);
+                            writeTraceRow(TraceFid, t_e, Events.Type(k), ...
+                                'PreCorrect', dt, Filter.State, TraceP, ...
+                                z, Innovation, diag(S), TraceK, Outcome);
+                        end
+
                         StateBefore = Filter.State;
                         TraceBefore = trace(Filter.StateCovariance);
                         correct(Filter, z);
@@ -466,6 +524,13 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                         U.TraceChange(UpdateCount) = ...
                             TraceBefore - trace(Filter.StateCovariance);
                         Outcome = 'Applied';
+
+                        if TraceFid > 0
+                            writeTraceRow(TraceFid, t_e, Events.Type(k), ...
+                                'PostCorrect', dt, Filter.State, ...
+                                Filter.StateCovariance, ...
+                                z, Innovation, diag(S), TraceK, Outcome);
+                        end
 
                     end
 
@@ -520,6 +585,24 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
             PRec = estimation.ProtectNullSpaceCovariance( ...
                 Filter.StateCovariance, ProtectionP0, Definition, ...
                 t_e - t_init);
+
+            % EXTERNAL experimental (default-OFF): vertical-only consider
+            % parameter feedback. When EstimationConfig.Experimental.VerticalConsider
+            % is true, the vertical (pD,baz) split variance is held at its
+            % no-information prior and fed back through StateCovariance so the
+            % vertical Kalman gain stays honest (fixes the vertical drift to
+            % clean GNSS). The production default (false) is bit-identical to
+            % the working baseline; only the vertical block is touched, never
+            % horizontal. See ProtectVerticalConsiderCovariance.
+            if isfield(Config, 'Experimental') && ...
+                    isfield(Config.Experimental, 'VerticalConsider') && ...
+                    Config.Experimental.VerticalConsider
+                Filter.StateCovariance = ...
+                    estimation.ProtectVerticalConsiderCovariance( ...
+                        Filter.StateCovariance, ProtectionP0, Definition, ...
+                        t_e - t_init);
+            end
+
             StepCount = StepCount + 1;
             Time_s(StepCount) = t_e;
             State(StepCount, :) = Filter.State';
@@ -586,6 +669,10 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
         'HardStopped', HardStopped, ...
         'WarningsPitch', WarnedPitch);
 
+    if TraceFid > 0
+        fclose(TraceFid);
+    end
+
 end
 
 %% Local helpers
@@ -633,4 +720,56 @@ function Meas = fixedFieldMeas(State, MagParams, Anchor, Idx)
         Lat, Lon, Alt, MagParams.ModelYear);
 
     Meas = @(x) estimation.MeasurementModel(x, 'MagneticField', MP);
+end
+
+function writeTraceRow(Fid, Time_s, TypeCode, Phase, dt, State, P, ...
+        z, Innovation, SDiag, K, Outcome)
+%WRITETRACEROW Append one row to the optional vertical-channel trace CSV.
+%
+%   Read-only instrumentation: the row is formatted from values the
+%   recursion already holds; the estimation state is never modified.
+%   Columns: Time_s, Type, Phase, dt_s, pN, pE, pD, vN, vE, vD,
+%   P_pD, P_vD, P_pDvD, z1..3, innov1..3, S1..3, K_pD_z1..3,
+%   K_vD_z1..3, Outcome. Empty arguments are written as NaN.
+
+    if Fid < 0
+        return
+    end
+
+    Blank = nan(1, 3);
+
+    if isempty(z)
+        z = Blank;
+    else
+        z = z(:)';
+    end
+
+    if isempty(Innovation)
+        Innovation = Blank;
+    else
+        Innovation = Innovation(:)';
+    end
+
+    if isempty(SDiag)
+        SDiag = Blank;
+    else
+        SDiag = SDiag(:)';
+    end
+
+    if isempty(K)
+        K = nan(6, 3);
+    end
+
+    fprintf(Fid, ['%.6f,%d,%s,%.9g,', ...
+        '%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,', ...
+        '%.9g,%.9g,%.9g,', ...
+        '%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,', ...
+        '%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%s\n'], ...
+        Time_s, TypeCode, Phase, dt, ...
+        State(1), State(2), State(3), State(4), State(5), State(6), ...
+        P(3, 3), P(6, 6), P(3, 6), ...
+        z(1), z(2), z(3), ...
+        Innovation(1), Innovation(2), Innovation(3), ...
+        SDiag(1), SDiag(2), SDiag(3), ...
+        K(3, 1), K(3, 2), K(3, 3), K(6, 1), K(6, 2), K(6, 3), Outcome);
 end

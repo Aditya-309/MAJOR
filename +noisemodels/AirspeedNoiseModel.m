@@ -126,7 +126,7 @@ function Noise = AirspeedNoiseModel(Time_s, Config)
 
     Stream = RandStream( ...
         'mt19937ar', ...
-        'Seed', double(Seed));
+        'Seed', noisemodels.DeriveStreamSeed(Seed, 'Airspeed', 1));
 
     N = numel(Time_s);
 

@@ -28,7 +28,8 @@ function H = MeasurementJacobian(x, Type, Params)
 %   See also: MeasurementModel, StateTransitionJacobian,
 %   AttitudeKinematics.
 
-    Definition = estimation.StateDefinition(numel(x) > 15);
+    Definition = estimation.StateDefinition( ...
+        numel(x) > 15, numel(x) > 18);
 
     if ~(isnumeric(x) && isreal(x) && ...
             isequal(size(x), [Definition.Count, 1]) && all(isfinite(x)))
@@ -65,6 +66,11 @@ function H = MeasurementJacobian(x, Type, Params)
         case 'GNSSVelocity'
 
             H(:, Idx.vN:Idx.vD) = eye(3);
+
+            % RC2 correction: dh/d(b_v) = I for the velocity-bias states.
+            if Definition.EnableGNSSVelocityBiasStates
+                H(:, Idx.bvn:Idx.bvd) = eye(3);
+            end
 
         case 'MagneticField'
 
