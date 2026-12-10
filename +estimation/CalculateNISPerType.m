@@ -10,38 +10,39 @@ function NISPerType = CalculateNISPerType(Innovations)
 %       Type 3 = GNSSVelocity   (3-axis velocity)
 %       Type 4 = MagneticField  (3-axis body field)
 %
-%   Per type the record carries:
-%       .TypeName, .TypeCode         - identification
-%       .UpdateCount                 - all recorded updates (N_raw)
-%       .AppliedCount                - updates actually applied
-%       .NISMean/.NISMedian/.NISStd  - NIS distribution (applied)
-%       .InnovationMean/.InnovationStd - per-axis innovation statistics
-%       .DoF                         - 3 (each update is 3-dimensional)
-%       .ExpectedNIS                 - DoF
-%       .EffectiveSamples            - N_eff from the integrated
-%                                      autocorrelation of the NIS series
-%       .CIRawN                      - [lo hi] 95% band on the mean using
-%                                      the raw count N_raw
-%       .CIEffectiveN                - [lo hi] 95% band on the mean using
-%                                      N_eff (time-correlated updates)
-%       .Verdict                     - 'Consistent' (inside the N_eff
-%                                      band), 'Marginal' (inside the raw-N
-%                                      band but outside the N_eff band),
-%                                      'Inconsistent' (outside both)
-%
-%   Statistics basis: for a 3-dimensional innovation the NIS has a
-%   chi-square(3) distribution with mean 3 and variance 2*3 = 6, so the
-%   mean of N independent samples has standard deviation
-%   sqrt(6/N) = sqrt(2*DoF/N). The raw-N band is
-%   DoF +/- 2*sqrt(2*DoF/N_raw). The SAME formula with N_eff replaces N
-%   because sequential filter updates are time-correlated: N_eff is the
-%   integrated-autocorrelation effective sample size of the NIS series
-%   (Geyer initial-positive-sequence truncation). Both bands are
-%   reported; the verdict is never based on the raw-N band alone.
+%   Statistical basis (audit A2):
+%       * Every recorded NIS is a PRE-GATE value (computed before the
+%         gate decision), so the unconditional chi-square reference
+%         applies to ALL eligible measurements with a recorded residual.
+%       * The primary statistics (Entry.NISMean, Entry.Verdict) use the
+%         UNCONDITIONAL pre-gate population (Applied + Gated +
+%         DiagnosticOnly). The Applied-only population is gate-truncated
+%         and is reported SEPARATELY as Entry.AppliedConditional, never
+%         compared against an unconditional chi-square distribution.
+%       * Confidence intervals for the mean use the EXACT chi-square
+%         interval of the sum: for N independent samples the sum of the
+%         NIS values is chi2(DoF*N), so the 95% interval of the mean is
+%         [chi2inv(0.025, DoF*N), chi2inv(0.975, DoF*N)] / N. N_eff
+%         (integrated autocorrelation, Geyer truncation) is an
+%         explicitly labelled approximation used because sequential
+%         filter updates are time-correlated; the raw-N interval
+%         (independence assumption) is reported alongside for reference.
+%       * The verdict is a reachable three-level ladder on the two-sided
+%         exact p-value of the observed sum (catches BOTH excessively
+%         high and excessively low NIS):
+%             'Consistent'          p >= 0.05
+%             'Marginal'            0.001 <= p < 0.05
+%             'Inconsistent'        p < 0.001
+%             'InsufficientSamples' fewer than 5 recorded values
+%       * Whitened innovations w = S^(-1/2) v are reported per type
+%         (mean, covariance, lag-1 autocorrelation) when the full
+%         innovation covariance S is available in the records.
+%       * Innovation covariance conditioning (min rcond) and NIS
+%         nonnegativity flags are surfaced, never hidden.
 %
 %   INTERNAL function. Not part of the public Block 10 API.
 %
-%   See also: RunFilter, CalculateSensorContribution, ChiSquareQuantile.
+%   See also: RunFilter, CalculateEstimationMetrics, ChiSquareQuantile.
 
     if ~(isstruct(Innovations) && isscalar(Innovations) && ...
             isfield(Innovations, 'Type') && isfield(Innovations, 'NIS') && ...
@@ -58,16 +59,27 @@ function NISPerType = CalculateNISPerType(Innovations)
     DoF = 3;
     TypeCodes = [2, 3, 4];
     TypeNames = {'GNSSPosition', 'GNSSVelocity', 'MagneticField'};
+    MinSamples = 5;
 
     TypeAll = Innovations.Type(:);
     NISAll = Innovations.NIS(:);
     OutcomeAll = Innovations.Outcome(:);
     InnovationAll = Innovations.Innovation;
 
+    HasSFull = isfield(Innovations, 'SFull') && ...
+        size(Innovations.SFull, 1) == numel(TypeAll);
+    HasRCond = isfield(Innovations, 'SRCond');
+    HasNegFlag = isfield(Innovations, 'NISNegativeFlag');
+
+    if HasSFull
+        SFullAll = Innovations.SFull;
+    else
+        SFullAll = [];
+    end
+
     NISPerType = struct();
 
     for Index = 1:numel(TypeCodes)
-
         Code = TypeCodes(Index);
         Entry = struct();
         Entry.TypeName = TypeNames{Index};
@@ -78,57 +90,148 @@ function NISPerType = CalculateNISPerType(Innovations)
         Rows = find(TypeAll == Code);
         Entry.UpdateCount = numel(Rows);
 
-        if isempty(Rows)
-            Entry.AppliedCount = 0;
+        % A2.2: explicit per-category counts (never one folded count).
+        Counts = struct( ...
+            'Applied', sum(strcmp(OutcomeAll(Rows), 'Applied')), ...
+            'Gated', sum(strcmp(OutcomeAll(Rows), 'Gated')), ...
+            'DiagnosticOnly', sum(strcmp( ...
+            OutcomeAll(Rows), 'DiagnosticOnly')), ...
+            'InvalidState', sum(strcmp( ...
+            OutcomeAll(Rows), 'InvalidState')), ...
+            'Unavailable', sum(startsWith( ...
+            OutcomeAll(Rows), 'Ineligible_')));
+        Entry.Counts = Counts;
+        Entry.AppliedCount = Counts.Applied;
+
+        if HasRCond && ~isempty(Rows)
+            Cond = Innovations.SRCond(Rows);
+            Entry.SRCondMin = min(Cond, [], 'omitnan');
+        end
+
+        if HasNegFlag && ~isempty(Rows)
+            Entry.NISNegativeCount = sum( ...
+                Innovations.NISNegativeFlag(Rows));
+        end
+
+        % Unconditional (pre-gate) population: every eligible
+        % measurement with a recorded residual.
+        Eligible = Rows(strcmp(OutcomeAll(Rows), 'Applied') | ...
+            strcmp(OutcomeAll(Rows), 'Gated') | ...
+            strcmp(OutcomeAll(Rows), 'DiagnosticOnly'));
+        NISPre = NISAll(Eligible);
+        FinitePre = isfinite(NISPre);
+        Eligible = Eligible(FinitePre);
+        NISPre = NISPre(FinitePre);
+        Entry.PreGateCount = numel(NISPre);
+
+        % Gate-conditioned (Applied-only) population, kept separate
+        % (A2.3: never compared against an unconditional chi-square).
+        AppliedRows = Rows(strcmp(OutcomeAll(Rows), 'Applied'));
+        NISApp = NISAll(AppliedRows);
+        NISApp = NISApp(isfinite(NISApp));
+        Entry.AppliedConditional = struct( ...
+            'Label', ['Gate-conditioned (Applied-only) sample: ', ...
+            'truncated by the innovation gate; NOT comparable to an ', ...
+            'unconditional chi-square distribution.'], ...
+            'Count', numel(NISApp), ...
+            'NISMean', meanOrNaN(NISApp), ...
+            'NISMedian', medianOrNaN(NISApp));
+
+        if isempty(NISPre)
+            Entry.PreGate = struct('Status', 'NoRecordedResiduals');
+            Entry.NISMean = NaN;
+            Entry.NISMedian = NaN;
+            Entry.NISStd = NaN;
+            Entry.Verdict = 'NoRecordedResiduals';
+            Entry.EffectiveSamples = 0;
+            Entry.CIRawN = [NaN, NaN];
+            Entry.CIEffectiveN = [NaN, NaN];
+            Entry.Whitened = struct('Status', 'NotAvailable');
             NISPerType.(TypeNames{Index}) = Entry;
             continue
         end
 
-        Applied = Rows(strcmp(OutcomeAll(Rows), 'Applied'));
-        Entry.AppliedCount = numel(Applied);
+        % Primary unconditional statistics (A2.3).
+        Entry.NISMean = mean(NISPre);
+        Entry.NISMedian = median(NISPre);
+        Entry.NISStd = std(NISPre);
 
-        % Applied-only statistics: gated/skipped updates never moved the
-        % state and are excluded from the consistency statistics (their
-        % counts remain visible in UpdateCount).
-        NIS = NISAll(Applied);
-        Finite = isfinite(NIS);
-        NIS = NIS(Finite);
-
-        if isempty(NIS)
-            Entry.AppliedCount = 0;
-            NISPerType.(TypeNames{Index}) = Entry;
-            continue
-        end
-
-        Entry.NISMean = mean(NIS);
-        Entry.NISMedian = median(NIS);
-        Entry.NISStd = std(NIS);
-
-        Innov = InnovationAll(Applied, :);
-        Innov = Innov(Finite, :);
+        Innov = InnovationAll(Eligible, :);
         Entry.InnovationMean = mean(Innov, 1);
         Entry.InnovationStd = std(Innov, 0, 1);
 
-        NRaw = numel(NIS);
-        NEff = effectiveSampleSize(NIS);
+        NRaw = numel(NISPre);
+        NEff = effectiveSampleSize(NISPre);
         Entry.EffectiveSamples = NEff;
 
-        HalfWidthRaw = 2 * sqrt(2 * DoF / NRaw);
-        HalfWidthEff = 2 * sqrt(2 * DoF / NEff);
-        Entry.CIRawN = [DoF - HalfWidthRaw, DoF + HalfWidthRaw];
-        Entry.CIEffectiveN = [DoF - HalfWidthEff, DoF + HalfWidthEff];
+        % Exact chi-square intervals for the mean (A2.6). Raw-N assumes
+        % independence; effective-N is the labelled time-series
+        % approximation. Both two-sided 95%.
+        Entry.CIRawN = exactMeanCI(DoF, NRaw);
+        Entry.CIEffectiveN = exactMeanCI(DoF, NEff);
 
-        InEff = Entry.NISMean >= Entry.CIEffectiveN(1) && ...
-            Entry.NISMean <= Entry.CIEffectiveN(2);
-        InRaw = Entry.NISMean >= Entry.CIRawN(1) && ...
-            Entry.NISMean <= Entry.CIRawN(2);
+        % Reachable verdict ladder on the two-sided exact p-value
+        % (A2.5; A5.3: both tails count as inconsistency). The effective
+        % sample size is rounded to a positive integer for the chi-square
+        % DoF (labelled approximation).
+        SumObs = Entry.NISMean * NEff;
+        pValue = twoSidedChi2P(SumObs, DoF * max(1, round(NEff)));
+        Entry.PValueTwoSided = pValue;
 
-        if InEff
+        if NRaw < MinSamples
+            Entry.Verdict = 'InsufficientSamples';
+        elseif pValue >= 0.05
             Entry.Verdict = 'Consistent';
-        elseif InRaw
+        elseif pValue >= 0.001
             Entry.Verdict = 'Marginal';
         else
             Entry.Verdict = 'Inconsistent';
+        end
+
+        % A2.9: whitened innovation statistics (expectation: zero mean,
+        % identity covariance, no lag-1 autocorrelation).
+        Entry.Whitened = struct('Status', 'NotAvailable');
+
+        if HasSFull
+            W = zeros(size(Innov));
+
+            for r = 1:size(Innov, 1)
+                S = reshape(SFullAll(Eligible(r), :), 3, 3);
+                S = (S + S') / 2;
+                [L, Flag] = chol(S, 'lower');
+
+                if Flag == 0
+                    W(r, :) = (L \ Innov(r, :)')';
+                else
+                    W(r, :) = [NaN, NaN, NaN];
+                end
+
+            end
+
+            W = W(all(isfinite(W), 2), :);
+
+            if size(W, 1) >= MinSamples
+                WC = W - mean(W, 1);
+                Lag1 = zeros(1, 3);
+
+                for a = 1:3
+
+                    if size(W, 1) > 1
+                        Lag1(a) = mean(WC(1:end - 1, a) .* ...
+                            WC(2:end, a)) / max(mean(WC(:, a) .^ 2), ...
+                            realmin);
+                    end
+
+                end
+
+                Entry.Whitened = struct( ...
+                    'Status', 'Computed', ...
+                    'Count', size(W, 1), ...
+                    'Mean', mean(W, 1), ...
+                    'Covariance', cov(W, 1), ...
+                    'Lag1Autocorrelation', Lag1);
+            end
+
         end
 
         NISPerType.(TypeNames{Index}) = Entry;
@@ -136,10 +239,53 @@ function NISPerType = CalculateNISPerType(Innovations)
     end
 
     NISPerType.StatisticsBasis = [ ...
-        'NIS ~ chi-square(DoF=3): mean 3, std of the mean ', ...
-        'sqrt(2*DoF/N). Raw-N and effective-N (integrated ', ...
-        'autocorrelation) bands both reported; verdict uses the ', ...
-        'effective-N band first. Applied updates only.'];
+        'Primary statistics use the UNCONDITIONAL pre-gate NIS ', ...
+        'population (all eligible measurements with recorded ', ...
+        'residuals; NIS is computed before the gate). Applied-only ', ...
+        'statistics are gate-truncated and reported separately as ', ...
+        'AppliedConditional. CIs are exact chi2 intervals of the sum ', ...
+        'at raw-N (independence) and effective-N (integrated ', ...
+        'autocorrelation; labelled approximation). Verdict: reachable ', ...
+        'three-level ladder on the two-sided exact p-value - both ', ...
+        'excessively high and excessively low NIS are inconsistency.'];
+
+end
+
+function CI = exactMeanCI(DoF, N)
+%EXACTMEANCI Exact two-sided 95% chi-square interval for the mean.
+%
+%   For N independent samples the sum is chi2(DoF*N); dividing the
+%   quantiles by N gives the exact interval of the sample mean. The
+%   effective sample size is rounded to a positive integer for the
+%   chi-square DoF (labelled approximation).
+
+    if N < 1
+        CI = [NaN, NaN];
+        return
+    end
+
+    NInt = max(1, round(N));
+    Alpha = 0.05;
+    CI = [ ...
+        estimation.ChiSquareQuantile(Alpha / 2, DoF * NInt) / NInt, ...
+        estimation.ChiSquareQuantile(1 - Alpha / 2, DoF * NInt) / NInt];
+
+end
+
+function p = twoSidedChi2P(SumObs, DoFTotal)
+%TWOSIDEDCHI2P Two-sided exact p-value of SumObs under chi2(DoFTotal).
+%
+%   Uses the core MATLAB incomplete gamma function (chi2cdf(x,k) is
+%   gammainc(x/2, k/2)) - exact, no toolbox dependency.
+
+    if ~(isfinite(SumObs) && isfinite(DoFTotal) && DoFTotal > 0)
+        p = NaN;
+        return
+    end
+
+    Cdf = gammainc(max(SumObs, 0) / 2, DoFTotal / 2);
+    p = 2 * min(Cdf, 1 - Cdf);
+    p = min(1, max(0, p));
 
 end
 
@@ -196,4 +342,20 @@ function NEff = effectiveSampleSize(Series)
     NEff = N / (1 + 2 * SumRho);
     NEff = max(1, min(N, NEff));
 
+end
+
+function v = meanOrNaN(X)
+    if isempty(X)
+        v = NaN;
+    else
+        v = mean(X);
+    end
+end
+
+function v = medianOrNaN(X)
+    if isempty(X)
+        v = NaN;
+    else
+        v = median(X);
+    end
 end

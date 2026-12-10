@@ -492,6 +492,18 @@
       "ScenarioName": "SimulatedControlFailure",
       "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261210_092924",
       "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261210_092924\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261210_113916",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-10T11:39:16.065",
+      "FinalizedAt": "2026-12-10T11:39:37.496",
+      "RegisteredAt": "2026-12-10T11:39:37.541",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261210_113916",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261210_113916\\RunMetadata.json"
     }
   ]
 }

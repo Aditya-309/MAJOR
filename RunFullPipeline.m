@@ -185,7 +185,6 @@ function Result = RunFullPipeline(Options)
             EstimationID, EstimationDirectory);
 
         Result = struct();
-        Result.Status = 'Completed';
         Result.RunID = RunInfo.RunID;
         Result.PreprocessID = PPResult.PreprocessID;
         Result.EstimationID = EstimationID;
@@ -193,6 +192,16 @@ function Result = RunFullPipeline(Options)
         Result.EstimationDirectory = EstimationDirectory;
         Result.GenerationConfig = RunInfo.GenerationConfig;
         Result.Validation = Validation;
+
+        % Audit D1: the completion status DEPENDS on the actual
+        % validation results - never a blanket 'Completed'.
+        AllOK = all(startsWith(Validation.Verdicts, 'OK'));
+
+        if AllOK
+            Result.Status = 'Completed';
+        else
+            Result.Status = 'CompletedWithValidationFailures';
+        end
 
         if isfield(RunInfo.GenerationConfig.Scenario, ...
                 'AppliedSensorEvents')
@@ -231,7 +240,11 @@ function Result = RunFullPipeline(Options)
         if Result.EventReport.GPSOutage.Applied
             fprintf(['\n GNSS was genuinely interrupted %.0f-%.0f s: the\n', ...
                      ' output is a DEGRADED-NAVIGATION result over that\n', ...
-                     ' window (inertial propagation only).\n'], ...
+                     ' window. Sensors actually available during the\n', ...
+                     ' outage: IMU (accelerometer + gyroscope, propagation\n', ...
+                     ' only), magnetometer (attitude updates if enabled),\n', ...
+                     ' air data (diagnostic-only). GNSS position AND\n', ...
+                     ' velocity measurements were unavailable.\n'], ...
                 Result.EventReport.GPSOutage.Window_s(1), ...
                 Result.EventReport.GPSOutage.Window_s(2));
         end
@@ -301,7 +314,7 @@ function Validation = validateOutputs(RunInfo, PPResult, ...
         Verdicts{end + 1} = 'GenerationConfig MISSING';
     end
 
-    % 3. estimation exports match the run identity
+    % 3. estimation exports match the run identity (D3)
     if ~isempty(EstimationID)
         ReportFile = fullfile(EstimationDirectory, ...
             'EstimationReport.json');
@@ -322,29 +335,67 @@ function Validation = validateOutputs(RunInfo, PPResult, ...
                 Verdicts{end + 1} = 'IDENTITY MISMATCH';
             end
 
-            % 4. dimensions and finiteness
+            % 4/5/6. EKF AND UKF: dimensions, finiteness, timestamps,
+            % covariance (D2: both forward estimators are mandatory).
             M = load(ResultsMat);
-            State = M.EstimationResults.Forward.EKF.State;
-            FiniteOK = all(isfinite(State(:)));
-            Checks{end + 1} = 'state series';
+            ER = M.EstimationResults;
 
-            if FiniteOK && size(State, 2) >= 15
-                Verdicts{end + 1} = sprintf( ...
-                    'OK (%d states x %d steps, finite)', ...
-                    size(State, 2), size(State, 1));
-            else
-                Verdicts{end + 1} = 'NON-FINITE OR WRONG DIMENSION';
+            for FilterName = {'EKF', 'UKF'}
+                Fwd = ER.Forward.(FilterName{1});
+                State = Fwd.State;
+                CovD = Fwd.CovDiag;
+                T = Fwd.Time_s;
+
+                DimOK = size(State, 2) >= 15;
+                FiniteOK = all(isfinite(State(:)));
+                CovOK = all(isfinite(CovD(:))) && all(CovD(:) >= 0);
+                TimeOK = all(diff(T) > 0);
+
+                Checks{end + 1} = [FilterName{1} ' state series'];
+
+                if DimOK && FiniteOK
+                    Verdicts{end + 1} = sprintf( ...
+                        'OK (%d states x %d steps, finite)', ...
+                        size(State, 2), size(State, 1));
+                else
+                    Verdicts{end + 1} = ...
+                        'NON-FINITE OR WRONG DIMENSION';
+                end
+
+                Checks{end + 1} = [FilterName{1} ' covariance'];
+
+                if CovOK
+                    Verdicts{end + 1} = ...
+                        'OK (finite, nonnegative diagonal)';
+                else
+                    Verdicts{end + 1} = 'INVALID COVARIANCE';
+                end
+
+                Checks{end + 1} = [FilterName{1} ' timestamps'];
+
+                if TimeOK
+                    Verdicts{end + 1} = sprintf( ...
+                        'OK (monotonic, %.2f-%.2f s)', T(1), T(end));
+                else
+                    Verdicts{end + 1} = 'NON-MONOTONIC';
+                end
+
             end
 
-            % 5. timestamps monotonic
-            T = M.EstimationResults.Forward.EKF.Time_s;
-            Checks{end + 1} = 'timestamps';
+            % 7. CSV export identity (D3): the exported CSV set exists
+            % and is non-empty (Review/ holds the exported CSVs; the
+            % smoothed set is absent when smoothing is disabled, which
+            % is the documented production default).
+            CsvList = [dir(fullfile(EstimationDirectory, '*.csv')); ...
+                dir(fullfile(EstimationDirectory, 'Review', '*.csv'))];
+            Checks{end + 1} = 'CSV exports';
 
-            if all(diff(T) > 0)
+            if ~isempty(CsvList) && all([CsvList.bytes] > 0)
                 Verdicts{end + 1} = sprintf( ...
-                    'OK (monotonic, %.2f-%.2f s)', T(1), T(end));
+                    'OK (%d non-empty CSV files incl. Review/)', ...
+                    numel(CsvList));
             else
-                Verdicts{end + 1} = 'NON-MONOTONIC';
+                Verdicts{end + 1} = 'MISSING OR EMPTY CSV EXPORTS';
             end
 
         else

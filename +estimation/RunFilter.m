@@ -105,6 +105,30 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
         GateThreshold = Inf;
     end
 
+    % B2 (audit): measurements consumed by the initialization are part
+    % of the PRIOR and must never be applied again as independent
+    % updates (reusing them double-counts the evidence). Their rows are
+    % excluded from the update path and recorded explicitly.
+    InitRowsUsed = [];
+
+    if isfield(InitInfo, 'PositionSourceRowIdx') && ...
+            ~isempty(InitInfo.PositionSourceRowIdx)
+        InitRowsUsed(end + 1) = InitInfo.PositionSourceRowIdx; %#ok<AGROW>
+    end
+
+    if isfield(InitInfo, 'GNSSVelocitySourceRowIdx') && ...
+            ~isempty(InitInfo.GNSSVelocitySourceRowIdx)
+        InitRowsUsed(end + 1) = ...
+            InitInfo.GNSSVelocitySourceRowIdx; %#ok<AGROW>
+    end
+
+    if isfield(InitInfo, 'Attitude') && ...
+            isfield(InitInfo.Attitude, 'SourceRowsMag') && ...
+            isnumeric(InitInfo.Attitude.SourceRowsMag)
+        InitRowsUsed = [InitRowsUsed, ...
+            InitInfo.Attitude.SourceRowsMag(:)'];
+    end
+
     %% Optional vertical-channel trace (default OFF; read-only diagnostics)
     %
     %   Config.Debug.TraceFile (opt-in) enables a per-event CSV trace of
@@ -158,6 +182,10 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     % Full covariance recording (reviewer finding F4): the evaluation's
     % NEES uses the complete covariance, not only its diagonal.
     CovFull = zeros(TotalEvents + 1, Definition.Count ^ 2);
+    % A3: the null-space-protected covariance is recorded SEPARATELY as a
+    % labelled secondary series (never as native filter calibration).
+    CovDiagProtected = zeros(TotalEvents + 1, Definition.Count);
+    CovFullProtected = zeros(TotalEvents + 1, Definition.Count ^ 2);
     Valid = false(TotalEvents + 1, 1);
     Degraded = false(TotalEvents + 1, 1);
     StepCount = 0;
@@ -179,7 +207,12 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     U.ZPredicted = zeros(MaxUpdates, 3);
     U.Innovation = zeros(MaxUpdates, 3);
     U.SDiag = zeros(MaxUpdates, 3);
+    % A2: full innovation covariance per update (row-major 3x3) so the
+    % downstream statistics can whiten innovations and check conditioning.
+    U.SFull = zeros(MaxUpdates, 9);
+    U.SRCond = nan(MaxUpdates, 1);
     U.NIS = nan(MaxUpdates, 1);
+    U.NISNegativeFlag = false(MaxUpdates, 1);
     U.CorrectionNorm = nan(MaxUpdates, 1);
     U.TraceChange = nan(MaxUpdates, 1);
     U.StateBefore = zeros(MaxUpdates, Definition.Count);
@@ -434,7 +467,9 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                 [BindingName, Outcome] = resolveBinding(Events.Type(k), ...
                     Codes);
 
-                if ~Events.Eligible(k)
+                if ismember(U.SourceRowIdx(UpdateCount), InitRowsUsed)
+                    Outcome = 'UsedInInitialization';
+                elseif ~Events.Eligible(k)
                     Outcome = ['Ineligible_' Events.ExclusionReason{k}];
                 elseif ~StateValid
                     Outcome = 'InvalidState';
@@ -483,11 +518,23 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                     [Innovation, S] = residual(Filter, z);
                     NIS = Innovation' * (S \ Innovation);
 
+                    % A2.8: verify innovation covariance conditioning and
+                    % NIS nonnegativity; flag numerical violations rather
+                    % than hiding them.
+                    NISNegative = NIS < 0;
+
+                    if NISNegative
+                        NIS = 0;
+                    end
+
                     U.Z(UpdateCount, :) = z';
                     U.ZPredicted(UpdateCount, :) = zPredicted';
                     U.Innovation(UpdateCount, :) = Innovation';
                     U.SDiag(UpdateCount, :) = diag(S)';
+                    U.SFull(UpdateCount, :) = reshape(S, 1, []);
+                    U.SRCond(UpdateCount) = rcond((S + S') / 2);
                     U.NIS(UpdateCount) = NIS;
+                    U.NISNegativeFlag(UpdateCount) = NISNegative;
 
                     IsDiagnosticOnly = ...
                         strcmp(BindingName, 'MagneticField') && ...
@@ -582,6 +629,8 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
             % stopped tracking clean GNSS) while the statistics looked
             % consistent. Accuracy is never traded for statistics: the
             % recursion is bit-identical to the working baseline.
+            PNative = (Filter.StateCovariance + ...
+                Filter.StateCovariance') / 2;
             PRec = estimation.ProtectNullSpaceCovariance( ...
                 Filter.StateCovariance, ProtectionP0, Definition, ...
                 t_e - t_init);
@@ -606,8 +655,10 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
             StepCount = StepCount + 1;
             Time_s(StepCount) = t_e;
             State(StepCount, :) = Filter.State';
-            CovDiag(StepCount, :) = diag(PRec)';
-            CovFull(StepCount, :) = PRec(:)';
+            CovDiag(StepCount, :) = diag(PNative)';
+            CovFull(StepCount, :) = PNative(:)';
+            CovDiagProtected(StepCount, :) = diag(PRec)';
+            CovFullProtected(StepCount, :) = PRec(:)';
             Valid(StepCount) = StateValid;
             Degraded(StepCount) = DegradedNow;
 
@@ -619,14 +670,18 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
 
     if StepCount == 0 || Time_s(StepCount) < t_prev
 
+        PNative = (Filter.StateCovariance + ...
+            Filter.StateCovariance') / 2;
         PRec = estimation.ProtectNullSpaceCovariance( ...
             Filter.StateCovariance, ProtectionP0, Definition, ...
             t_prev - t_init);
         StepCount = StepCount + 1;
         Time_s(StepCount) = t_prev;
         State(StepCount, :) = Filter.State';
-        CovDiag(StepCount, :) = diag(PRec)';
-        CovFull(StepCount, :) = PRec(:)';
+        CovDiag(StepCount, :) = diag(PNative)';
+        CovFull(StepCount, :) = PNative(:)';
+        CovDiagProtected(StepCount, :) = diag(PRec)';
+        CovFullProtected(StepCount, :) = PRec(:)';
         Valid(StepCount) = StateValid;
         Degraded(StepCount) = DegradedNow;
 
@@ -639,6 +694,14 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     Forward.State = State(1:StepCount, :);
     Forward.CovDiag = CovDiag(1:StepCount, :);
     Forward.CovFull = CovFull(1:StepCount, :);
+    Forward.CovDiagProtected = CovDiagProtected(1:StepCount, :);
+    Forward.CovFullProtected = CovFullProtected(1:StepCount, :);
+    Forward.CovarianceNote = [ ...
+        'CovDiag/CovFull are the NATIVE filter covariance (authoritative ', ...
+        'calibration). CovDiagProtected/CovFullProtected carry the S8a ', ...
+        'null-space variance floors (recorded-only, labelled secondary ', ...
+        'series; never fed back into the recursion and never presented ', ...
+        'as native filter calibration).'];
     Forward.Valid = Valid(1:StepCount);
     Forward.Degraded = Degraded(1:StepCount);
     Forward.PredictCount = PredictCount;
@@ -651,20 +714,31 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     RunLog.AirData = trimStruct(A, AirDataCount);
     RunLog.Events = RunEvents;
     RunLog.HoldRecords = HoldRecords;
+
+    % A2.2: explicit separation of every measurement category - applied,
+    % gated, diagnostic-only, unavailable (ineligible by flags) and
+    % invalid (invalid state) - never folded into one skip count.
+    OutcomeAll = U.Outcome(1:UpdateCount);
     RunLog.Summary = struct( ...
         'FilterLabel', FilterLabel, ...
         'StepCount', StepCount, ...
         'PredictCount', PredictCount, ...
         'UpdateEvents', UpdateCount, ...
-        'UpdatesApplied', sum(strcmp(U.Outcome(1:UpdateCount), 'Applied')), ...
-        'UpdatesGated', sum(strcmp(U.Outcome(1:UpdateCount), 'Gated')), ...
+        'UpdatesApplied', sum(strcmp(OutcomeAll, 'Applied')), ...
+        'UpdatesGated', sum(strcmp(OutcomeAll, 'Gated')), ...
         'UpdatesDiagnosticOnly', sum(strcmp( ...
-            U.Outcome(1:UpdateCount), 'DiagnosticOnly')), ...
+            OutcomeAll, 'DiagnosticOnly')), ...
+        'UpdatesInvalidState', sum(strcmp( ...
+            OutcomeAll, 'InvalidState')), ...
+        'UpdatesUsedInInitialization', sum(strcmp( ...
+            OutcomeAll, 'UsedInInitialization')), ...
+        'UpdatesUnavailable', sum(startsWith(OutcomeAll, 'Ineligible_')), ...
         'UpdatesSkipped', UpdateCount - ...
-            sum(ismember(U.Outcome(1:UpdateCount), ...
+            sum(ismember(OutcomeAll, ...
             {'Applied', 'Gated', 'DiagnosticOnly'})), ...
         'GateEnabled', GateEnabled, ...
         'GateThreshold', GateThreshold, ...
+        'NISNegativeFlagged', sum(U.NISNegativeFlag(1:UpdateCount)), ...
         'PreInitializationEvents', sum(Events.Time_s < t_init), ...
         'HardStopped', HardStopped, ...
         'WarningsPitch', WarnedPitch);

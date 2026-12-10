@@ -48,7 +48,8 @@ function Integrity = CalculateIntegrityIndex(Forward, RunLog, Config)
     Window_s = Config.Diagnostics.MismatchWindow_s;
     Weights = Config.Integrity.Weights;
 
-    ConsistencyBound = estimation.ChiSquareQuantile(0.95, 3);
+    ConsistencyBoundHigh = estimation.ChiSquareQuantile(0.975, 3);
+    ConsistencyBoundLow = estimation.ChiSquareQuantile(0.025, 3);
 
     Updates = RunLog.Updates;
     UpdateTimes = Updates.Time_s;
@@ -70,10 +71,21 @@ function Integrity = CalculateIntegrityIndex(Forward, RunLog, Config)
         InWindow = UpdateTimes >= t - Window_s & UpdateTimes <= t;
         WindowRows = find(InWindow);
 
-        % Component 2 is defined for every step.
+        % Component 2 is defined for every step. A5.2: validate the FULL
+        % covariance (symmetry, finiteness, positive definiteness) when
+        % it is recorded; the diagonal check is the fallback only.
         DiagP = Forward.CovDiag(k, :);
         CovarianceValidity(k) = double( ...
             all(isfinite(DiagP)) && all(DiagP >= 0));
+
+        if CovarianceValidity(k) > 0 && isfield(Forward, 'CovFull') && ...
+                ~isempty(Forward.CovFull)
+            NCov = round(sqrt(numel(Forward.CovFull(k, :))));
+            Pk = reshape(Forward.CovFull(k, :), NCov, NCov);
+            Pk = (Pk + Pk') / 2;
+            [~, CholFlag] = chol(Pk);
+            CovarianceValidity(k) = double(CholFlag == 0);
+        end
 
         if isempty(WindowRows)
 
@@ -90,12 +102,15 @@ function Integrity = CalculateIntegrityIndex(Forward, RunLog, Config)
         GatedRows = WindowRows(GatedMask(WindowRows));
         EligibleRows = WindowRows(EligibleMask(WindowRows));
 
-        % Component 1: consistency of applied updates.
+        % Component 1: consistency of applied updates. A5.3: BOTH tails
+        % count - an implausibly LOW NIS (over-claimed covariance) is as
+        % inconsistent as a high one.
         if ~isempty(AppliedRows)
 
             NIS = Updates.NIS(AppliedRows);
             NIS = NIS(isfinite(NIS));
-            Consistency(k) = mean(NIS <= ConsistencyBound);
+            Consistency(k) = mean(NIS >= ConsistencyBoundLow & ...
+                NIS <= ConsistencyBoundHigh);
 
         else
 
@@ -148,10 +163,10 @@ function Integrity = CalculateIntegrityIndex(Forward, RunLog, Config)
     Integrity.Weights = Weights;
     Integrity.WeightRationale = Config.Integrity.WeightRationale;
     Integrity.Window_s = Window_s;
-    Integrity.ConsistencyBound = ConsistencyBound;
+    Integrity.ConsistencyBound = [ConsistencyBoundLow, ConsistencyBoundHigh];
     Integrity.ComponentDefinitions = { ...
-        'Consistency: fraction of applied updates in the trailing window with NIS <= chi2(0.95, 3).'; ...
-        'CovarianceValidity: 1 when the recorded covariance diagonal is finite and nonnegative at the step.'; ...
+        'Consistency: fraction of applied updates in the trailing window whose NIS lies inside the two-sided chi2(2.5%-97.5%, 3) band (both excessively high AND excessively low NIS count against).'; ...
+        'CovarianceValidity: 1 when the recorded covariance is finite and positive definite (full-matrix check when available, diagonal fallback).'; ...
         'SensorSupport: applied updates over eligible update events in the trailing window.'; ...
         'InnovationHealth: 1 minus the gated fraction of update events in the trailing window.'};
     Integrity.Disclaimer = [ ...

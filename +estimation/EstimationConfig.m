@@ -117,8 +117,11 @@ function Config = EstimationConfig(varargin)
 %   turn-on bias sigmas. The simulator's realized bias is never read.
 %
 %   Config.Smoothing
-%       .FullFlight       - true (MaxNumSmoothingSteps covers every
-%                           recorded forward step of the selected flight)
+%       .FullFlight       - false (audit A4: smoothing is optional and
+%                           disabled in the production default; the
+%                           forward EKF/UKF are authoritative). When
+%                           enabled, MaxNumSmoothingSteps covers every
+%                           recorded forward step of the selected flight.
 %       .MemoryLimit_MB   - 4096 (resource preflight limit; exceeding it
 %                           is reported as an explicit limitation and no
 %                           shorter window is silently substituted)
@@ -292,7 +295,12 @@ function Config = EstimationConfig(varargin)
         'Provenance', '');
 
     Config.Smoothing = struct();
-    Config.Smoothing.FullFlight = true;
+    % Audit A4: smoothing is OPTIONAL and disabled in the production
+    % default - the backward recursion measurably over-claims on
+    % weakly-observed directions and the forward EKF/UKF are the
+    % authoritative product. Enable explicitly via
+    % EstimationConfig('FullFlightSmoothing', true).
+    Config.Smoothing.FullFlight = false;
     Config.Smoothing.MemoryLimit_MB = 4096;
 
     % Experimental: reversible vertical-consistency consider correction.

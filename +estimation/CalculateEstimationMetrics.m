@@ -123,6 +123,13 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
 
     for k = 1:Steps
 
+        % A1.3: the estimator validity and truth validity masks apply to
+        % the NEES exactly as to every other metric - excluded rows are
+        % skipped and already counted in ExcludedRows.
+        if ~ValidRow(k)
+            continue
+        end
+
         ErrorNav = [PosErrFull(k, :), VelErrFull(k, :), ...
             navAttitudeError(Estimate.State(k, Idx.roll:Idx.yaw), ...
             Truth.Euler_rad(k, :))]';
@@ -177,18 +184,78 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
         Metrics.NEESMethod = 'DiagonalApproximationOnly';
     end
 
+    % A1.2: the DoF is derived from the ACTUAL evaluated states (the
+    % navigation error vector), never from the estimator dimension.
     Metrics.NEES = NEES;
     Metrics.NEESMean = mean(NEES, 'omitnan');
     Metrics.NEESDiag = NEESDiag;
     Metrics.NEESDiagMean = mean(NEESDiag, 'omitnan');
     Metrics.NEESPsdRejectedRows = PsdRejected;
-    Metrics.NEESDoF = 9;
-    Metrics.NEESExpectedMean = 9;
+    Metrics.NEESDoF = numel(NavSpan);
+    Metrics.NEESExpectedMean = numel(NavSpan);
     Metrics.NEESBlockLabels = {'Position', 'Velocity', 'Attitude'};
     Metrics.NEESBlock = NEESBlock;
     Metrics.NEESBlockMean = mean(NEESBlock, 1, 'omitnan');
     Metrics.NEESBlockExpectedMean = [3, 3, 3];
+    Metrics.NEESBlockSumNote = [ ...
+        'The sum of the marginal block NEES values is NOT the joint ', ...
+        'NEES when cross-covariances exist; use NEES (full 9x9 block) ', ...
+        'as the joint statistic. Marginal blocks are for attribution.'];
     Metrics.StateDimension = Definition.Count;
+
+    % A3: protected-uncertainty NEES, computed and reported SEPARATELY
+    % from the native-covariance NEES (never presented as native
+    % calibration).
+    Metrics.NEESProtected = nan(Steps, 1);
+    Metrics.NEESProtectedMean = NaN;
+
+    if isfield(Estimate, 'CovFullProtected') && ...
+            ~isempty(Estimate.CovFullProtected)
+
+        for k = 1:Steps
+
+            if ~ValidRow(k)
+                continue
+            end
+
+            ErrorNav = [PosErrFull(k, :), VelErrFull(k, :), ...
+                navAttitudeError(Estimate.State(k, Idx.roll:Idx.yaw), ...
+                Truth.Euler_rad(k, :))]';
+
+            if all(isfinite(ErrorNav))
+                Pp = reshape(Estimate.CovFullProtected(k, :), ...
+                    Definition.Count, Definition.Count);
+                PpNav = Pp(NavSpan, NavSpan);
+                PpNav = (PpNav + PpNav') / 2;
+                [~, FlagP] = chol(PpNav);
+
+                if FlagP == 0
+                    Metrics.NEESProtected(k) = ...
+                        ErrorNav' * (PpNav \ ErrorNav);
+                end
+
+            end
+
+        end
+
+        Metrics.NEESProtectedMean = mean(Metrics.NEESProtected, ...
+            'omitnan');
+        Metrics.NEESProtectedNote = [ ...
+            'NEES under the S8a null-space-protected (floored) ', ...
+            'covariance. Secondary diagnostic only: the protected ', ...
+            'covariance is not native filter calibration.'];
+
+    end
+
+    % A1.5: unavailable statistics are explicit when no valid samples.
+    Metrics.UnavailableReason = '';
+
+    if ~any(ValidRow)
+        Metrics.UnavailableReason = [ ...
+            'No valid rows: all steps excluded by the validity masks ', ...
+            'or non-finite truth/estimate alignment; aggregate ', ...
+            'statistics returned as NaN.'];
+    end
 
     % Confidence coverage per block.
     Coverage = struct();
@@ -237,12 +304,63 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
 
         end
 
+        % A1.9: joint confidence-REGION coverage (3-dof block region
+        % from the full covariance) is computed and labelled SEPARATELY
+        % from the marginal per-axis coverage above - the two answer
+        % different questions and are never conflated.
+        JointFraction = NaN;
+        JointCount = 0;
+        JointDenominator = 0;
+
+        if HasFullCov
+            ChiJoint = estimation.ChiSquareQuantile(0.95, 3);
+
+            for k = 1:Steps
+
+                if ~(ValidRow(k) && all(isfinite(ErrBlock(k, :))))
+                    continue
+                end
+
+                PfullK = reshape(Estimate.CovFull(k, :), ...
+                    Definition.Count, Definition.Count);
+                Pb = PfullK(Span, Span);
+                Pb = (Pb + Pb') / 2;
+                [~, FlagB] = chol(Pb);
+
+                if FlagB == 0
+                    JointDenominator = JointDenominator + 1;
+                    e = ErrBlock(k, :)';
+
+                    if e' * (Pb \ e) <= ChiJoint
+                        JointCount = JointCount + 1;
+                    end
+
+                end
+
+            end
+
+            if JointDenominator > 0
+                JointFraction = JointCount / JointDenominator;
+            end
+
+        end
+
         Coverage.(BlockName) = struct( ...
             'Sigmas', Sigmas, ...
+            'CoverageKind', [ ...
+            'MarginalAxisCoverage: per-axis |error| <= k*sigma. ', ...
+            'JointRegionCoverage: 3-dof confidence region from the ', ...
+            'full block covariance (95% chi2 bound) - a different ', ...
+            'question, reported separately.'], ...
             'CoveredFraction', Fractions, ...
             'CoveredCount', Counts, ...
             'Denominator', Denominator, ...
-            'ValidRows', ValidRows);
+            'ValidRows', ValidRows, ...
+            'JointRegionCoverage', struct( ...
+            'ConfidenceLevel', 0.95, ...
+            'CoveredFraction', JointFraction, ...
+            'CoveredCount', JointCount, ...
+            'Denominator', JointDenominator));
 
     end
 
