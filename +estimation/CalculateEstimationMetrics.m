@@ -307,20 +307,18 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
         % A1.9: joint confidence-REGION coverage (3-dof block region
         % from the full covariance) is computed and labelled SEPARATELY
         % from the marginal per-axis coverage above - the two answer
-        % different questions and are never conflated.
+        % different questions and are never conflated. RowIdx maps the
+        % row-filtered ErrBlock back to the full step index.
         JointFraction = NaN;
         JointCount = 0;
         JointDenominator = 0;
+        RowIdx = find(RowMask);
 
         if HasFullCov
             ChiJoint = estimation.ChiSquareQuantile(0.95, 3);
 
-            for k = 1:Steps
-
-                if ~(ValidRow(k) && all(isfinite(ErrBlock(k, :))))
-                    continue
-                end
-
+            for j = 1:size(ErrBlock, 1)
+                k = RowIdx(j);
                 PfullK = reshape(Estimate.CovFull(k, :), ...
                     Definition.Count, Definition.Count);
                 Pb = PfullK(Span, Span);
@@ -329,7 +327,7 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
 
                 if FlagB == 0
                     JointDenominator = JointDenominator + 1;
-                    e = ErrBlock(k, :)';
+                    e = ErrBlock(j, :)';
 
                     if e' * (Pb \ e) <= ChiJoint
                         JointCount = JointCount + 1;

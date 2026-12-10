@@ -24,7 +24,7 @@ function Battery = run_stabilization_battery()
     addpath(HarnessRoot);
 
     EvidenceDir = fullfile(ProjectRoot, 'MAJOR_IntegrationTests', ...
-        'Evidence', 'FINAL_CYCLE_2026-12-10', '09_stabilization');
+        'Evidence', 'STAT_ACCEPT_2026-12-10');
 
     if ~isfolder(EvidenceDir)
         mkdir(EvidenceDir);
