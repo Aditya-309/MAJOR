@@ -295,12 +295,17 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
 
         Fractions = zeros(1, numel(Sigmas));
         Counts = zeros(1, numel(Sigmas));
+        PerAxisFraction = zeros(numel(Sigmas), size(ErrBlock, 2));
 
         for s = 1:numel(Sigmas)
 
             Inside = abs(ErrBlock) <= Sigmas(s) * SigmaBlock;
             Counts(s) = sum(Inside(:));
             Fractions(s) = Counts(s) / max(Denominator, 1);
+
+            for a = 1:size(ErrBlock, 2)
+                PerAxisFraction(s, a) = mean(Inside(:, a));
+            end
 
         end
 
@@ -351,6 +356,8 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
             'full block covariance (95% chi2 bound) - a different ', ...
             'question, reported separately.'], ...
             'CoveredFraction', Fractions, ...
+            'PerAxisFraction', PerAxisFraction, ...
+            'PerAxisLabels', {{'axis1', 'axis2', 'axis3'}}, ...
             'CoveredCount', Counts, ...
             'Denominator', Denominator, ...
             'ValidRows', ValidRows, ...

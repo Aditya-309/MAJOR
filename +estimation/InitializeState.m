@@ -591,7 +591,27 @@ function [x0, P0, InitInfo] = InitializeState(Data, Timeline, Config)
 
             MagMedianSigma = ...
                 NoiseMag.Sigma_T / sqrt(numel(WindowMagRows));
-            YawSigma = MagMedianSigma / HorizontalField;
+
+            % P3 (performance cycle, targeted correction): the yaw prior
+            % of the mag-based alignment carries BOTH noise sources -
+            % the averaged white magnetometer noise over the horizontal
+            % field AND the tilt-to-yaw leakage of the roll/pitch
+            % leveling uncertainty through the vertical field component
+            % (|B_z|/B_h = tan of the magnetic dip). The leakage term is
+            % the dominant one and was previously missing (measured:
+            % t_init yaw |err|/sigma median 3.8 with the white-only
+            % prior).
+            YawSigmaMag = MagMedianSigma / HorizontalField;
+            TiltToYaw = abs(B_NED(3)) / HorizontalField;
+
+            if any(AttCov2(:))
+                RollPitchSigmaForYaw = sqrt(max(diag(AttCov2)));
+            else
+                RollPitchSigmaForYaw = RollPitchSigma;
+            end
+
+            YawSigma = sqrt(YawSigmaMag ^ 2 + ...
+                (TiltToYaw * RollPitchSigmaForYaw) ^ 2);
 
         else
 
@@ -627,8 +647,10 @@ function [x0, P0, InitInfo] = InitializeState(Data, Timeline, Config)
         end
         AttitudeEvidence.SigmaDerivation = [ ...
             'Roll/pitch: (turn-on bias plus averaged VRW noise) / g; ', ...
-            'yaw: averaged magnetometer noise over the WMM horizontal ', ...
-            'field magnitude.'];
+            'yaw: quadrature sum of averaged magnetometer noise over ', ...
+            'the WMM horizontal field and the tilt-to-yaw leakage ', ...
+            '(tan(dip) * roll/pitch leveling sigma) of the vertical ', ...
+            'field component.'];
 
     end
 

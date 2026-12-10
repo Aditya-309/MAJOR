@@ -303,6 +303,18 @@ function Config = EstimationConfig(varargin)
     Config.Smoothing.FullFlight = false;
     Config.Smoothing.MemoryLimit_MB = 4096;
 
+    % Consider channel (auxiliary uncertainty propagation for
+    % non-estimated parameters; NO states added):
+    %   GNSSBias      - GNSS position Gauss-Markov bias (sigma 0.3/0.3/
+    %                   0.45 m, tau 60 s) treated as a consider
+    %                   parameter with cross-covariance, replacing the
+    %                   marginal R inflation (which cannot capture the
+    %                   temporal correlation).
+    %   IMUScaleFactor- constant per-flight accel/gyro scale factors
+    %                   (120/300 ppm) propagated as consider parameters.
+    Config.Consider = struct('Enable', true, 'GNSSBias', true, ...
+        'IMUScaleFactor', true);
+
     % Experimental: reversible vertical-consistency consider correction.
     % Default-OFF. When true, RunFilter applies the vertical-only consider
     % parameter covariance floor (ProtectVerticalConsiderCovariance) and feeds

@@ -89,9 +89,16 @@ function NoiseModels = BuildNoiseModels(Config)
         NoiseGNSS.BiasSigmaVertical_m ^ 2];
     GNSSBiasTau = NoiseGNSS.BiasCorrelationTime_s;
 
+    % P1 consider channel: when the GNSS GM bias is treated as a consider
+    % parameter (with its correlation structure), the marginal bias
+    % variance must NOT also sit in R - the consider channel carries it.
+    ConsiderGNSSBias = isfield(Config, 'Consider') && ...
+        isfield(Config.Consider, 'Enable') && Config.Consider.Enable && ...
+        isfield(Config.Consider, 'GNSSBias') && Config.Consider.GNSSBias;
+
     %% Measurement covariances
 
-    if NoiseGNSS.IncludeBiasInR && ~EnableBiasStates
+    if NoiseGNSS.IncludeBiasInR && ~EnableBiasStates && ~ConsiderGNSSBias
 
         RPos = diag([ ...
             NoiseGNSS.HorizontalSigma_m ^ 2 + ...

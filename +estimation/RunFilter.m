@@ -113,13 +113,13 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
 
     if isfield(InitInfo, 'PositionSourceRowIdx') && ...
             ~isempty(InitInfo.PositionSourceRowIdx)
-        InitRowsUsed(end + 1) = InitInfo.PositionSourceRowIdx; %#ok<AGROW>
+        InitRowsUsed(end + 1) = InitInfo.PositionSourceRowIdx;
     end
 
     if isfield(InitInfo, 'GNSSVelocitySourceRowIdx') && ...
             ~isempty(InitInfo.GNSSVelocitySourceRowIdx)
         InitRowsUsed(end + 1) = ...
-            InitInfo.GNSSVelocitySourceRowIdx; %#ok<AGROW>
+            InitInfo.GNSSVelocitySourceRowIdx;
     end
 
     if isfield(InitInfo, 'Attitude') && ...
@@ -195,6 +195,12 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     % variance; sequential updates leak it numerically (measured). P0 is
     % kept as the floor reference for the dynamic projection.
     ProtectionP0 = Filter.StateCovariance;
+
+    % P1/P2 consider channel: auxiliary uncertainty propagation for the
+    % non-estimated consider parameters (GNSS GM position bias, IMU
+    % scale factors). No state is added; P and the cross covariance stay
+    % honest about the errors these parameters induce.
+    Consider = estimation.InitializeConsider(Definition, Config);
 
     U = struct();
     U.Time_s = zeros(MaxUpdates, 1);
@@ -365,10 +371,29 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                     writeTraceRow(TraceFid, t_e, Events.Type(k), ...
                         'PrePredict', dt, Filter.State, ...
                         Filter.StateCovariance, [], [], [], [], '');
+                    ConsiderF = [];
+                    ConsiderX = [];
+
+                    if Consider.Enabled
+                        ConsiderF = estimation.StateTransitionJacobian( ...
+                            Filter.State, dt, AccelHeld, GyroHeld, ...
+                            Config.Noise.GNSS.BiasCorrelationTime_s, ...
+                            Config.Noise.IMU.InRunBiasCorrelationTime_s);
+                        ConsiderX = Filter.State;
+                    end
+
                     Filter.ProcessNoise = ...
                         NoiseModels.QHandle(Filter.State, dt);
                     predict(Filter, dt, AccelHeld, GyroHeld);
                     PredictCount = PredictCount + 1;
+
+                    if Consider.Enabled
+                        [PExtra, Consider] = estimation.ConsiderPredict( ...
+                            Consider, ConsiderF, ConsiderX, AccelHeld, ...
+                            GyroHeld, dt);
+                        Filter.StateCovariance = ...
+                            Filter.StateCovariance + PExtra;
+                    end
                     writeTraceRow(TraceFid, t_e, Events.Type(k), ...
                         'PostPredict', dt, Filter.State, ...
                         Filter.StateCovariance, [], [], [], [], '');
@@ -516,6 +541,26 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
 
                     zPredicted = Binding.Meas(Filter.State);
                     [Innovation, S] = residual(Filter, z);
+
+                    % P1: for GNSS position the measurement error
+                    % contains the GM bias; the honest innovation
+                    % covariance carries the consider terms (cross
+                    % covariance included).
+                    ConsiderActive = Consider.UseGNSSBias && ...
+                        strcmp(BindingName, 'GNSSPosition');
+                    H = [];
+
+                    if ConsiderActive
+                        H = Binding.Jacobian(Filter.State);
+                        Hc3 = [eye(3), zeros(3, 6)];
+                        Pxc = Consider.Pxc;
+                        Pc = Consider.Pc;
+                        S = H * Filter.StateCovariance * H' + ...
+                            H * Pxc * Hc3' + Hc3 * Pxc' * H' + ...
+                            Hc3 * Pc * Hc3' + Binding.R;
+                        S = (S + S') / 2;
+                    end
+
                     NIS = Innovation' * (S \ Innovation);
 
                     % A2.8: verify innovation covariance conditioning and
@@ -562,8 +607,26 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                         end
 
                         StateBefore = Filter.State;
-                        TraceBefore = trace(Filter.StateCovariance);
-                        correct(Filter, z);
+                        PBefore = Filter.StateCovariance;
+                        TraceBefore = trace(PBefore);
+
+                        if ConsiderActive
+                            [NewState, NewP, Consider] = ...
+                                estimation.ConsiderMeasurementUpdate( ...
+                                StateBefore, PBefore, Consider, z, ...
+                                zPredicted, H, Binding.R);
+                            Filter.State = NewState;
+                            Filter.StateCovariance = NewP;
+                        else
+                            correct(Filter, z);
+
+                            if Consider.Enabled
+                                Hpost = Binding.Jacobian(StateBefore);
+                                Consider = estimation.ConsiderPostUpdate( ...
+                                    Consider, PBefore, Hpost, S);
+                            end
+
+                        end
                         Delta = Filter.State - StateBefore;
 
                         U.StateBefore(UpdateCount, :) = StateBefore';

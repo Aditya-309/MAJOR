@@ -1,6 +1,6 @@
 function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
         Duration_s, ValRoot, EnableGNSSVelocityBiasStates, ...
-        EnableGNSSBiasStates)
+        EnableGNSSBiasStates, ConsiderEnable)
 %RUNMONTECARLO Seeded Monte-Carlo validation battery (audit section C).
 %
 %   Summary = RUNMONTECARLO(ScenarioName, NSamples, Seed0, Duration_s,
@@ -65,6 +65,10 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
         EnableGNSSBiasStates = false;
     end
 
+    if nargin < 8 || isempty(ConsiderEnable)
+        ConsiderEnable = true;
+    end
+
     % Packages: frozen via ValRoot junctions, estimator from workspace.
     % A neutral working directory is mandatory: MATLAB searches pwd BEFORE
     % the path, so leaving cwd inside the real project root would shadow
@@ -82,6 +86,9 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
     EstCfg.State.EnableGNSSBiasStates = logical(EnableGNSSBiasStates);
     EstCfg.State.EnableGNSSVelocityBiasStates = ...
         logical(EnableGNSSVelocityBiasStates);
+    % Consider channel switch (auxiliary uncertainty propagation; the
+    % production default is ON). Used for paired A/B pilots.
+    EstCfg.Consider.Enable = logical(ConsiderEnable);
     % Audit A4: smoothing stays off (optional, not part of the
     % production estimator under test).
     EstCfg.Smoothing.FullFlight = false;
@@ -128,7 +135,9 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
                 'PosRMSE', NaN, 'PosRMSEUKF', NaN, ...
                 'NISMean', NaN, 'NISMeanUKF', NaN, ...
                 'NEESBlockMean', nan(1, 3), ...
-                'Coverage95Pos', NaN, 'WhitenessLag1Max', NaN, ...
+                'Coverage95Pos', NaN, ...
+                'Coverage95PosPerAxis', nan(1, 3), ...
+                'WhitenessLag1Max', NaN, ...
                 'NEESAtCheckpoints', nan(size(CheckpointTimes_s)), ...
                 'NEESDoF', NaN, 'Status', 'OK');
             Results = RowTemplate([]);
@@ -183,6 +192,10 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
             Cov = FE.Coverage;
             Row.Coverage95Pos = Cov.Position.CoveredFraction( ...
                 min(2, numel(Cov.Position.CoveredFraction)));
+            % Per-axis position coverage at 2 sigma (aggregate cannot
+            % hide a failing axis).
+            Row.Coverage95PosPerAxis = Cov.Position.PerAxisFraction( ...
+                min(2, size(Cov.Position.PerAxisFraction, 1)), :);
 
             % Per-type NIS from the UNCONDITIONAL pre-gate population
             % (audit A2/A8); innovation whiteness from the same records.
@@ -317,6 +330,8 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
     BlockMeans = mean(reshape([Results(OK).NEESBlockMean], 3, []), 2);
     Summary.NEESBlockMean = BlockMeans(:)';
     Summary.Coverage95PosMean = mean([Results(OK).Coverage95Pos]);
+    CPAX = reshape([Results(OK).Coverage95PosPerAxis], 3, [])';
+    Summary.Coverage95PosPerAxisMean = mean(CPAX, 1);
     Summary.WhitenessLag1MaxMean = mean([Results(OK).WhitenessLag1Max]);
 
     % C5: fixed-time ensemble ANEES with the exact chi-square band.
