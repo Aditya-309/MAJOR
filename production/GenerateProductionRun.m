@@ -25,7 +25,7 @@ function RunInfo = GenerateProductionRun(Options)
 %   envelope is deterministic given the corruption severities. Same
 %   scenario selector + same seed -> identical truth and identical noise.
 %
-%   Test-harness function (MAJOR_IntegrationTests/AF_Corrections). No
+%   Test-harness function (MAJOR_ARCHIVE/MAJOR_IntegrationTests/AF_Corrections). No
 %   frozen block is modified; every frozen entry point is called with
 %   the launcher's own call shapes.
 
