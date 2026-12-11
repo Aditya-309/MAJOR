@@ -600,6 +600,102 @@
       "ScenarioName": "SimulatedControlFailure",
       "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261210_133225",
       "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261210_133225\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_022103",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T02:21:03.232",
+      "FinalizedAt": "2026-12-11T02:21:22.301",
+      "RegisteredAt": "2026-12-11T02:21:22.349",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_022103",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_022103\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_023200",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T02:32:00.186",
+      "FinalizedAt": "2026-12-11T02:32:11.082",
+      "RegisteredAt": "2026-12-11T02:32:11.095",
+      "ScenarioSelector": 2,
+      "ScenarioID": 2,
+      "ScenarioName": "ControlledClimb",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_023200",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_023200\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_024021",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T02:40:21.061",
+      "FinalizedAt": "2026-12-11T02:40:29.224",
+      "RegisteredAt": "2026-12-11T02:40:29.238",
+      "ScenarioSelector": 3,
+      "ScenarioID": 3,
+      "ScenarioName": "CoordinatedTurn",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_024021",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_024021\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_024634",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T02:46:34.157",
+      "FinalizedAt": "2026-12-11T02:46:46.764",
+      "RegisteredAt": "2026-12-11T02:46:46.776",
+      "ScenarioSelector": 4,
+      "ScenarioID": 4,
+      "ScenarioName": "CombinedManeuver",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_024634",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_024634\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_025701",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T02:57:01.153",
+      "FinalizedAt": "2026-12-11T02:57:12.160",
+      "RegisteredAt": "2026-12-11T02:57:12.184",
+      "ScenarioSelector": 5,
+      "ScenarioID": 5,
+      "ScenarioName": "WindDisturbance",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_025701",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_025701\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_030254",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T03:02:54.568",
+      "FinalizedAt": "2026-12-11T03:03:07.564",
+      "RegisteredAt": "2026-12-11T03:03:07.575",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_030254",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_030254\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_031321",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T03:13:21.800",
+      "FinalizedAt": "2026-12-11T03:13:34.587",
+      "RegisteredAt": "2026-12-11T03:13:34.596",
+      "ScenarioSelector": 6,
+      "ScenarioID": 6,
+      "ScenarioName": "GPSOutageReference",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_031321",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_031321\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261211_032326",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-11T03:23:26.484",
+      "FinalizedAt": "2026-12-11T03:23:31.402",
+      "RegisteredAt": "2026-12-11T03:23:31.411",
+      "ScenarioSelector": 7,
+      "ScenarioID": 7,
+      "ScenarioName": "SimulatedControlFailure",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_032326",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261211_032326\\RunMetadata.json"
     }
   ]
 }
