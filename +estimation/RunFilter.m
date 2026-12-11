@@ -202,6 +202,26 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     % honest about the errors these parameters induce.
     Consider = estimation.InitializeConsider(Definition, Config);
 
+    % A2 (robustness cycle): seed the initialization cross covariance
+    % between the initial position error and the GNSS GM bias b_gm. The
+    % initial position is the GNSS measurement at PositionSourceTime_s,
+    % so dx_p is correlated with -b_gm (GM timing correlation included;
+    % see ConsiderInitCrossCovariance). The marginal P0 position block
+    % gains the bias variance once (double-counting guarded).
+    if Consider.Enabled && Consider.UseGNSSBias && ...
+            isfield(InitInfo, 'PositionSourceTime_s') && ...
+            ~isempty(InitInfo.PositionSourceTime_s)
+        [Consider, Filter.StateCovariance] = ...
+            estimation.ConsiderInitCrossCovariance( ...
+            Consider, Filter.StateCovariance, Config, ...
+            InitInfo.t_init_s, InitInfo.PositionSourceTime_s);
+    end
+
+    % Robustness cycle C: truth-independent sensor health monitoring.
+    % The monitor consumes only pre-gate NIS values (recorded above);
+    % it never modifies innovations, S, NIS or covariances.
+    HealthMonitor = estimation.SensorHealthMonitor(Config);
+
     U = struct();
     U.Time_s = zeros(MaxUpdates, 1);
     U.Type = zeros(MaxUpdates, 1);
@@ -551,13 +571,22 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                     H = [];
 
                     if ConsiderActive
+                        % A6 (robustness cycle): the base innovation
+                        % moments S and the innovation are the TOOLBOX
+                        % filter's own (sigma-point moments for the
+                        % UKF). Only the consider coupling terms are
+                        % added analytically; for GNSS position h is
+                        % linear in the states, so H*P*H' equals the
+                        % toolbox state term exactly and the full
+                        % expression is exact for both filters. For any
+                        % nonlinear h this would be a documented
+                        % first-order coupling (not used here).
                         H = Binding.Jacobian(Filter.State);
                         Hc3 = [eye(3), zeros(3, 6)];
                         Pxc = Consider.Pxc;
                         Pc = Consider.Pc;
-                        S = H * Filter.StateCovariance * H' + ...
-                            H * Pxc * Hc3' + Hc3 * Pxc' * H' + ...
-                            Hc3 * Pc * Hc3' + Binding.R;
+                        S = S + H * Pxc * Hc3' + Hc3 * Pxc' * H' + ...
+                            Hc3 * Pc * Hc3';
                         S = (S + S') / 2;
                     end
 
@@ -581,11 +610,26 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                     U.NIS(UpdateCount) = NIS;
                     U.NISNegativeFlag(UpdateCount) = NISNegative;
 
+                    % Robustness cycle C: sensor health decision from
+                    % the pre-gate NIS just recorded (GNSS position,
+                    % GNSS velocity, magnetometer codes only).
+                    HealthAction = 'Apply';
+
+                    if HealthMonitor.Enable && any(Events.Type(k) == [2, 3, 4])
+                        [HealthMonitor, ~, HealthAction] = ...
+                            estimation.MonitorUpdate( ...
+                            HealthMonitor, Events.Type(k), NIS, t_e);
+                    end
+
                     IsDiagnosticOnly = ...
                         strcmp(BindingName, 'MagneticField') && ...
                         ~Config.Magnetometer.EnableUpdates;
 
-                    if IsDiagnosticOnly
+                    if strcmp(HealthAction, 'Isolate')
+
+                        Outcome = 'Unavailable';
+
+                    elseif IsDiagnosticOnly
 
                         Outcome = 'DiagnosticOnly';
 
@@ -614,7 +658,7 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
                             [NewState, NewP, Consider] = ...
                                 estimation.ConsiderMeasurementUpdate( ...
                                 StateBefore, PBefore, Consider, z, ...
-                                zPredicted, H, Binding.R);
+                                zPredicted, H, Binding.R, S);
                             Filter.State = NewState;
                             Filter.StateCovariance = NewP;
                         else
@@ -777,6 +821,20 @@ function [Forward, RunLog] = RunFilter(Filter, FilterLabel, Timeline, Config, No
     RunLog.AirData = trimStruct(A, AirDataCount);
     RunLog.Events = RunEvents;
     RunLog.HoldRecords = HoldRecords;
+
+    % Robustness cycle C: sensor health summary (truth-independent).
+    HealthSummary = struct('ImuStatus', HealthMonitor.ImuStatus, ...
+        'ImuBasis', HealthMonitor.ImuBasis, 'Type', {{}});
+    for hh = 1:numel(HealthMonitor.Type)
+        HealthSummary.Type{hh} = struct( ...
+            'Code', hh, ...
+            'Status', HealthMonitor.Type(hh).Status, ...
+            'Updates', HealthMonitor.Type(hh).Updates, ...
+            'Detections', HealthMonitor.Type(hh).Detections, ...
+            'Isolations', HealthMonitor.Type(hh).Isolations, ...
+            'Events', {HealthMonitor.Type(hh).Events});
+    end
+    RunLog.SensorHealth = HealthSummary;
 
     % A2.2: explicit separation of every measurement category - applied,
     % gated, diagnostic-only, unavailable (ineligible by flags) and

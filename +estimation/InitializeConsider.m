@@ -1,25 +1,33 @@
 function Consider = InitializeConsider(Definition, Config)
 %INITIALIZECONSIDER Auxiliary consider-parameter channel.
 %
-%   Consider = INITIALIZIZECONSIDER(Definition, Config) builds the
+%   Consider = INITIALIZECONSIDER(Definition, Config) builds the
 %   auxiliary uncertainty propagation for the non-estimated consider
-%   parameters (audit priority P1/P2; Schmidt-Kalman consider
-%   treatment):
+%   parameters (Schmidt-Kalman consider treatment):
 %
 %       c = [b_gm (3); s_a (3); s_g (3)]
 %
 %       b_gm : GNSS position Gauss-Markov bias [m] (Block 5:
 %              sigma = [0.30 0.30 0.45] m, tau = 60 s). The measurement
 %              error of GNSS position contains b_gm directly.
-%       s_a  : accelerometer scale factor (constant per flight; Block 5
-%              sigma = 120 ppm). Enters the propagation multiplicatively.
-%       s_g  : gyroscope scale factor (constant per flight; Block 5
-%              sigma = 300 ppm). Enters the propagation multiplicatively.
+%       s_a  : accelerometer scale factor (constant per flight), sigma
+%              from the authoritative Block 5 configuration
+%              SensorNoiseConfig.Config.IMU.AccelScaleFactorSigma.
+%       s_g  : gyroscope scale factor (constant per flight), sigma from
+%              SensorNoiseConfig.Config.IMU.GyroScaleFactorSigma.
 %
-%   These parameters are NOT estimated (their mean stays at zero): their
+%   These parameters are NOT estimated (their means stay at zero): their
 %   uncertainty and its cross-correlation with the state are propagated
 %   so the state covariance honestly covers the errors they induce.
 %   No estimated state is added (15/18/21-state model unchanged).
+%
+%   Pxc is seeded at initialization by
+%   estimation.ConsiderInitCrossCovariance (GNSS-anchor correlation);
+%   it starts at zero here.
+%
+%   Error convention (consistent with the production update
+%   x <- x + K*nu): dx = x_true - x_nominal; measurement errors contain
+%   the consider parameters additively (+b_gm for GNSS position).
 %
 %   Consider fields:
 %       .Enabled        - master switch (Config.Consider.Enable)
@@ -29,7 +37,7 @@ function Consider = InitializeConsider(Definition, Config)
 %       .Pxc            - n x 9 state-consider cross covariance
 %       .PhiB, QB       - GM propagation of b_gm (per step)
 %       .SigB           - stationary sigma of b_gm
-%       .SigA, SigG     - scale factor sigmas (fractional)
+%       .SigA, SigG     - scale factor sigmas (fractional, Block 5)
 %
 %   INTERNAL function.
 
@@ -55,9 +63,25 @@ function Consider = InitializeConsider(Definition, Config)
     Consider.TauB = TauB;
     Consider.QBFactor = Consider.SigB .^ 2;   % stationary variance
 
-    % Block 5 scale factors (constant per flight).
-    Consider.SigA = 120e-6 * ones(3, 1);
-    Consider.SigG = 300e-6 * ones(3, 1);
+    % Block 5 scale factors (constant per flight), authoritative source:
+    % noisemodels.SensorNoiseConfig. Falls back to the historical values
+    % only if the installed Block 5 lacks the fields.
+    NoiseIMU = Config.Noise.IMU;
+
+    if isfield(NoiseIMU, 'AccelScaleFactorSigma')
+        Consider.SigA = NoiseIMU.AccelScaleFactorSigma * ones(3, 1);
+    else
+        Consider.SigA = 120e-6 * ones(3, 1);
+    end
+
+    if isfield(NoiseIMU, 'GyroScaleFactorSigma')
+        Consider.SigG = NoiseIMU.GyroScaleFactorSigma * ones(3, 1);
+    else
+        Consider.SigG = 300e-6 * ones(3, 1);
+    end
+
+    Consider.SigASource = 'SensorNoiseConfig.Config.IMU.AccelScaleFactorSigma';
+    Consider.SigGSource = 'SensorNoiseConfig.Config.IMU.GyroScaleFactorSigma';
 
     if Consider.UseGNSSBias
         Consider.Pc(1:3, 1:3) = diag(Consider.SigB .^ 2);

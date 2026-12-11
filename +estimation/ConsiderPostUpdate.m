@@ -8,12 +8,11 @@ function Consider = ConsiderPostUpdate(Consider, P, H, S)
 %   updated the state and P; this call updates the auxiliary channel:
 %
 %       K0  = P H' S^-1              (first-order toolbox gain)
-%       Kc  = Pxc' H' S^-1
-%       Pxc <- Pxc - K0 S Kc'  = (I - K0 H) Pxc - K0 Hc Pc ... (Hc = 0)
-%       Pc  <- Pc - Kc S Kc'
+%       Pxc <- Pxc - K0 H Pxc  = (I - K0 H) Pxc
 %
-%   For these measurement types Hc = 0, so the update reduces to
-%   Pxc <- Pxc - P H' S^-1 H Pxc and the corresponding Pc conditioning.
+%   For these measurement types Hc = 0 (no direct consider content), so
+%   the cross-covariance update reduces to the expression above. Pc is
+%   NOT conditioned (Schmidt treatment with frozen consider means).
 %   First order in the auxiliary channel only; the native recursion is
 %   untouched.
 %
