@@ -21,6 +21,7 @@ function Result = RunFullPipeline(Options)
 %       .NoiseSeed         nonnegative integer (default 20261210)    [generation]
 %       .Corruption        struct GNSS/IMU/Airspeed/Magnetometer %   [generation]
 %       .ExperimentLabel   free-text provenance label               [generation]
+%       .ShowPlots        logical (default false for batch; true in menu)
 %       .SkipEstimation    logical (default false) - generation only [FullPipeline]
 %       .RunID             existing run id                          [existing ops]
 %       .PreprocessID      existing preprocessing revision          [estimate/view]
@@ -87,6 +88,10 @@ function Result = RunFullPipeline(Options)
                 error('Pipeline:RunFullPipeline:UnknownOperation', ...
                     'Unknown Operation "%s".', Options.Operation);
         end
+        if Options.ShowPlots && any(strcmp(Options.Operation, ...
+                {'FullPipeline', 'EstimateExisting', 'PreprocessAndEstimate'}))
+            Result = showCompletedPlots(Result);
+        end
     catch ME
         fprintf('\n============================================================\n');
         fprintf(' CLEAN DIAGNOSIS\n');
@@ -112,6 +117,8 @@ function D = defaultOptions()
         'Corruption', struct('GNSS', 0, 'IMU', 0, 'Airspeed', 0, 'Magnetometer', 0), ...
         'ExperimentLabel', 'RunFullPipeline', ...
         'SkipEstimation', false, ...
+        'ShowPlots', false, ...
+        'Interactive', false, ...
         'RunID', '', ...
         'PreprocessID', '', ...
         'EstimationID', '');
@@ -137,31 +144,38 @@ function Result = runMenu(ProjectRoot)
         fprintf('------------------------------------------------------------\n');
         choice = askInt('Select option [0-7]: ', 0, 7);
 
+        try
         switch choice
             case 1
                 O = askGenerationConfig('FullPipeline');
-                Result = opFullPipeline(O);
+                O.ShowPlots = true; O.Interactive = true; Result = RunFullPipeline(O);
             case 2
                 O = askGenerationConfig('GenerateOnly');
-                Result = opGenerate(O);
+                O.ShowPlots = true; O.Interactive = true; Result = RunFullPipeline(O);
             case 3
                 O = selectExistingRun('PreprocessExisting');
-                if ~isempty(O), Result = opPreprocess(O); else, Result = lastStatus('Cancelled'); end
+                if ~isempty(O), O.ShowPlots = true; O.Interactive = true; Result = RunFullPipeline(O); else, Result = lastStatus('Cancelled'); end
             case 4
                 O = selectExistingRun('EstimateExisting');
-                if ~isempty(O), Result = opEstimate(O); else, Result = lastStatus('Cancelled'); end
+                if ~isempty(O), O.ShowPlots = true; O.Interactive = true; Result = RunFullPipeline(O); else, Result = lastStatus('Cancelled'); end
             case 5
                 O = selectExistingRun('PreprocessAndEstimate');
-                if ~isempty(O), Result = opPreprocessAndEstimate(O); else, Result = lastStatus('Cancelled'); end
+                if ~isempty(O), O.ShowPlots = true; O.Interactive = true; Result = RunFullPipeline(O); else, Result = lastStatus('Cancelled'); end
             case 6
                 O = selectExistingRun('ViewResults');
-                if ~isempty(O), Result = opViewResults(O); else, Result = lastStatus('Cancelled'); end
+                if ~isempty(O), O.ShowPlots = true; O.Interactive = true; Result = RunFullPipeline(O); else, Result = lastStatus('Cancelled'); end
             case 7
                 Result = opBrowseRuns(struct('Operation', 'BrowseRuns'));
             case 0
                 fprintf('\nExiting MAJOR launcher.\n');
                 Result = struct('Operation', 'Menu', 'Status', 'Exited');
                 return;
+        end
+
+        catch ME
+            fprintf(2, 'Operation failed: %s\n', ME.message);
+            Result = struct('Operation','Menu','Status','Failed', ...
+                'ErrorIdentifier',ME.identifier,'ErrorMessage',ME.message);
         end
 
         fprintf('\n--- Operation finished (Status: %s). Returning to menu. ---\n', ...
@@ -178,9 +192,10 @@ function R = lastStatus(S)
 end
 
 %% ---- interactive input helpers ---------------------------------------
-function V = askInt(prompt, lo, hi)
+function V = askInt(prompt, lo, hi, default)
     while true
-        V = input(prompt);
+        raw = strtrim(input(prompt, 's'));
+        if isempty(raw) && nargin >= 4, V = default; else, V = str2double(raw); end
         if isnumeric(V) && isscalar(V) && isfinite(V) && V == floor(V) && V >= lo && V <= hi
             return;
         end
@@ -217,7 +232,9 @@ function O = askGenerationConfig(Operation)
         O.Corruption = struct('GNSS', 0, 'IMU', 0, 'Airspeed', 0, 'Magnetometer', 0);
     end
 
-    O.NoiseSeed = askInt('Noise seed (nonnegative integer): ', 0, intmax('int32'));
+    D = defaultOptions();
+    O.NoiseSeed = askInt(sprintf('Noise seed [Enter = %d]: ', D.NoiseSeed), ...
+        0, double(intmax('int32')), D.NoiseSeed);
     O.ExperimentLabel = askString('Experiment label: ', 'RunFullPipeline');
 
     fprintf('\n--- Configuration summary ---\n');
@@ -233,7 +250,7 @@ end
 
 function P = askPercent(prompt)
     while true
-        P = input(prompt);
+        P = str2double(strtrim(input(prompt, 's')));
         if isnumeric(P) && isscalar(P) && isfinite(P) && P >= 0 && P <= 100, return; end
         fprintf(2, '  Enter a percentage between 0 and 100.\n');
     end
@@ -282,7 +299,7 @@ function O = selectExistingRun(Operation)
         'Corruption', struct('GNSS', 0, 'IMU', 0, 'Airspeed', 0, 'Magnetometer', 0));
 
     % Estimation/View need a preprocessing revision.
-    if any(strcmp(Operation, {'EstimateExisting', 'PreprocessAndEstimate', 'ViewResults'}))
+    if any(strcmp(Operation, {'EstimateExisting', 'ViewResults'}))
         PPs = listPreprocessRevisions(RunID);
         if isempty(PPs) && strcmp(Operation, 'EstimateExisting')
             fprintf(2, '  No preprocessing revisions for %s (use op 3 or 5 first).\n', RunID);
@@ -300,6 +317,18 @@ function O = selectExistingRun(Operation)
     % View also needs an estimation revision.
     if strcmp(Operation, 'ViewResults')
         ESs = listEstimationRevisions(RunID);
+        if isfield(O,'PreprocessID')
+            keep = false(size(ESs));
+            for k = 1:numel(ESs)
+                try
+                    R = jsondecode(fileread(fullfile(projectPaths().EstimationRoot,RunID,ESs{k},'EstimationReport.json')));
+                    keep(k) = strcmp(R.RunInfo.PreprocessID,O.PreprocessID);
+                catch
+                    % Unreadable reports are not eligible for this selection.
+                end
+            end
+            ESs = ESs(keep);
+        end
         if isempty(ESs)
             fprintf(2, '  No estimation revisions for %s (run estimation first).\n', RunID);
             O = []; return;
@@ -338,9 +367,10 @@ end
 
 function P = projectPaths()
     P = struct();
-    P.RunRoot = fullfile(pwd, 'production', 'Runs');
-    P.PreprocessedRoot = fullfile(pwd, 'production', 'Preprocessed');
-    P.EstimationRoot = fullfile(pwd, 'production', 'Estimation');
+    Root = fileparts(mfilename('fullpath'));
+    P.RunRoot = fullfile(Root, 'production', 'Runs');
+    P.PreprocessedRoot = fullfile(Root, 'production', 'Preprocessed');
+    P.EstimationRoot = fullfile(Root, 'production', 'Estimation');
 end
 
 %% ======================================================================
@@ -373,7 +403,7 @@ function Result = opPreprocess(Options)
     % Full InspectRun eligibility check first (never overwrite source/revision).
     Inspection = preprocessing.InspectRun(RunID, preprocessing.PreprocessingConfig());
     fprintf('  InspectRun eligibility: %s\n', char(string(Inspection.Eligibility)));
-    if ~askYesNo('Create a NEW preprocessing revision? [y/N]: ')
+    if Options.Interactive && ~askYesNo('Create a NEW preprocessing revision? [y/N]: ')
         Result = lastStatus('Cancelled'); return;
     end
     PPResult = preprocessStage(RunID);
@@ -535,68 +565,110 @@ end
 %% ======================================================================
 %  RESULT VIEWER (ordinary MATLAB figures; Block 12 dashboard NOT implemented)
 %  ======================================================================
+function Result = showCompletedPlots(Result)
+    if ~strcmp(Result.Status, 'Completed') || ~isfield(Result, 'EstimationID') || ...
+            isempty(Result.EstimationID), return; end
+    try
+        M = load(fullfile(Result.EstimationDirectory, 'EstimationResults.mat'), 'EstimationResults');
+        plotResults(M.EstimationResults, Result.RunID, Result.EstimationID);
+        Result.PlotStatus = 'Completed';
+    catch ME
+        Result.PlotStatus = 'Failed';
+        Result.PlotError = ME.message;
+        fprintf(2, 'Estimation saved successfully; plotting failed: %s\n', ME.message);
+    end
+end
+
 function plotResults(ER, RunID, EstimationID)
-    if ~isfield(ER, 'Forward'), fprintf('  No Forward results to plot.\n'); return; end
-    T = ER.Forward.EKF.Time_s(:);
-    Xe = ER.Forward.EKF.State;
-    Xu = ER.Forward.UKF.State;
-    Ce = ER.Forward.EKF.CovDiag;
-    % Ground truth (position/velocity/attitude) if evaluated.
-    hasGT = isfield(ER, 'Evaluation') && isfield(ER.Evaluation, 'ForwardEKF');
-    % State layout: [pN pE pD vN vE vD roll pitch yaw bax bay baz bgx bgy bgz]
-    figure('Name', '3D trajectory (NED)', 'Color', 'w');
-    plot3(Xe(:,1), Xe(:,2), -Xe(:,3), 'b-', 'LineWidth', 1.2); grid on;
-    xlabel('North (m)'); ylabel('East (m)'); zlabel('Altitude (m)');
-    title(sprintf('EKF 3D trajectory - %s', RunID), 'Interpreter', 'none');
-
-    figure('Name', 'EKF vs UKF position', 'Color', 'w');
-    nm = {'pN (m)', 'pE (m)', 'pD (m)'};
-    for a = 1:3
-        subplot(3,1,a); plot(T, Xe(:,a), 'b-', T, Xu(:,a), 'r--'); grid on;
-        ylabel(nm{a}); legend('EKF','UKF');
+    E = ER.Forward.EKF; U = ER.Forward.UKF;
+    Te = E.Time_s(:); Tu = U.Time_s(:);
+    Xe = E.State; Xu = U.State;
+    Ce = E.CovDiag; Cu = U.CovDiag;
+    if isfield(E,'Valid'), Xe(~logical(E.Valid(:)),:) = NaN; end
+    if isfield(U,'Valid'), Xu(~logical(U.Valid(:)),:) = NaN; end
+    Tag = sprintf('%s | %s', RunID, EstimationID);
+    % Evaluation stores estimate-minus-truth errors on each filter time grid.
+    Ge = []; Gu = [];
+    if isfield(ER,'Evaluation')
+        Ge = truthPosition(ER.Evaluation,'ForwardEKF',Xe);
+        Gu = truthPosition(ER.Evaluation,'ForwardUKF',Xu);
     end
-    xlabel('Time (s)'); sgtitle('Position: EKF vs UKF');
-
-    figure('Name', 'Velocity', 'Color', 'w');
-    vn = {'vN (m/s)', 'vE (m/s)', 'vD (m/s)'};
-    for a = 1:3
-        subplot(3,1,a); plot(T, Xe(:,3+a), 'b-', T, Xu(:,3+a), 'r--'); grid on;
-        ylabel(vn{a}); legend('EKF','UKF');
+    % Three separate trajectory figures, with common local NED convention.
+    for k = 1:3
+        names = {'3D trajectory (NED) - EKF','3D trajectory (NED) - UKF','3D trajectory (NED) - EKF vs UKF'};
+        titles = {'EKF 3D trajectory','UKF 3D trajectory','Combined 3D trajectory'};
+        figure('Name',names{k},'Color','w'); hold on;
+        G = Ge; if k == 2 || isempty(G), G = Gu; end
+        if ~isempty(G), plot3(G(:,1),G(:,2),-G(:,3),'k-','LineWidth',1.5,'DisplayName','Ground truth'); end
+        if k ~= 2, plot3(Xe(:,1),Xe(:,2),-Xe(:,3),'b-','LineWidth',1.2,'DisplayName','EKF'); end
+        if k ~= 1, plot3(Xu(:,1),Xu(:,2),-Xu(:,3),'r--','LineWidth',1.2,'DisplayName','UKF'); end
+        grid on; view(3); axis normal; axis auto;
+        xlabel('North (m)'); ylabel('East (m)'); zlabel('Up relative to NED origin (m)');
+        legend('Location','best'); title(sprintf('%s - %s',titles{k},RunID),'Interpreter','none');
     end
-    xlabel('Time (s)'); sgtitle('Velocity: EKF vs UKF');
-
-    figure('Name', 'Attitude', 'Color', 'w');
-    an = {'roll (deg)', 'pitch (deg)', 'yaw (deg)'};
-    for a = 1:3
-        subplot(3,1,a); plot(T, rad2deg(Xe(:,6+a)), 'b-', T, rad2deg(Xu(:,6+a)), 'r--'); grid on;
-        ylabel(an{a}); legend('EKF','UKF');
+    groups = {'EKF vs UKF position','Velocity','Attitude'};
+    groupTitles = {'Position: EKF vs UKF','Velocity: EKF vs UKF','Attitude (ZYX): EKF vs UKF'};
+    labels = {{'pN (m)','pE (m)','pD (m)'}, ...
+        {'vN (m/s)','vE (m/s)','vD (m/s)'}, {'Roll (deg)','Pitch (deg)','Yaw (deg)'}};
+    for g = 1:3
+        figure('Name',groups{g},'Color','w');
+        for a = 1:3
+            c = (g-1)*3+a; ye = Xe(:,c); yu = Xu(:,c);
+            if g == 3, ye = rad2deg(ye); yu = rad2deg(yu); end
+            subplot(3,1,a); plot(Te,ye,'b-',Tu,yu,'r--'); grid on;
+            ylabel(labels{g}{a}); legend('EKF','UKF','Location','best');
+        end
+        xlabel('Time (s)'); sgtitle(groupTitles{g});
     end
-    xlabel('Time (s)'); sgtitle('Attitude (ZYX): EKF vs UKF');
-
-    % Estimated uncertainty (position 1-sigma bounds) from CovDiag.
-    figure('Name', 'Estimated position uncertainty', 'Color', 'w');
+    figure('Name','Estimated position uncertainty','Color','w');
     for a = 1:3
-        subplot(3,1,a);
-        s = sqrt(max(Ce(:,a), 0));
-        plot(T, Xe(:,a), 'b-', T, Xe(:,a)+s, 'b:', T, Xe(:,a)-s, 'b:'); grid on;
-        ylabel(nm{a});
+        subplot(3,1,a); hold on;
+        se = sqrt(max(Ce(:,a),0)); su = sqrt(max(Cu(:,a),0));
+        plot(Te,Xe(:,a),'b-', 'DisplayName','EKF');
+        plot(Te,Xe(:,a)+se,'b:', 'DisplayName','EKF +/-1 sigma');
+        plot(Te,Xe(:,a)-se,'b:', 'HandleVisibility','off');
+        plot(Tu,Xu(:,a),'r--', 'DisplayName','UKF');
+        plot(Tu,Xu(:,a)+su,'r:', 'DisplayName','UKF +/-1 sigma');
+        plot(Tu,Xu(:,a)-su,'r:', 'HandleVisibility','off');
+        grid on; ylabel(labels{1}{a}); legend('Location','best');
     end
-    xlabel('Time (s)'); sgtitle('EKF position \pm1\sigma (estimated uncertainty)');
-
-    % NIS / NEES diagnostics if present.
-    if isfield(ER, 'Diagnostics') && isfield(ER.Diagnostics, 'Innovations') && ...
-            isfield(ER.Diagnostics.Innovations, 'EKF')
-        Inn = ER.Diagnostics.Innovations.EKF;
-        if isfield(Inn, 'NIS') && isfield(Inn, 'Time_s')
-            figure('Name', 'NIS diagnostics', 'Color', 'w');
-            plot(Inn.Time_s(:), Inn.NIS(:), 'k.'); grid on;
-            xlabel('Time (s)'); ylabel('NIS'); title('EKF NIS (all update types)');
+    xlabel('Time (s)'); sgtitle('EKF and UKF position uncertainty (±1 sigma)');
+    if ~isempty(Ge) && ~isempty(Gu)
+        figure('Name','3D position error','Color','w');
+        plot(Te,vecnorm(Xe(:,1:3)-Ge,2,2),'b-',Tu,vecnorm(Xu(:,1:3)-Gu,2,2),'r--');
+        grid on; xlabel('Time (s)'); ylabel('3D position error (m)'); legend('EKF','UKF');
+        title({'Position error against truth',Tag},'Interpreter','none');
+    end
+    if isfield(ER,'Diagnostics') && isfield(ER.Diagnostics,'Innovations')
+        I = ER.Diagnostics.Innovations;
+        if isfield(I,'EKF') && isfield(I,'UKF') && all(isfield(I.EKF,{'Time_s','NIS'})) && all(isfield(I.UKF,{'Time_s','NIS'}))
+            figure('Name','NIS diagnostics','Color','w');
+            plot(I.EKF.Time_s(:),I.EKF.NIS(:),'b.',I.UKF.Time_s(:),I.UKF.NIS(:),'r.');
+            grid on; xlabel('Time (s)'); ylabel('NIS'); legend('EKF','UKF');
+            title({'NIS (all update types; no common threshold assumed)',Tag},'Interpreter','none');
         end
     end
-    fprintf('  Plotted trajectory, position/velocity/attitude (EKF vs UKF), uncertainty bounds');
-    if hasGT, fprintf(', evaluation available'); end
-    fprintf('.\n');
-    fprintf('  (Smoothing plots are only drawn when smoothing results exist and are enabled.)\n');
+    if isfield(ER,'Evaluation') && all(isfield(ER.Evaluation,{'ForwardEKF','ForwardUKF'}))
+        A = ER.Evaluation.ForwardEKF; B = ER.Evaluation.ForwardUKF;
+        if isfield(A,'NEES') && isfield(B,'NEES') && numel(A.NEES)==numel(Te) && numel(B.NEES)==numel(Tu)
+            figure('Name','NEES diagnostics','Color','w');
+            plot(Te,A.NEES(:),'b-',Tu,B.NEES(:),'r--'); grid on;
+            xlabel('Time (s)'); ylabel('NEES'); legend('EKF','UKF');
+            title({'Truth-based NEES',Tag},'Interpreter','none');
+        end
+    end
+    drawnow;
+    fprintf('  Result figures displayed.\n');
+    if isempty(Ge) || isempty(Gu), fprintf('  Ground truth unavailable for one or both filters; omitted where unavailable.\n'); end
+end
+
+function G = truthPosition(Evaluation, Field, X)
+    G = [];
+    if ~isfield(Evaluation,Field), return; end
+    M = Evaluation.(Field);
+    if isfield(M,'PositionError_m') && isequal(size(M.PositionError_m),size(X(:,1:3)))
+        G = X(:,1:3)-M.PositionError_m;
+    end
 end
 
 %% ======================================================================

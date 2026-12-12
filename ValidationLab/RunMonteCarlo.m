@@ -54,7 +54,14 @@ function Summary = RunMonteCarlo(ScenarioName, NSamples, Seed0, ...
     end
 
     if nargin < 5 || isempty(ValRoot)
-        ValRoot = 'C:\Users\lalit\OneDrive\Documents\Aditya Docs\ENGINEERING\MAJOR_ValidationLab';
+        % Path-only portability fix: resolve the ENGINEERING parent from this
+        % file's location (MAJOR/ValidationLab -> MAJOR -> ENGINEERING) and use
+        % an external archive output workspace. Explicit ValRoot still overrides.
+        % No numerical behaviour, seeds or statistics are changed.
+        ThisFile = mfilename('fullpath');
+        ProjectRoot = fileparts(fileparts(ThisFile));
+        EngineeringRoot = fileparts(ProjectRoot);
+        ValRoot = fullfile(EngineeringRoot, 'MAJOR_ARCHIVE', 'Validation_Runtime_Outputs');
     end
 
     if nargin < 6 || isempty(EnableGNSSVelocityBiasStates)
