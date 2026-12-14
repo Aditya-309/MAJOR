@@ -178,16 +178,8 @@ function Report = BuildEstimationReport(RunID, PreprocessID, EstimationID, Confi
         'Gating', Config.MeasurementPolicy.Gate);
 
     Report.Forward = struct( ...
-        'EKF', struct( ...
-            'Steps', numel(ForwardEKF.Time_s), ...
-            'Predicts', ForwardEKF.PredictCount, ...
-            'TimeRange_s', [ForwardEKF.Time_s(1), ForwardEKF.Time_s(end)], ...
-            'FinalSigmaPosition_m', sqrt(ForwardEKF.CovDiag(end, 1:3))), ...
-        'UKF', struct( ...
-            'Steps', numel(ForwardUKF.Time_s), ...
-            'Predicts', ForwardUKF.PredictCount, ...
-            'TimeRange_s', [ForwardUKF.Time_s(1), ForwardUKF.Time_s(end)], ...
-            'FinalSigmaPosition_m', sqrt(ForwardUKF.CovDiag(end, 1:3))));
+        'EKF', forwardSummary(ForwardEKF), ...
+        'UKF', forwardSummary(ForwardUKF));
 
     Report.Smoothing = struct( ...
         'EKF', SmoothingSummary(SmoothingEKF), ...
@@ -392,5 +384,33 @@ function Summary = EvaluationSummary(Evaluation)
             'not a ranking or a certification.'];
         Summary.SmoothingNEESDelta = Delta;
     end
+
+end
+
+function Summary = forwardSummary(Forward)
+%FORWARDSUMMARY Forward-pass summary for the report.
+%
+%   Authorized guard (F03, 2026-12-13): a zero-step series is an
+%   intentionally NOT-EXECUTED estimator chain and is summarized
+%   explicitly as Status 'NotExecuted' (NaN time range, zero predicts,
+%   NaN sigma) - no numerical summary is fabricated for an absent
+%   chain. Executed chains produce byte-identical summaries to the
+%   historical inline construction.
+
+    Summary = struct();
+
+    if numel(Forward.Time_s) == 0
+        Summary.Steps = 0;
+        Summary.Predicts = 0;
+        Summary.TimeRange_s = [NaN, NaN];
+        Summary.FinalSigmaPosition_m = nan(1, 3);
+        Summary.Status = 'NotExecuted';
+        return
+    end
+
+    Summary.Steps = numel(Forward.Time_s);
+    Summary.Predicts = Forward.PredictCount;
+    Summary.TimeRange_s = [Forward.Time_s(1), Forward.Time_s(end)];
+    Summary.FinalSigmaPosition_m = sqrt(Forward.CovDiag(end, 1:3));
 
 end

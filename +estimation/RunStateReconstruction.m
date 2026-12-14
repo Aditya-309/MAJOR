@@ -25,6 +25,22 @@ function Result = RunStateReconstruction(RunID, PreprocessID, Config, Options)
 %                              Config.Output.EstimationRoot or
 %                              production/Estimation)
 %       .EnableExport        - default true
+%       .EstimatorSelection  - estimator execution selection (F03,
+%                              authorized backward-compatible extension):
+%                              '' (default) or 'Both' run BOTH chains -
+%                              the historical behavior, unchanged;
+%                              'EKF' or 'UKF' runs ONLY the selected
+%                              chain (actual single-chain execution).
+%                              The unselected chain is never computed and
+%                              is recorded explicitly as Status
+%                              'NotExecuted' in Results.Forward,
+%                              Results.Smoothed and its diagnostics,
+%                              evaluation and report slots. No estimator
+%                              mathematics, state architecture,
+%                              initialization, tuning, process or
+%                              measurement models, gating, health
+%                              monitoring or covariance handling is
+%                              changed by this selection.
 %
 %   Output: Result struct with EstimationID, OutputDirectory, export and
 %   validation records, the summary metrics and the diagnostics event
@@ -120,18 +136,37 @@ function Result = RunStateReconstruction(RunID, PreprocessID, Config, Options)
     %   back to the original sequential execution below, so the flow can
     %   never break.
 
+    %   F03 (authorized extension): Options.EstimatorSelection may
+    %   restrict actual execution to one chain. Selection never changes
+    %   any math - only which chains are computed.
+
+    [RunEKF, RunUKF] = resolveEstimatorSelection( ...
+        Options.EstimatorSelection);
+
     MemBefore_MB = memoryInUseMB();
     tStart = tic;
 
-    FilterEKF = estimation.CreateEKF(x0, P0, EffectiveConfig, ...
-        NoiseModels, MaxSmoothingSteps);
-    FilterUKF = estimation.CreateUKF(x0, P0, EffectiveConfig, ...
-        NoiseModels, MaxSmoothingSteps);
+    FilterEKF = [];
+    FilterUKF = [];
 
-    Chains = runFilterChainsParallel(FilterEKF, FilterUKF, ...
-        Timeline, EffectiveConfig, NoiseModels, InitInfo);
+    if RunEKF
+        FilterEKF = estimation.CreateEKF(x0, P0, EffectiveConfig, ...
+            NoiseModels, MaxSmoothingSteps);
+    end
 
-    if isempty(Chains)
+    if RunUKF
+        FilterUKF = estimation.CreateUKF(x0, P0, EffectiveConfig, ...
+            NoiseModels, MaxSmoothingSteps);
+    end
+
+    Chains = {};
+
+    if RunEKF && RunUKF
+        Chains = runFilterChainsParallel(FilterEKF, FilterUKF, ...
+            Timeline, EffectiveConfig, NoiseModels, InitInfo, P0);
+    end
+
+    if RunEKF && RunUKF && isempty(Chains)
 
         % Original sequential path (kept bit-for-bit as the fallback).
 
@@ -152,7 +187,7 @@ function Result = RunStateReconstruction(RunID, PreprocessID, Config, Options)
             EffectiveConfig, ForwardUKF, P0);
         SmoothingTime_s = toc(tStart);
 
-    else
+    elseif RunEKF && RunUKF
 
         [ForwardEKF, RunLogEKF, SmoothingEKF, Tf1, Ts1, ...
             ForwardUKF, RunLogUKF, SmoothingUKF, Tf2, Ts2] = Chains{:};
@@ -162,15 +197,66 @@ function Result = RunStateReconstruction(RunID, PreprocessID, Config, Options)
         ForwardTime_s = max(Tf1, Tf2);
         SmoothingTime_s = max(Ts1, Ts2);
 
+    else
+
+        % Single-chain execution (F03): only the selected estimator is
+        % computed. The unselected chain is not executed and is recorded
+        % as an explicit 'NotExecuted' placeholder throughout.
+        tStart = tic;
+
+        if RunEKF
+
+            [ForwardEKF, RunLogEKF] = estimation.RunFilter(FilterEKF, ...
+                'EKF', Timeline, EffectiveConfig, NoiseModels, InitInfo);
+            ForwardTime_s = toc(tStart);
+
+            tStart = tic;
+            SmoothingEKF = estimation.RunSmoothing(FilterEKF, 'EKF', ...
+                EffectiveConfig, ForwardEKF, P0);
+            SmoothingTime_s = toc(tStart);
+
+        else
+
+            [ForwardUKF, RunLogUKF] = estimation.RunFilter(FilterUKF, ...
+                'UKF', Timeline, EffectiveConfig, NoiseModels, InitInfo);
+            ForwardTime_s = toc(tStart);
+
+            tStart = tic;
+            SmoothingUKF = estimation.RunSmoothing(FilterUKF, 'UKF', ...
+                EffectiveConfig, ForwardUKF, P0);
+            SmoothingTime_s = toc(tStart);
+
+        end
+
+    end
+
+    % Explicit placeholders for a not-executed chain (never fabricated
+    % estimates: zero-row series with Status 'NotExecuted', built from
+    % the executed chain's exact field schema so every downstream reader
+    % and struct-array concatenation sees matching field sets).
+    if ~RunEKF
+        ForwardEKF = notExecutedSeriesLike(ForwardUKF);
+        RunLogEKF = emptyRunLogLike(RunLogUKF);
+        SmoothingEKF = notExecutedSmoothingLike(SmoothingUKF);
+    end
+
+    if ~RunUKF
+        ForwardUKF = notExecutedSeriesLike(ForwardEKF);
+        RunLogUKF = emptyRunLogLike(RunLogEKF);
+        SmoothingUKF = notExecutedSmoothingLike(SmoothingEKF);
     end
 
     MemAfter_MB = memoryInUseMB();
 
     if ~isempty(SmoothingLimitation)
-        SmoothingEKF.Limitation = SmoothingLimitation;
-        SmoothingEKF.Status = 'ResourceLimited';
-        SmoothingUKF.Limitation = SmoothingLimitation;
-        SmoothingUKF.Status = 'ResourceLimited';
+        if RunEKF
+            SmoothingEKF.Limitation = SmoothingLimitation;
+            SmoothingEKF.Status = 'ResourceLimited';
+        end
+        if RunUKF
+            SmoothingUKF.Limitation = SmoothingLimitation;
+            SmoothingUKF.Status = 'ResourceLimited';
+        end
     end
 
     %% 7. Diagnostics
@@ -280,9 +366,26 @@ function Result = RunStateReconstruction(RunID, PreprocessID, Config, Options)
     Result.RunID = RunID;
     Result.PreprocessID = PreprocessID;
     Result.EstimationID = EstimationID;
-    Result.OutputDirectory = Export.TargetDirectory;
+
+    % F03: EnableExport=false has no target directory; guard the access
+    % (previously this option crashed on the missing field).
+    if isfield(Export, 'TargetDirectory')
+        Result.OutputDirectory = Export.TargetDirectory;
+    else
+        Result.OutputDirectory = '';
+    end
+
     Result.Export = Export;
     Result.InitInfo = InitInfo;
+
+    % F03 (authorized extension): the computed chain series are returned
+    % directly so downstream analysis can consume single-chain results
+    % without export. Additive fields - existing consumers unchanged.
+    Result.EstimatorSelection = Options.EstimatorSelection;
+    Result.Forward = Results.Forward;
+    Result.Smoothed = Results.Smoothed;
+    Result.Evaluation = Evaluation;
+
     Result.Summary = struct( ...
         'ForwardEKFSteps', numel(ForwardEKF.Time_s), ...
         'ForwardUKFSteps', numel(ForwardUKF.Time_s), ...
@@ -309,7 +412,8 @@ function Options = applyOptionDefaults(Options)
     Defaults = struct( ...
         'ProjectRootOverride', '', ...
         'OutputRoot', '', ...
-        'EnableExport', true);
+        'EnableExport', true, ...
+        'EstimatorSelection', '');
     Names = fieldnames(Defaults);
 
     for Index = 1:numel(Names)
@@ -362,12 +466,17 @@ function MB = memoryInUseMB()
 end
 
 function Chains = runFilterChainsParallel(FilterEKF, FilterUKF, ...
-        Timeline, Config, NoiseModels, InitInfo)
+        Timeline, Config, NoiseModels, InitInfo, P0)
 %RUNFILTERCHAINSPARALLEL Two independent filter chains on two workers.
 %
 %   Returns {} whenever parallel execution is unavailable or fails; the
 %   caller then runs the original sequential path unchanged. The per-
 %   filter math is identical either way - only scheduling differs.
+%
+%   Authorized fix (2026-12-13): P0 is now passed explicitly. It was
+%   previously referenced here but never received, so the parallel path
+%   silently fell back to sequential on every call (outputs were
+%   identical either way - only the scheduling speedup was lost).
 
     Chains = {};
 
@@ -426,5 +535,103 @@ function [Forward, RunLog, Smoothing, TForward_s, TSmooth_s] = ...
     t0 = tic;
     Smoothing = estimation.RunSmoothing(Filter, Label, Config, Forward, P0);
     TSmooth_s = toc(t0);
+
+end
+
+function [RunEKF, RunUKF] = resolveEstimatorSelection(Selection)
+%RESOLVEESTIMATORSELECTION Map Options.EstimatorSelection to chain flags.
+%
+%   Authorized F03 extension (2026-12-13). '' or 'Both' selects BOTH
+%   chains - the historical behavior. Anything else must name exactly
+%   one estimator. Selection never touches estimator mathematics.
+
+    if isempty(Selection)
+        RunEKF = true;
+        RunUKF = true;
+        return
+    end
+
+    if ~(ischar(Selection) || (isstring(Selection) && isscalar(Selection)))
+        error( ...
+            'Estimation:RunStateReconstruction:InvalidEstimatorSelection', ...
+            'EstimatorSelection must be a text scalar.');
+    end
+
+    switch lower(strtrim(char(Selection)))
+        case {'', 'both', 'ekf+ukf', 'all'}
+            RunEKF = true;
+            RunUKF = true;
+        case 'ekf'
+            RunEKF = true;
+            RunUKF = false;
+        case 'ukf'
+            RunEKF = false;
+            RunUKF = true;
+        otherwise
+            error( ...
+                ['Estimation:RunStateReconstruction:' ...
+                 'UnknownEstimatorSelection'], ...
+                ['EstimatorSelection "%s" is not supported (use ', ...
+                 '''EKF'', ''UKF'' or ''Both'').'], char(Selection));
+    end
+
+end
+
+function S = notExecutedSeriesLike(Like)
+%NOTEXECUTEDSERIESLIKE Zero-row forward series on the executed schema.
+
+    S = zeroRowStruct(Like);
+    S.Status = 'NotExecuted';
+    S.Note = 'Estimator chain not executed (estimator selection).';
+
+end
+
+function S = notExecutedSmoothingLike(Like)
+%NOTEXECUTEDSMOOTHINGLIKE Zero-row smoothing record on the executed schema.
+
+    S = zeroRowStruct(Like);
+    S.Status = 'NotExecuted';
+    S.Limitation = '';
+    S.Note = 'Estimator chain not executed (estimator selection).';
+
+end
+
+function Log = emptyRunLogLike(Like)
+%EMPTYRUNLOGLIKE Zero-row run log on the executed schema.
+
+    Log = zeroRowStruct(Like);
+
+end
+
+function S = zeroRowStruct(Like)
+%ZEROROWSTRUCT Recursively zero-row a data struct; keep its field set.
+%
+%   Used only for NOT-EXECUTED estimator-chain placeholders. Every
+%   numeric/logical/cell array becomes zero-row; struct arrays become
+%   empty struct arrays with the same fields; scalar structs recurse.
+%   Nothing here is a computed estimate.
+
+    S = Like;
+    Names = fieldnames(Like);
+
+    for Index = 1:numel(Names)
+        V = Like.(Names{Index});
+
+        if isstruct(V)
+            if isscalar(V) && ~isempty(fieldnames(V))
+                S.(Names{Index}) = zeroRowStruct(V);
+            else
+                S.(Names{Index}) = V([]);
+            end
+        elseif isnumeric(V) || islogical(V)
+            S.(Names{Index}) = zeros(0, size(V, 2), 'like', V);
+        elseif ischar(V)
+            S.(Names{Index}) = '';
+        elseif iscell(V)
+            S.(Names{Index}) = cell(0, size(V, 2));
+        else
+            S.(Names{Index}) = V([]);
+        end
+    end
 
 end

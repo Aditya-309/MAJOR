@@ -65,6 +65,19 @@ function Metrics = CalculateEstimationMetrics(Estimate, Truth, Config, Label)
     PosErrV = PosErr(ValidRow, :);
     VelErrV = VelErr(ValidRow, :);
 
+    % Authorized guard (F03 estimator selection, 2026-12-13): a zero-step
+    % estimate series means the estimator chain was NOT EXECUTED (never
+    % an empty real measurement set). It is recorded explicitly as
+    % Status 'NotExecuted' with NaN summary metrics and empty detail
+    % arrays, and is counted as excluded rows. Valid inputs are processed
+    % exactly as before - this branch is unreachable for them.
+    if Steps == 0
+
+        Metrics = notExecutedMetrics(Label, Definition);
+        return
+
+    end
+
     Metrics = struct();
     Metrics.Label = Label;
     Metrics.StepCount = Steps;
@@ -402,4 +415,54 @@ function Err = navAttitudeError(EtaEst, EtaTrue)
         wrapToPiLocal(EtaEst(1) - EtaTrue(1)), ...
         EtaEst(2) - EtaTrue(2), ...
         wrapToPiLocal(EtaEst(3) - EtaTrue(3))];
+end
+
+function Metrics = notExecutedMetrics(Label, Definition)
+%NOTEXECUTEDMETRICS Explicit record for a not-executed estimator chain.
+%
+%   Authorized guard (F03, 2026-12-13). Carries the SAME field names as a
+%   normal metrics record so every downstream reader works unchanged;
+%   all summaries are NaN and all detail arrays are empty. Nothing here
+%   is a computed estimate.
+
+    Metrics = struct();
+    Metrics.Label = Label;
+    Metrics.StepCount = 0;
+    Metrics.EvaluatedRows = 0;
+    Metrics.ExcludedRows = 0;
+    Metrics.InvalidEstimateRows = 0;
+    Metrics.TimeRange_s = [NaN, NaN];
+    Metrics.PositionError_m = zeros(0, 3);
+    Metrics.PositionRMSE_m = nan(1, 3);
+    Metrics.PositionMaxAbs_m = nan(1, 3);
+    Metrics.Position3DRMSE_m = NaN;
+    Metrics.Position3DMax_m = NaN;
+    Metrics.VelocityError_mps = zeros(0, 3);
+    Metrics.VelocityRMSE_mps = nan(1, 3);
+    Metrics.VelocityMaxAbs_mps = nan(1, 3);
+    Metrics.AttitudeAngularError_rad = zeros(0, 1);
+    Metrics.AttitudeAngularRMSE_rad = NaN;
+    Metrics.AttitudeAngularMax_rad = NaN;
+    Metrics.NEESMethod = 'NotExecuted';
+    Metrics.NEES = zeros(0, 1);
+    Metrics.NEESMean = NaN;
+    Metrics.NEESDiag = zeros(0, 1);
+    Metrics.NEESDiagMean = NaN;
+    Metrics.NEESPsdRejectedRows = 0;
+    Metrics.NEESDoF = NaN;
+    Metrics.NEESExpectedMean = NaN;
+    Metrics.NEESBlockLabels = {'Position', 'Velocity', 'Attitude'};
+    Metrics.NEESBlock = zeros(0, 3);
+    Metrics.NEESBlockMean = nan(1, 3);
+    Metrics.NEESBlockExpectedMean = [3, 3, 3];
+    Metrics.NEESBlockSumNote = 'NotExecuted: no estimate rows exist.';
+    Metrics.StateDimension = Definition.Count;
+    Metrics.NEESProtected = zeros(0, 1);
+    Metrics.NEESProtectedMean = NaN;
+    Metrics.NEESProtectedNote = 'NotExecuted: no estimate rows exist.';
+    Metrics.UnavailableReason = ...
+        'Estimator chain not executed (estimator selection).';
+    Metrics.Coverage = struct('Status', 'NotExecuted');
+    Metrics.Status = 'NotExecuted';
+
 end

@@ -1,0 +1,448 @@
+{
+ "curated": {
+  "blocks": [
+   {
+    "id": 1,
+    "label_verified": false,
+    "package": "+config",
+    "status": "implemented",
+    "title": "Aircraft configuration"
+   },
+   {
+    "id": 2,
+    "label_verified": true,
+    "package": "+coordinates",
+    "status": "implemented",
+    "title": "Coordinates and conventions"
+   },
+   {
+    "id": 3,
+    "label_verified": true,
+    "package": "+dynamics",
+    "status": "implemented",
+    "title": "6-DOF dynamics (supporting)"
+   },
+   {
+    "id": 4,
+    "label_verified": true,
+    "package": "+sensormodels",
+    "status": "implemented",
+    "title": "Ideal sensors"
+   },
+   {
+    "id": 5,
+    "label_verified": true,
+    "package": "+noisemodels",
+    "status": "implemented",
+    "title": "Sensor error models"
+   },
+   {
+    "id": 6,
+    "label_verified": true,
+    "package": "+flightscenario",
+    "status": "implemented",
+    "title": "Flight scenarios"
+   },
+   {
+    "id": 7,
+    "label_verified": true,
+    "package": "+groundtruthtelemetry",
+    "status": "implemented",
+    "title": "JSBSim ground truth"
+   },
+   {
+    "id": 8,
+    "label_verified": true,
+    "package": "+sensorsimulation",
+    "status": "implemented",
+    "title": "Realistic sensors + events"
+   },
+   {
+    "id": 9,
+    "label_verified": true,
+    "package": "+preprocessing",
+    "status": "implemented",
+    "title": "Preprocessing"
+   },
+   {
+    "id": 10,
+    "label_verified": true,
+    "package": "+estimation",
+    "status": "implemented",
+    "title": "EKF/UKF estimation"
+   },
+   {
+    "id": 11,
+    "label_verified": true,
+    "package": "-",
+    "status": "planned",
+    "title": "GPS-denied navigation and robustness"
+   },
+   {
+    "id": 12,
+    "label_verified": true,
+    "package": "-",
+    "status": "planned",
+    "title": "Interactive what-if simulation"
+   },
+   {
+    "id": 13,
+    "label_verified": true,
+    "package": "-",
+    "status": "planned",
+    "title": "Dashboard and visualization"
+   }
+  ],
+  "estimator": {
+   "consider_parameters": [
+    "b_gm (3, GNSS GM position bias)",
+    "s_a (accel scale)",
+    "s_g (gyro scale)"
+   ],
+   "diagnostic_only": [
+    "AirData (TAS, dynamic pressure)"
+   ],
+   "fdir": "SensorHealthMonitor (truth-free CUSUM/EWMA, hysteresis)",
+   "ground_truth_isolation": "verified: RunFilter/BuildMeasurementTimeline never read truth",
+   "measurements": [
+    "GNSSPosition",
+    "GNSSVelocity",
+    "MagneticField"
+   ],
+   "optional_states": [
+    "bgn",
+    "bge",
+    "bgd",
+    "bvn",
+    "bve",
+    "bvd"
+   ],
+   "process_model": "strapdown ZOH first-order Euler, flat-Earth NED",
+   "states": [
+    "pN",
+    "pE",
+    "pD",
+    "vN",
+    "vE",
+    "vD",
+    "roll",
+    "pitch",
+    "yaw",
+    "bax",
+    "bay",
+    "baz",
+    "bgx",
+    "bgy",
+    "bgz"
+   ],
+   "ukf_sigma": {
+    "alpha": 0.001,
+    "beta": 2,
+    "kappa": 0
+   }
+  },
+  "limitations": [
+   "L-01 research software",
+   "L-02 S5 attitude-NEES mag null direction",
+   "L-03 weakly observable biases",
+   "L-04 correlated-sample statistics",
+   "L-05 flat-Earth model",
+   "L-06 IMU+mag only in outages"
+  ],
+  "project": {
+   "conventions": "SI, WGS-84, local NED, body [X fwd Y right Z down], ZYX Euler, quaternion [w x y z], magnetic T, 200 Hz truth",
+   "estimator": "15-state EKF + UKF (trackingEKF/trackingUKF)",
+   "language": "MATLAB R2024b",
+   "launcher": "RunFullPipeline.m",
+   "name": "Adaptive Flight State Reconstruction and Trajectory Estimation",
+   "vehicle": "Cessna 172P (c172p, JSBSim 1.3.1)"
+  },
+  "roadmap": [
+   {
+    "block": 11,
+    "status": "planned",
+    "title": "GPS-denied navigation and robustness"
+   },
+   {
+    "block": 12,
+    "status": "planned",
+    "title": "Interactive what-if simulation"
+   },
+   {
+    "block": 13,
+    "status": "planned",
+    "title": "Dashboard and visualization"
+   }
+  ],
+  "sensors": [
+   {
+    "availability": "scenario GPSOutage windows",
+    "errors": [
+     "GM position bias 0.30/0.30/0.45 m tau=60s",
+     "white noise"
+    ],
+    "measures": [
+     "position (LLA/NED)",
+     "NED velocity"
+    ],
+    "name": "GNSS"
+   },
+   {
+    "availability": "always",
+    "errors": [
+     "turn-on bias",
+     "bias random walk",
+     "scale factor"
+    ],
+    "measures": [
+     "specific force (body)",
+     "angular rate (body)"
+    ],
+    "name": "IMU"
+   },
+   {
+    "availability": "always; sole attitude reference in outages",
+    "errors": [
+     "white noise"
+    ],
+    "measures": [
+     "body magnetic field (T)"
+    ],
+    "name": "Magnetometer"
+   },
+   {
+    "availability": "always; never fused",
+    "errors": [
+     "noise"
+    ],
+    "measures": [
+     "true airspeed",
+     "dynamic pressure"
+    ],
+    "name": "AirData"
+   }
+  ],
+  "validation": {
+   "evidence_locations": [
+    "production/Estimation/<RunID>/<EstimationID>/",
+    "MAJOR_ARCHIVE (external)"
+   ],
+   "headline_reported": "held-out MC 100/100 seeds 725001+: NEES 20.3, coverage 98.9%, RMSE 0.671 (external, not re-run)",
+   "in_repo_suites": [
+    "+preprocessing/RunPreprocessingTests.m",
+    "+preprocessing/RunPreprocessingStressTests.m",
+    "ValidationLab/RunMonteCarlo.m"
+   ],
+   "metrics": [
+    "RMSE",
+    "NEES",
+    "NIS (per type, ESS-corrected)",
+    "fixed-time ensemble ANEES",
+    "sigma coverage",
+    "confidence intervals"
+   ]
+  },
+  "views": [
+   "architecture",
+   "blocks",
+   "dependencies",
+   "sensors",
+   "estimator",
+   "validation",
+   "roadmap"
+  ]
+ },
+ "schema_version": 1,
+ "structural": {
+  "dynamic_dispatch_sites": 40,
+  "entry_points": [
+   {
+    "incoming_refs": 407,
+    "path": "+preprocessing/RunPreprocessingStressTests.m"
+   },
+   {
+    "incoming_refs": 138,
+    "path": "+preprocessing/PreprocessingConfig.m"
+   },
+   {
+    "incoming_refs": 49,
+    "path": "+preprocessing/RunPreprocessingTests.m"
+   },
+   {
+    "incoming_refs": 47,
+    "path": "+preprocessing/PreprocessRun.m"
+   },
+   {
+    "incoming_refs": 44,
+    "path": "+preprocessing/BuildAlignedSensorData.m"
+   },
+   {
+    "incoming_refs": 41,
+    "path": "+preprocessing/ProjectPaths.m"
+   },
+   {
+    "incoming_refs": 41,
+    "path": "+preprocessing/LoadSensorData.m"
+   },
+   {
+    "incoming_refs": 40,
+    "path": "+preprocessing/SensorDataContracts.m"
+   },
+   {
+    "incoming_refs": 38,
+    "path": "+resilience/RunExperiment.m"
+   },
+   {
+    "incoming_refs": 37,
+    "path": "+preprocessing/ProcessSensorTimestamps.m"
+   },
+   {
+    "incoming_refs": 30,
+    "path": "+preprocessing/BuildPreprocessingReport.m"
+   },
+   {
+    "incoming_refs": 29,
+    "path": "+preprocessing/InspectRun.m"
+   },
+   {
+    "incoming_refs": 29,
+    "path": "+preprocessing/ExportPreprocessedData.m"
+   },
+   {
+    "incoming_refs": 26,
+    "path": "+resilience/ExperimentDiagnosticsView.m"
+   },
+   {
+    "incoming_refs": 23,
+    "path": "+sensorsimulation/ValidateSensorSimulationInput.m"
+   },
+   {
+    "incoming_refs": 23,
+    "path": "+preprocessing/ValidatePreprocessingConfig.m"
+   },
+   {
+    "incoming_refs": 22,
+    "path": "+resilience/ValidateExperimentConfig.m"
+   },
+   {
+    "incoming_refs": 20,
+    "path": "+resilience/ResilienceConfig.m"
+   },
+   {
+    "incoming_refs": 19,
+    "path": "+resilience/ExperimentResultsView.m"
+   },
+   {
+    "incoming_refs": 18,
+    "path": "+dynamics/AerodynamicMoments.m"
+   },
+   {
+    "incoming_refs": 18,
+    "path": "+preprocessing/InspectSensorQuality.m"
+   },
+   {
+    "incoming_refs": 18,
+    "path": "+preprocessing/GetPreprocessingReport.m"
+   },
+   {
+    "incoming_refs": 16,
+    "path": "+estimation/BuildMeasurementTimeline.m"
+   },
+   {
+    "incoming_refs": 15,
+    "path": "+resilience/RunResilienceTests.m"
+   },
+   {
+    "incoming_refs": 15,
+    "path": "+estimation/StateDefinition.m"
+   }
+  ],
+  "git_head": "93ee26948340f7ed6222303080e4662cb1a52430",
+  "packages": [
+   {
+    "classes": 0,
+    "files": 16,
+    "functions": 93,
+    "lines": 6191,
+    "name": "(root)"
+   },
+   {
+    "classes": 1,
+    "files": 1,
+    "functions": 2,
+    "lines": 114,
+    "name": "config"
+   },
+   {
+    "classes": 1,
+    "files": 15,
+    "functions": 16,
+    "lines": 820,
+    "name": "coordinates"
+   },
+   {
+    "classes": 0,
+    "files": 11,
+    "functions": 98,
+    "lines": 4809,
+    "name": "dynamics"
+   },
+   {
+    "classes": 0,
+    "files": 50,
+    "functions": 106,
+    "lines": 10971,
+    "name": "estimation"
+   },
+   {
+    "classes": 0,
+    "files": 6,
+    "functions": 31,
+    "lines": 2844,
+    "name": "flightscenario"
+   },
+   {
+    "classes": 0,
+    "files": 11,
+    "functions": 11,
+    "lines": 2737,
+    "name": "groundtruthtelemetry"
+   },
+   {
+    "classes": 0,
+    "files": 15,
+    "functions": 20,
+    "lines": 2747,
+    "name": "noisemodels"
+   },
+   {
+    "classes": 0,
+    "files": 20,
+    "functions": 324,
+    "lines": 14994,
+    "name": "preprocessing"
+   },
+   {
+    "classes": 0,
+    "files": 22,
+    "functions": 219,
+    "lines": 13540,
+    "name": "resilience"
+   },
+   {
+    "classes": 0,
+    "files": 9,
+    "functions": 22,
+    "lines": 2554,
+    "name": "sensormodels"
+   },
+   {
+    "classes": 0,
+    "files": 9,
+    "functions": 14,
+    "lines": 1879,
+    "name": "sensorsimulation"
+   }
+  ]
+ }
+}

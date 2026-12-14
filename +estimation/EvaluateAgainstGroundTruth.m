@@ -206,14 +206,26 @@ function Evaluation = EvaluateAgainstGroundTruth(RunID, InputInfo, InitInfo, For
 
         Metrics = estimation.CalculateEstimationMetrics( ...
             Estimate, TruthAt, Config, QueryNames{Index});
-        Metrics.Status = 'Evaluated';
+
+        % Authorized guard (F03, 2026-12-13): 'Evaluated' is stamped only
+        % when metrics were actually computed. A not-executed chain's
+        % record keeps its explicit 'NotExecuted' status.
+        if ~isfield(Metrics, 'Status') || isempty(Metrics.Status)
+            Metrics.Status = 'Evaluated';
+        end
+
         Evaluation.(QueryNames{Index}) = Metrics;
 
     end
 
     %% Forward-versus-smoothed error comparison
 
-    if strcmp(SmoothingEKF.Status, 'Smoothed')
+    % Authorized guard (F03, 2026-12-13): the four-way comparison requires
+    % both chains to have been both executed and smoothed; otherwise the
+    % documented 'NotAvailable' record is produced (unchanged for
+    % combined runs, where both statuses move together).
+    if strcmp(SmoothingEKF.Status, 'Smoothed') && ...
+            strcmp(SmoothingUKF.Status, 'Smoothed')
 
         Evaluation.ForwardVersusSmoothed = struct( ...
             'EKFPosition3DRMSE_m', [ ...

@@ -10,6 +10,14 @@ production/Runs/
 production/WorkingRuns/
 production/Preprocessed/
 production/Estimation/
+production/FailedRuns/
+
+# Block 11 experiment data (manual + development experiments physically
+# present but intentionally not versioned; evidence archived externally
+# in MAJOR_ARCHIVE per the 2026-12-14 selective-archival policy)
+production/Resilience/
+/Block11_Final_Evidence.zip
+/docs.zip
 
 # Evidence, logs and packages (historical evidence preserved on disk)
 MAJOR_IntegrationTests/Evidence/

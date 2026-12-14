@@ -60,6 +60,126 @@
       "ScenarioName": "SimulatedControlFailure",
       "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261212_104548",
       "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261212_104548\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_203204",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T20:32:04.836",
+      "FinalizedAt": "2026-12-13T20:32:20.755",
+      "RegisteredAt": "2026-12-13T20:32:20.774",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_203204",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_203204\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_203221",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T20:32:21.111",
+      "FinalizedAt": "2026-12-13T20:32:34.530",
+      "RegisteredAt": "2026-12-13T20:32:34.536",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_203221",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_203221\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_203406",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T20:34:06.885",
+      "FinalizedAt": "2026-12-13T20:34:24.726",
+      "RegisteredAt": "2026-12-13T20:34:24.748",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_203406",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_203406\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_205518",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T20:55:18.093",
+      "FinalizedAt": "2026-12-13T20:55:32.039",
+      "RegisteredAt": "2026-12-13T20:55:32.051",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_205518",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_205518\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_222640",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T22:26:40.895",
+      "FinalizedAt": "2026-12-13T22:26:52.862",
+      "RegisteredAt": "2026-12-13T22:26:52.875",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_222640",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_222640\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_224124",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T22:41:24.413",
+      "FinalizedAt": "2026-12-13T22:41:40.792",
+      "RegisteredAt": "2026-12-13T22:41:40.818",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_224124",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_224124\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_230628",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T23:06:28.049",
+      "FinalizedAt": "2026-12-13T23:06:45.803",
+      "RegisteredAt": "2026-12-13T23:06:45.824",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_230628",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_230628\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261213_232309",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-13T23:23:09.538",
+      "FinalizedAt": "2026-12-13T23:23:27.302",
+      "RegisteredAt": "2026-12-13T23:23:27.336",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_232309",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261213_232309\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261214_072537",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-14T07:25:37.169",
+      "FinalizedAt": "2026-12-14T07:25:50.621",
+      "RegisteredAt": "2026-12-14T07:25:50.631",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261214_072537",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261214_072537\\RunMetadata.json"
+    },
+    {
+      "RunID": "Run_001_20261214_121131",
+      "Status": "REGISTERED",
+      "CreatedAt": "2026-12-14T12:11:31.364",
+      "FinalizedAt": "2026-12-14T12:11:48.948",
+      "RegisteredAt": "2026-12-14T12:11:48.963",
+      "ScenarioSelector": 1,
+      "ScenarioID": 1,
+      "ScenarioName": "StraightAndLevelCruise",
+      "FinalRunDirectory": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261214_121131",
+      "MetadataFile": "C:\\Users\\lalit\\OneDrive\\Documents\\Aditya Docs\\ENGINEERING\\MAJOR\\production\\Runs\\Run_001_20261214_121131\\RunMetadata.json"
     }
   ]
 }

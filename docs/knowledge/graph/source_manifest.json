@@ -1,0 +1,3744 @@
+{
+ "files": [
+  {
+   "bytes": 3098,
+   "classes": [
+    {
+     "name": "AircraftConfig",
+     "superclass": null,
+     "superclass_full": null
+    }
+   ],
+   "dynamic_sites": [],
+   "functions": [
+    "getAerodynamics",
+    "getStruct"
+   ],
+   "imports": [],
+   "kind": "classdef",
+   "lines": 114,
+   "name": "AircraftConfig",
+   "package": "config",
+   "path": "+config/AircraftConfig.m",
+   "sha256": "d21033bb11d4fcbff57ae34e7854d80a29ab75bfd9fab3f43563580975684d40"
+  },
+  {
+   "bytes": 660,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DCM2Euler"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 34,
+   "name": "DCM2Euler",
+   "package": "coordinates",
+   "path": "+coordinates/DCM2Euler.m",
+   "sha256": "c531ac2ec94185d77f801a2b6b87e97f80d25b7234f9323c1617194ad547bcff"
+  },
+  {
+   "bytes": 460,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DCM2Quaternion"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 25,
+   "name": "DCM2Quaternion",
+   "package": "coordinates",
+   "path": "+coordinates/DCM2Quaternion.m",
+   "sha256": "93a6bc5337ea228a79cc1b8d5f56ba9561794cc6b9e9464216ea83c0983d4dbb"
+  },
+  {
+   "bytes": 3572,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ECEF2LLA"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 174,
+   "name": "ECEF2LLA",
+   "package": "coordinates",
+   "path": "+coordinates/ECEF2LLA.m",
+   "sha256": "28e3e4a7299f8a3518b2283bebe975d2f56ff87ef6e62cccc18a7f3ddacc7d36"
+  },
+  {
+   "bytes": 1888,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ECEF2NED"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 68,
+   "name": "ECEF2NED",
+   "package": "coordinates",
+   "path": "+coordinates/ECEF2NED.m",
+   "sha256": "63bec11431ec754d85b6efd33ce5585f648df86e031ae71934f93fa4b04f40d2"
+  },
+  {
+   "bytes": 743,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Euler2DCM"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 32,
+   "name": "Euler2DCM",
+   "package": "coordinates",
+   "path": "+coordinates/Euler2DCM.m",
+   "sha256": "2a5980a0ea44299927c956ce8e2b353216d9ca7b09dc90d515861e3da2b53116"
+  },
+  {
+   "bytes": 730,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Euler2Quaternion"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 32,
+   "name": "Euler2Quaternion",
+   "package": "coordinates",
+   "path": "+coordinates/Euler2Quaternion.m",
+   "sha256": "c6601afc202c6c8c37985bfe12f0baf400ab6daccd59aa637928e0035144ebf1"
+  },
+  {
+   "bytes": 2330,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LLA2ECEF"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 91,
+   "name": "LLA2ECEF",
+   "package": "coordinates",
+   "path": "+coordinates/LLA2ECEF.m",
+   "sha256": "489310d8f33276916992440d91e5b04889abca2b86ebe2434938c17125fe677c"
+  },
+  {
+   "bytes": 1831,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NED2ECEF"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 64,
+   "name": "NED2ECEF",
+   "package": "coordinates",
+   "path": "+coordinates/NED2ECEF.m",
+   "sha256": "67526e664aaadcbdb90e4f586c6848eba40861ee806deebbae6acf7fcec9b3a6"
+  },
+  {
+   "bytes": 531,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NormalizeQuaternion"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 32,
+   "name": "NormalizeQuaternion",
+   "package": "coordinates",
+   "path": "+coordinates/NormalizeQuaternion.m",
+   "sha256": "721554a0160b1cd00dd2d3b0ddd4e27208a16b0e250d3ac4082d230c78bbc95a"
+  },
+  {
+   "bytes": 1181,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PropagateQuaternion"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 60,
+   "name": "PropagateQuaternion",
+   "package": "coordinates",
+   "path": "+coordinates/PropagateQuaternion.m",
+   "sha256": "0b0ddeffc562615082bdbfe94c6b1d0f64a772c74a6d79695b41432e03403b84"
+  },
+  {
+   "bytes": 472,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Quaternion2DCM"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 27,
+   "name": "Quaternion2DCM",
+   "package": "coordinates",
+   "path": "+coordinates/Quaternion2DCM.m",
+   "sha256": "5fcebf135edd451adf9db9ba03f07e6f0e20489a536ecd9b95cdc1966d86bb21"
+  },
+  {
+   "bytes": 659,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Quaternion2Euler"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 36,
+   "name": "Quaternion2Euler",
+   "package": "coordinates",
+   "path": "+coordinates/Quaternion2Euler.m",
+   "sha256": "f3f9851fa7397281a1bb23aea226b95b4be1cf7b1941620e49ebc44c6d9f1c8e"
+  },
+  {
+   "bytes": 717,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "QuaternionDerivative"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 33,
+   "name": "QuaternionDerivative",
+   "package": "coordinates",
+   "path": "+coordinates/QuaternionDerivative.m",
+   "sha256": "c755dea4360b5baa237403cfc8f1a3370b40e13032f883d253b738958caa62b9"
+  },
+  {
+   "bytes": 520,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SkewSymmetric"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 30,
+   "name": "SkewSymmetric",
+   "package": "coordinates",
+   "path": "+coordinates/SkewSymmetric.m",
+   "sha256": "733b6b7eacb8cd80ba1f20f6050290002a3f3038ec27c056b43e452a7567bd39"
+  },
+  {
+   "bytes": 2366,
+   "classes": [
+    {
+     "name": "WGS84",
+     "superclass": null,
+     "superclass_full": null
+    }
+   ],
+   "dynamic_sites": [],
+   "functions": [
+    "meridianRadius",
+    "primeVerticalRadius"
+   ],
+   "imports": [],
+   "kind": "classdef",
+   "lines": 82,
+   "name": "WGS84",
+   "package": "coordinates",
+   "path": "+coordinates/WGS84.m",
+   "sha256": "a90c0e692b7060845d674d24cce92d1f872eccb394ac37733ae5be56e6406272"
+  },
+  {
+   "bytes": 15355,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AerodynamicForces",
+    "applyAerodynamicLimits",
+    "assembleAerodynamicLoads",
+    "clamp",
+    "computeAerodynamicAngles",
+    "computeAerodynamicCoefficients",
+    "computeDynamicPressure",
+    "defaultAerodynamicLimits",
+    "initializeAerodynamicOutput",
+    "isMemberOrField",
+    "runAerodynamicModel",
+    "validateAerodynamicInputs",
+    "validateAerodynamicModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 400,
+   "name": "AerodynamicForces",
+   "package": "dynamics",
+   "path": "+dynamics/AerodynamicForces.m",
+   "sha256": "14332812f272db6e569810893b5cb9cd27ecf0698aec005970ba5d972f8e8629"
+  },
+  {
+   "bytes": 13055,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AerodynamicMoments",
+    "applyMomentLimits",
+    "clamp",
+    "computeAerodynamicAngles",
+    "computeDynamicPressure",
+    "computeMomentCoefficients",
+    "defaultMomentLimits",
+    "dimensionalizeMoments",
+    "initializeMomentOutput",
+    "isMemberOrField",
+    "runAerodynamicMomentModel",
+    "selfTest",
+    "validateMomentInputs",
+    "validateMomentModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 599,
+   "name": "AerodynamicMoments",
+   "package": "dynamics",
+   "path": "+dynamics/AerodynamicMoments.m",
+   "sha256": "92b29e342b12948dcd87d51176946189fccad9b29b2bafbfa52a57ccf6867e8a"
+  },
+  {
+   "bytes": 6200,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AircraftDynamics6DOF",
+    "initializeAircraftDynamicsOutput",
+    "runAircraftDynamics6DOF",
+    "validateAircraftDynamicsInputs",
+    "validateAircraftDynamicsOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 267,
+   "name": "AircraftDynamics6DOF",
+   "package": "dynamics",
+   "path": "+dynamics/AircraftDynamics6DOF.m",
+   "sha256": "052c2e1e077778ca0c4f7b57a29fad4f0498dd2f3fda8e648ac1118b23acf922"
+  },
+  {
+   "bytes": 2231,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AtmosphereModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 121,
+   "name": "AtmosphereModel",
+   "package": "dynamics",
+   "path": "+dynamics/AtmosphereModel.m",
+   "sha256": "0a1321aa9e18eca826b8212b891bc6bc5fe00f6b14b1baa4507cd0510e4ba1d0"
+  },
+  {
+   "bytes": 8532,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ForcesAndMoments",
+    "assembleForcesAndMoments",
+    "initializeForcesAndMomentsOutput",
+    "runForcesAndMoments",
+    "validateForcesAndMomentsInputs",
+    "validateForcesAndMomentsOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 382,
+   "name": "ForcesAndMoments",
+   "package": "dynamics",
+   "path": "+dynamics/ForcesAndMoments.m",
+   "sha256": "835b84465b6fdb1967acea5910d639a2636dc1442c190a47180fae24ddd3c951"
+  },
+  {
+   "bytes": 2472,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GravityModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 111,
+   "name": "GravityModel",
+   "package": "dynamics",
+   "path": "+dynamics/GravityModel.m",
+   "sha256": "874b0b95c0fdcf0c80ac35b09417ea7aca3ba7539b190a66ef69a3078c38cb60"
+  },
+  {
+   "bytes": 16763,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PropulsionModel",
+    "computeAdvanceRatio",
+    "computeAirspeed",
+    "computeEngineState",
+    "computePropellerEfficiency",
+    "computePropellerState",
+    "computePropellerThrust",
+    "computePropellerTorque",
+    "computePropulsionLoads",
+    "computeThrustCoefficient",
+    "extractPropulsionParameters",
+    "initializePropulsionOutput",
+    "interpolateEnginePower",
+    "interpolateEngineRPM",
+    "isMemberOrField",
+    "runPropulsionModel",
+    "validatePropulsionConfiguration",
+    "validatePropulsionInputs",
+    "validatePropulsionOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 725,
+   "name": "PropulsionModel",
+   "package": "dynamics",
+   "path": "+dynamics/PropulsionModel.m",
+   "sha256": "55c205fe47217584bf685507e6a7689b596e6e95e211a160e562e1f3eaa4122b"
+  },
+  {
+   "bytes": 7686,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RotationalDynamics",
+    "computeAngularAcceleration",
+    "computeGyroscopicMoment",
+    "extractRotationalParameters",
+    "initializeRotationalOutput",
+    "runRotationalDynamics",
+    "validateRotationalInputs",
+    "validateRotationalOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 327,
+   "name": "RotationalDynamics",
+   "package": "dynamics",
+   "path": "+dynamics/RotationalDynamics.m",
+   "sha256": "ced6a1c739b1362274eb120fa65b339c7488e71535b155334f391e8c664dbfe9"
+  },
+  {
+   "bytes": 8626,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "StateDerivatives",
+    "computePositionDerivative",
+    "computeQuaternionDerivative",
+    "initializeStateDerivativeOutput",
+    "runStateDerivatives",
+    "validateStateDerivativeInputs",
+    "validateStateDerivativeOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 378,
+   "name": "StateDerivatives",
+   "package": "dynamics",
+   "path": "+dynamics/StateDerivatives.m",
+   "sha256": "6b5a9cd2ffc8d3fd14441df7eb7f6c44a5e2c33322958438363075a4cd047a3d"
+  },
+  {
+   "bytes": 8197,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "TranslationalDynamics",
+    "computeBodyAcceleration",
+    "computeCoriolisAcceleration",
+    "computeLinearAcceleration",
+    "extractTranslationalParameters",
+    "initializeTranslationalOutput",
+    "runTranslationalDynamics",
+    "validateTranslationalInputs",
+    "validateTranslationalOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 335,
+   "name": "TranslationalDynamics",
+   "package": "dynamics",
+   "path": "+dynamics/TranslationalDynamics.m",
+   "sha256": "c8798745c4e9e18f2a83f72a13299052875ba78ba13264df2fcfc7c90a37dd47"
+  },
+  {
+   "bytes": 24726,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "TrimState",
+    "buildInitialGuess",
+    "buildOptimizationBounds",
+    "buildOptimizationOptions",
+    "buildTrimProblem",
+    "computeTrimConstraintResidual",
+    "computeTrimDiagnostics",
+    "decodeTrimSolution",
+    "getResidualWeights",
+    "initializeTrimOutput",
+    "runTrimSolver",
+    "solveTrimProblem",
+    "trimResidual",
+    "validateTrimInputs",
+    "validateTrimOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 1164,
+   "name": "TrimState",
+   "package": "dynamics",
+   "path": "+dynamics/TrimState.m",
+   "sha256": "618caf513e7c87a8a6f9020cc72d7b50264013b38573ad0a819033bc756fca34"
+  },
+  {
+   "bytes": 3105,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AttitudeKinematics"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 85,
+   "name": "AttitudeKinematics",
+   "package": "estimation",
+   "path": "+estimation/AttitudeKinematics.m",
+   "sha256": "ae31dc0ae187b262dd1acae870e2d54e07c40f776a1161f22c98fb6a44ff23b3"
+  },
+  {
+   "bytes": 2621,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildDiagnostics"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 61,
+   "name": "BuildDiagnostics",
+   "package": "estimation",
+   "path": "+estimation/BuildDiagnostics.m",
+   "sha256": "632aa623eaf41faa18ce1d04ab51788dd4fe070679be78f455db3ad080c65599"
+  },
+  {
+   "bytes": 19153,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildEstimationReport",
+    "EvaluationSummary",
+    "SmoothingSummary",
+    "forwardSummary"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 416,
+   "name": "BuildEstimationReport",
+   "package": "estimation",
+   "path": "+estimation/BuildEstimationReport.m",
+   "sha256": "60aa5c616175778a5c4f82987318dd6643f43434569b462a1d0db29ff25bcc5d"
+  },
+  {
+   "bytes": 3720,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildInputProvenance"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 122,
+   "name": "BuildInputProvenance",
+   "package": "estimation",
+   "path": "+estimation/BuildInputProvenance.m",
+   "sha256": "230d025625475fae3469683f115ea598ea807955ab03d889831392cf0eb2d761"
+  },
+  {
+   "bytes": 10504,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildInvestigationEvents",
+    "makeEvent"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 284,
+   "name": "BuildInvestigationEvents",
+   "package": "estimation",
+   "path": "+estimation/BuildInvestigationEvents.m",
+   "sha256": "1c53b1e0fee4f57f133ef4f7058ddb6c14fcfa0b0a3a2fa097e79c3a4e2127f8"
+  },
+  {
+   "bytes": 13906,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildMeasurementTimeline",
+    "appendEvents",
+    "combineReasons",
+    "getFieldOr",
+    "resolveFlag",
+    "rowEligibility",
+    "summarizeStream"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 432,
+   "name": "BuildMeasurementTimeline",
+   "package": "estimation",
+   "path": "+estimation/BuildMeasurementTimeline.m",
+   "sha256": "61df26188d08406dfaa9c97ba718fdeb201463b01ce474bbfbcea7aabbf504ac"
+  },
+  {
+   "bytes": 10630,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildNoiseModels",
+    "buildQ"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 238,
+   "name": "BuildNoiseModels",
+   "package": "estimation",
+   "path": "+estimation/BuildNoiseModels.m",
+   "sha256": "36a9b804203edea778ed0b1bde0407db960f3c1020c20aea55175547101b60ea"
+  },
+  {
+   "bytes": 7018,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CalculateConfidence",
+    "contiguousIntervals"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 187,
+   "name": "CalculateConfidence",
+   "package": "estimation",
+   "path": "+estimation/CalculateConfidence.m",
+   "sha256": "bfe15f6473e1c23f0a549250e0ed92ae3318ee23399ebdfa91b5e4adf2b34df9"
+  },
+  {
+   "bytes": 17446,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CalculateEstimationMetrics",
+    "navAttitudeError",
+    "notExecutedMetrics",
+    "quatConjugate",
+    "quatMultiply",
+    "wrapToPiLocal"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 468,
+   "name": "CalculateEstimationMetrics",
+   "package": "estimation",
+   "path": "+estimation/CalculateEstimationMetrics.m",
+   "sha256": "0e6918906db9c71b23e30e8be4382593cf1360f7d04369394e8d39a64b33131b"
+  },
+  {
+   "bytes": 7458,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CalculateIntegrityIndex",
+    "orOne"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 189,
+   "name": "CalculateIntegrityIndex",
+   "package": "estimation",
+   "path": "+estimation/CalculateIntegrityIndex.m",
+   "sha256": "68363041895b9bfa06965b6a86478f390344b03d591e521ddf9678d8deb5d589"
+  },
+  {
+   "bytes": 12511,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CalculateNISPerType",
+    "effectiveSampleSize",
+    "exactMeanCI",
+    "meanOrNaN",
+    "medianOrNaN",
+    "twoSidedChi2P"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 361,
+   "name": "CalculateNISPerType",
+   "package": "estimation",
+   "path": "+estimation/CalculateNISPerType.m",
+   "sha256": "91fb9950a2bcf533dc6db6ce7c86e285126e784ff39da14223096a0a46b12f43"
+  },
+  {
+   "bytes": 4884,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CalculateSensorContribution",
+    "maxOrNaN",
+    "meanOrNaN"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 133,
+   "name": "CalculateSensorContribution",
+   "package": "estimation",
+   "path": "+estimation/CalculateSensorContribution.m",
+   "sha256": "dfb5120be213790946a3a9cd63e57377ee5c06357a2112fa78695abd4ed92b55"
+  },
+  {
+   "bytes": 1894,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ChiSquareQuantile"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 51,
+   "name": "ChiSquareQuantile",
+   "package": "estimation",
+   "path": "+estimation/ChiSquareQuantile.m",
+   "sha256": "60182fd1687344ed844d62d48a7ad89269dbb66f17de8df19f056203eb31134e"
+  },
+  {
+   "bytes": 4024,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CompareEstimators"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 98,
+   "name": "CompareEstimators",
+   "package": "estimation",
+   "path": "+estimation/CompareEstimators.m",
+   "sha256": "2f2fba983ffbf9a217249ac91f0d6a13a32ad36a070f7b861c9b8483e0e9289e"
+  },
+  {
+   "bytes": 3039,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConsiderInitCrossCovariance"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 72,
+   "name": "ConsiderInitCrossCovariance",
+   "package": "estimation",
+   "path": "+estimation/ConsiderInitCrossCovariance.m",
+   "sha256": "d96e0f2c8e9883cd50112d64b998148699522166f2c5b5b245ed2939d86a5563"
+  },
+  {
+   "bytes": 2509,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConsiderMeasurementUpdate"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 65,
+   "name": "ConsiderMeasurementUpdate",
+   "package": "estimation",
+   "path": "+estimation/ConsiderMeasurementUpdate.m",
+   "sha256": "9b980eb080275bc1226dcf57bd0f187bf6b3b975d6f3ff377e160bb42b8e019a"
+  },
+  {
+   "bytes": 1220,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConsiderPostUpdate"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 34,
+   "name": "ConsiderPostUpdate",
+   "package": "estimation",
+   "path": "+estimation/ConsiderPostUpdate.m",
+   "sha256": "36d66735c63098f4f1037e24ed32df3b705ff736dfe62d87518520cdf9ea12d0"
+  },
+  {
+   "bytes": 4765,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConsiderPredict",
+    "eulerRateMatrix"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 133,
+   "name": "ConsiderPredict",
+   "package": "estimation",
+   "path": "+estimation/ConsiderPredict.m",
+   "sha256": "3270f7b48fa320531faba499172dd14e931ceffd3fc7857902a0122b4f24378c"
+  },
+  {
+   "bytes": 4670,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConvertLLA2NED",
+    "curvatureRadii"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 107,
+   "name": "ConvertLLA2NED",
+   "package": "estimation",
+   "path": "+estimation/ConvertLLA2NED.m",
+   "sha256": "ea4f2e19b7df3dfa8002c86ac02118d9f6a979ecd6f672c85c0235d9ba9931ba"
+  },
+  {
+   "bytes": 3503,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConvertNED2LLA",
+    "curvatureRadii"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 98,
+   "name": "ConvertNED2LLA",
+   "package": "estimation",
+   "path": "+estimation/ConvertNED2LLA.m",
+   "sha256": "dbcfb92d09512de11ae30f567bc711fae82e8772c4b550b4fdd0b5617473e931"
+  },
+  {
+   "bytes": 3321,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CreateEKF"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 79,
+   "name": "CreateEKF",
+   "package": "estimation",
+   "path": "+estimation/CreateEKF.m",
+   "sha256": "0768cdfda6143f467393912344bfbf7587b3fc1d8db7f13bd1b7c136ad45a48f"
+  },
+  {
+   "bytes": 3006,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CreateUKF"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 76,
+   "name": "CreateUKF",
+   "package": "estimation",
+   "path": "+estimation/CreateUKF.m",
+   "sha256": "8c905585e38a3af122565037f726a18e76f8fda7dfa62a83eb4463ec75d2d387"
+  },
+  {
+   "bytes": 6569,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DetectModelMismatch"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 179,
+   "name": "DetectModelMismatch",
+   "package": "estimation",
+   "path": "+estimation/DetectModelMismatch.m",
+   "sha256": "1de514882fee40d2e681a5b50517165158c204001288aeed8b2c04c8fb2d76c5"
+  },
+  {
+   "bytes": 4992,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DiscoverRuns"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 153,
+   "name": "DiscoverRuns",
+   "package": "estimation",
+   "path": "+estimation/DiscoverRuns.m",
+   "sha256": "650c9387bf19036e87ae582ca20fc3d5ac2a8031b43a6f931be19cc778bbd64e"
+  },
+  {
+   "bytes": 23219,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "EstimationConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 478,
+   "name": "EstimationConfig",
+   "package": "estimation",
+   "path": "+estimation/EstimationConfig.m",
+   "sha256": "1c7d194c2376e6738bdc97b55dab0072381ad8fc60df74871567b54213a2cd59"
+  },
+  {
+   "bytes": 9948,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "EvaluateAgainstGroundTruth"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 258,
+   "name": "EvaluateAgainstGroundTruth",
+   "package": "estimation",
+   "path": "+estimation/EvaluateAgainstGroundTruth.m",
+   "sha256": "6b9ffea89736ada69ec8fea9c4400bb67cc31c5802ec6a3287fbd210e255c83d"
+  },
+  {
+   "bytes": 13856,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExportEstimationResults",
+    "countDataRows",
+    "sanitizeForJson",
+    "writeDiagnosticsCsv",
+    "writeEventsCsv",
+    "writeStateCsv"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 476,
+   "name": "ExportEstimationResults",
+   "package": "estimation",
+   "path": "+estimation/ExportEstimationResults.m",
+   "sha256": "dd79e78da6e2fe05b3518a5fc2a94992ba1479b0bf26e1d2bb26f74da28c7545"
+  },
+  {
+   "bytes": 4665,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GetEstimationReport"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 150,
+   "name": "GetEstimationReport",
+   "package": "estimation",
+   "path": "+estimation/GetEstimationReport.m",
+   "sha256": "c68e6ab681d7e4c44121ab119b81ba6a00e8263020572c1d7e7a52be09483f71"
+  },
+  {
+   "bytes": 4113,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "InitializeConsider"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 102,
+   "name": "InitializeConsider",
+   "package": "estimation",
+   "path": "+estimation/InitializeConsider.m",
+   "sha256": "3b20230111fb753b5bbec3060b7b4e35fa6f899e9d3bf8a319972c8da95b49e0"
+  },
+  {
+   "bytes": 36333,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "InitializeState",
+    "levelingJacobian",
+    "levelingMap"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 870,
+   "name": "InitializeState",
+   "package": "estimation",
+   "path": "+estimation/InitializeState.m",
+   "sha256": "85aa6d3b2b892d684423855b7670ad75d60c2476df69e5f618763727689ef98e"
+  },
+  {
+   "bytes": 4279,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "InspectRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 125,
+   "name": "InspectRun",
+   "package": "estimation",
+   "path": "+estimation/InspectRun.m",
+   "sha256": "bc88e28dfc29d9e6ead881c9c095f17408e4446ecdbc5338123e10e9321b586f"
+  },
+  {
+   "bytes": 8380,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LoadPreprocessedRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 275,
+   "name": "LoadPreprocessedRun",
+   "package": "estimation",
+   "path": "+estimation/LoadPreprocessedRun.m",
+   "sha256": "971d766101230005b304abd6aa77d8d6cb93b3c213ecb41ff64a1c8f1d5f14da"
+  },
+  {
+   "bytes": 2705,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MagneticReferenceNED"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 83,
+   "name": "MagneticReferenceNED",
+   "package": "estimation",
+   "path": "+estimation/MagneticReferenceNED.m",
+   "sha256": "841f6b335d5275c24a28a1d721559e71df9a98f59143b6584051ba21afa85b7f"
+  },
+  {
+   "bytes": 4780,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MeasurementJacobian"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 140,
+   "name": "MeasurementJacobian",
+   "package": "estimation",
+   "path": "+estimation/MeasurementJacobian.m",
+   "sha256": "2f717117e0c211baeb2c7e607a4496508c7403f0190d6406cabb6a683feab410"
+  },
+  {
+   "bytes": 4620,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MeasurementModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 132,
+   "name": "MeasurementModel",
+   "package": "estimation",
+   "path": "+estimation/MeasurementModel.m",
+   "sha256": "9f337b03da2983f1f48193e570b39f35625393a95c7896ee0f2b5f6eccb9cd8c"
+  },
+  {
+   "bytes": 4869,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MonitorUpdate",
+    "localAction"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 134,
+   "name": "MonitorUpdate",
+   "package": "estimation",
+   "path": "+estimation/MonitorUpdate.m",
+   "sha256": "b4f714f169151e6059f881a1a21ff36eec33c796e285bd636ca17bc82e51d67a"
+  },
+  {
+   "bytes": 4155,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ProjectPaths"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 121,
+   "name": "ProjectPaths",
+   "package": "estimation",
+   "path": "+estimation/ProjectPaths.m",
+   "sha256": "1c717d8929885ab7133c17d9f9bc00a8cded1111bb2ed55e4084377415e28f66"
+  },
+  {
+   "bytes": 6531,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ProtectNullSpaceCovariance"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 175,
+   "name": "ProtectNullSpaceCovariance",
+   "package": "estimation",
+   "path": "+estimation/ProtectNullSpaceCovariance.m",
+   "sha256": "ad583d6779ead6277a127a95b0da69b304a859cd74d6108834c8c1d80d65c65d"
+  },
+  {
+   "bytes": 4285,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ProtectVerticalConsiderCovariance"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 84,
+   "name": "ProtectVerticalConsiderCovariance",
+   "package": "estimation",
+   "path": "+estimation/ProtectVerticalConsiderCovariance.m",
+   "sha256": "658fc012936e213ace30ebfa6e4edff70bace96aa77b5086a2360ad3b14cd1d3"
+  },
+  {
+   "bytes": 41993,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunFilter",
+    "fixedFieldMeas",
+    "resolveBinding",
+    "trimStruct",
+    "writeTraceRow"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 970,
+   "name": "RunFilter",
+   "package": "estimation",
+   "path": "+estimation/RunFilter.m",
+   "sha256": "27e8310bf7051a6268e52c4e86fb36b6a902cd43397705fd3ea4aa7500b80a77"
+  },
+  {
+   "bytes": 10084,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunSmoothing",
+    "wrapToPiLocal"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 216,
+   "name": "RunSmoothing",
+   "package": "estimation",
+   "path": "+estimation/RunSmoothing.m",
+   "sha256": "cfded931087475ec2f25ac4b387bf52d9ef712d32ca815c289dd22316ec1fa53"
+  },
+  {
+   "bytes": 21941,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "PathJob = parfeval(Pool, @addpath, 0, ProjectRoot);",
+     "line": 503
+    },
+    {
+     "code": "Jobs(1) = parfeval(Pool, @runOneChain, 5, FilterEKF, 'EKF',",
+     "line": 506
+    },
+    {
+     "code": "Jobs(2) = parfeval(Pool, @runOneChain, 5, FilterUKF, 'UKF',",
+     "line": 508
+    }
+   ],
+   "functions": [
+    "RunStateReconstruction",
+    "allocateEstimationID",
+    "applyOptionDefaults",
+    "emptyRunLogLike",
+    "getStatusOr",
+    "memoryInUseMB",
+    "notExecutedSeriesLike",
+    "notExecutedSmoothingLike",
+    "resolveEstimatorSelection",
+    "runFilterChainsParallel",
+    "runOneChain",
+    "zeroRowStruct"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 637,
+   "name": "RunStateReconstruction",
+   "package": "estimation",
+   "path": "+estimation/RunStateReconstruction.m",
+   "sha256": "24f08348ce4a78c3722a1de7dc579ed25b22d3d2f246086ffc14579bfb471344"
+  },
+  {
+   "bytes": 2931,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SensorHealthMonitor"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 69,
+   "name": "SensorHealthMonitor",
+   "package": "estimation",
+   "path": "+estimation/SensorHealthMonitor.m",
+   "sha256": "f1b3c6b0ccf965c9ba45bf6806161efceb8d90af61df4101018409d9070df24d"
+  },
+  {
+   "bytes": 2242,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SlerpQuaternions"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 79,
+   "name": "SlerpQuaternions",
+   "package": "estimation",
+   "path": "+estimation/SlerpQuaternions.m",
+   "sha256": "3c106503169157d12201f07f3a60d786881fc5a2bdd1cacc7fd6b6e33fa068f0"
+  },
+  {
+   "bytes": 5780,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "StateDefinition"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 158,
+   "name": "StateDefinition",
+   "package": "estimation",
+   "path": "+estimation/StateDefinition.m",
+   "sha256": "3aa3c3bb30b4ddcfe07373a2d31095f682c20bd00b211a7eb6c099f4492985b9"
+  },
+  {
+   "bytes": 5014,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "StateTransitionJacobian"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 151,
+   "name": "StateTransitionJacobian",
+   "package": "estimation",
+   "path": "+estimation/StateTransitionJacobian.m",
+   "sha256": "060ccacf94e58b129cdd5e1f62ec2772a4db76f28f31eb3fd7025525c503b46a"
+  },
+  {
+   "bytes": 7137,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "StateTransitionModel",
+    "eulerRateTransformation"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 177,
+   "name": "StateTransitionModel",
+   "package": "estimation",
+   "path": "+estimation/StateTransitionModel.m",
+   "sha256": "b97dcb15e683013581e74955453f39b3a3ebb535cf8308b9a9730fa3a884004a"
+  },
+  {
+   "bytes": 13564,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateEstimationConfig",
+    "checkFiniteScalar",
+    "getNestedField"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 427,
+   "name": "ValidateEstimationConfig",
+   "package": "estimation",
+   "path": "+estimation/ValidateEstimationConfig.m",
+   "sha256": "9f2201c88adc2b1d1eac33e17a30f57b088a2d1583f79b85897fe7fe58a23814"
+  },
+  {
+   "bytes": 10512,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidatePreprocessedRun",
+    "buildResult"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 343,
+   "name": "ValidatePreprocessedRun",
+   "package": "estimation",
+   "path": "+estimation/ValidatePreprocessedRun.m",
+   "sha256": "0f5fc23a5a4d766322ab6d8420da831591ce36ab55e463ec31147c4aa8b14c1e"
+  },
+  {
+   "bytes": 723,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "WrapAngle"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 20,
+   "name": "WrapAngle",
+   "package": "estimation",
+   "path": "+estimation/WrapAngle.m",
+   "sha256": "d3fdd99be8540a8feff719ad49faf3101074f340aa3b130faa17dc65f869c873"
+  },
+  {
+   "bytes": 14377,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildControlSchedule",
+    "localBuildWindSchedule",
+    "localDisabledFailure",
+    "localStep"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 349,
+   "name": "BuildControlSchedule",
+   "package": "flightscenario",
+   "path": "+flightscenario/BuildControlSchedule.m",
+   "sha256": "817a8474d31df917835aeed6e8e6b90c608b11ef9bbe9aae2c6f3fdee10b1fff"
+  },
+  {
+   "bytes": 11813,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildScenarioTimeline",
+    "localBuildEventFlag",
+    "localBuildPhaseTimeline",
+    "localValidatePhase",
+    "localValidateScenarioInput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 494,
+   "name": "BuildScenarioTimeline",
+   "package": "flightscenario",
+   "path": "+flightscenario/BuildScenarioTimeline.m",
+   "sha256": "40ceb37668b5cef0c72997453a7d037ca7818ca77341f17b8805d68f7a0ba12d"
+  },
+  {
+   "bytes": 26004,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ScenarioConfig",
+    "localCalmWindDefinition",
+    "localDefaultControlDefinition",
+    "localEmptyTimeWindow",
+    "localExtractNominalSpeed",
+    "localGetNestedField",
+    "localParseScenarioSelector",
+    "localTimeWindow",
+    "localValidateEvent",
+    "localValidateScenarioDefinition",
+    "localWindDisturbanceDefinition"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 827,
+   "name": "ScenarioConfig",
+   "package": "flightscenario",
+   "path": "+flightscenario/ScenarioConfig.m",
+   "sha256": "323b711e34eee518cc9fbc8546f28b57d3a52012206df5c14a68b387e9baf89c"
+  },
+  {
+   "bytes": 6857,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SmoothControlProfile",
+    "localQuinticSmoothStep"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 271,
+   "name": "SmoothControlProfile",
+   "package": "flightscenario",
+   "path": "+flightscenario/SmoothControlProfile.m",
+   "sha256": "5c58c65faec7bde10bf804525f6d06c83df4ff0b8006fb46e26fb4e524ae3889"
+  },
+  {
+   "bytes": 15085,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateScenario",
+    "localRequireFields",
+    "localValidateEvent",
+    "localValidateFiniteNumericFields",
+    "localValidateGust",
+    "localValidatePhase"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 612,
+   "name": "ValidateScenario",
+   "package": "flightscenario",
+   "path": "+flightscenario/ValidateScenario.m",
+   "sha256": "bcfdb2d8d74c84a12a7ec097187ab982232a5fa04a291bd5ef7d8f15bf1cb103"
+  },
+  {
+   "bytes": 6723,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "WindProfile",
+    "localDisturbanceEnvelope",
+    "localQuinticSmoothStep"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 291,
+   "name": "WindProfile",
+   "package": "flightscenario",
+   "path": "+flightscenario/WindProfile.m",
+   "sha256": "deaa3a3fd05c02be9acfe7b2aa7c6ed5f9e9b4db7ab8920341040fa180a32861"
+  },
+  {
+   "bytes": 3283,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildGroundTruthTelemetry"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 127,
+   "name": "BuildGroundTruthTelemetry",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/BuildGroundTruthTelemetry.m",
+   "sha256": "452e85a681b1582956fa519ece02638fda3c9624ca8ea1c24efa0d1e5acd4d79"
+  },
+  {
+   "bytes": 6576,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildJSBSimInitialization"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 204,
+   "name": "BuildJSBSimInitialization",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/BuildJSBSimInitialization.m",
+   "sha256": "b78966d9343e1b0fc95c15b374f5cd1b9569138d48c860b48d37eb846da1d484"
+  },
+  {
+   "bytes": 5316,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildJSBSimOutput"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 196,
+   "name": "BuildJSBSimOutput",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/BuildJSBSimOutput.m",
+   "sha256": "b1eb2bb82c13f47088249cf0ef16c23ab2de051dad1f4b050c504935cbad5bbf"
+  },
+  {
+   "bytes": 4030,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildJSBSimRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 124,
+   "name": "BuildJSBSimRun",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/BuildJSBSimRun.m",
+   "sha256": "1b69ade91725f2349225e580a961a906ba6ab3657726e21f0f267585103e3dec"
+  },
+  {
+   "bytes": 13341,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildJSBSimScript"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 415,
+   "name": "BuildJSBSimScript",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/BuildJSBSimScript.m",
+   "sha256": "076301147d32eeaffaa0391ac1b20f07556278e832f9ecb7fc2d85c6c3716c62"
+  },
+  {
+   "bytes": 11550,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ConvertGroundTruthState"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 461,
+   "name": "ConvertGroundTruthState",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/ConvertGroundTruthState.m",
+   "sha256": "7081258ce3ddf4aeb66278be4331d6695597c033c264e79ace4bd07956047dfc"
+  },
+  {
+   "bytes": 5807,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DetectTermination"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 160,
+   "name": "DetectTermination",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/DetectTermination.m",
+   "sha256": "d3bbb9781737b30ee5e98f11ee06fbcac8ee48dc5af7ce501c2abb089051375c"
+  },
+  {
+   "bytes": 2736,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateGroundTruth"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 109,
+   "name": "GenerateGroundTruth",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/GenerateGroundTruth.m",
+   "sha256": "f23dd84a2e6000755ffaaead303ef24bea123425bd613b87bb1d94ad5d215d18"
+  },
+  {
+   "bytes": 6518,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunJSBSim"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 235,
+   "name": "RunJSBSim",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/RunJSBSim.m",
+   "sha256": "8128017dfafa44b248062eae19a4d7445b24ae59bff6fa108abb146369b18db3"
+  },
+  {
+   "bytes": 9898,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateGroundTruthState"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 377,
+   "name": "ValidateGroundTruthState",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/ValidateGroundTruthState.m",
+   "sha256": "45b8492eec623e04b6646377cdd0a7b0a5aab19e4f1ffdcf85bd77cd1c118473"
+  },
+  {
+   "bytes": 9020,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateGroundTruthTelemetry"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 329,
+   "name": "ValidateGroundTruthTelemetry",
+   "package": "groundtruthtelemetry",
+   "path": "+groundtruthtelemetry/ValidateGroundTruthTelemetry.m",
+   "sha256": "852ab384d03b55804d936dd236b425cb2d50b48363d6fcf175121a8a57e972cf"
+  },
+  {
+   "bytes": 4472,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AirspeedNoiseModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 140,
+   "name": "AirspeedNoiseModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/AirspeedNoiseModel.m",
+   "sha256": "0ea138035fb3ccab311f90b11603ed1ce3162f2dd9aa4e1f4b45136b1a59cfbd"
+  },
+  {
+   "bytes": 14787,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ApplySensorNoise"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 438,
+   "name": "ApplySensorNoise",
+   "package": "noisemodels",
+   "path": "+noisemodels/ApplySensorNoise.m",
+   "sha256": "496bb05d85d7df3a62443e9c12bfd67219aa6325055964d8106a65418804409f"
+  },
+  {
+   "bytes": 2271,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "'NoiseModel', @noisemodels.GNSSNoiseModel,",
+     "line": 58
+    },
+    {
+     "code": "'BiasModel', @noisemodels.GNSSBiasModel);",
+     "line": 59
+    },
+    {
+     "code": "'NoiseModel', @noisemodels.IMUNoiseModel,",
+     "line": 64
+    },
+    {
+     "code": "'BiasModel', @noisemodels.IMUBiasModel,",
+     "line": 65
+    },
+    {
+     "code": "'ScaleFactorModel', @noisemodels.IMUScaleFactorModel);",
+     "line": 66
+    },
+    {
+     "code": "'NoiseModel', @noisemodels.AirspeedNoiseModel);",
+     "line": 71
+    },
+    {
+     "code": "'NoiseModel', @noisemodels.MagnetometerNoiseModel);",
+     "line": 76
+    }
+   ],
+   "functions": [
+    "BuildSensorNoiseModels"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 78,
+   "name": "BuildSensorNoiseModels",
+   "package": "noisemodels",
+   "path": "+noisemodels/BuildSensorNoiseModels.m",
+   "sha256": "24e8f75200c608d395a65c56ee1261596290d9da21e0774e27d105a28620a78e"
+  },
+  {
+   "bytes": 3464,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DeriveStreamSeed"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 86,
+   "name": "DeriveStreamSeed",
+   "package": "noisemodels",
+   "path": "+noisemodels/DeriveStreamSeed.m",
+   "sha256": "6beda5ef6080069331fdde6f14c0415b9b967fd7824f1613b4e426d16f1b6e55"
+  },
+  {
+   "bytes": 5893,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GNSSBiasModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 222,
+   "name": "GNSSBiasModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/GNSSBiasModel.m",
+   "sha256": "708e1d06d727dc6c04a34a09cd0eab5ed6185c1bb521bfc7bb6105eade564072"
+  },
+  {
+   "bytes": 5894,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GNSSNoiseModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 198,
+   "name": "GNSSNoiseModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/GNSSNoiseModel.m",
+   "sha256": "031d4c7afdfec54e61f530560cfe85f1bc0af73912a16d02e31bd477a8237c5b"
+  },
+  {
+   "bytes": 4743,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateSensorNoise"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 157,
+   "name": "GenerateSensorNoise",
+   "package": "noisemodels",
+   "path": "+noisemodels/GenerateSensorNoise.m",
+   "sha256": "8d57dda1b53e50f1e86097b6d85f6ab8c3d21c49d980ec6ceda408feb13b847e"
+  },
+  {
+   "bytes": 8271,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "IMUBiasModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 306,
+   "name": "IMUBiasModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/IMUBiasModel.m",
+   "sha256": "89b399036baf8dd89cbc0c8c90ad74df96fd50de9230bf99af5e41192141ebb7"
+  },
+  {
+   "bytes": 5729,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "IMUNoiseModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 214,
+   "name": "IMUNoiseModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/IMUNoiseModel.m",
+   "sha256": "5cb9d358b69437bb888e2e3daad06a6cc0b604de537364c9c2948aaaefd9ffab"
+  },
+  {
+   "bytes": 5502,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "IMUScaleFactorModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 175,
+   "name": "IMUScaleFactorModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/IMUScaleFactorModel.m",
+   "sha256": "f702f4dd47a6e02cf4a5654ffabb2fe2c5eda10e0caf73586f71afdc3df3445f"
+  },
+  {
+   "bytes": 4760,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MagnetometerNoiseModel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 150,
+   "name": "MagnetometerNoiseModel",
+   "package": "noisemodels",
+   "path": "+noisemodels/MagnetometerNoiseModel.m",
+   "sha256": "110c1ab06cd8a2b0b4c77ab1b62a753c167aa382e5305b9c6a997ec4d0936a39"
+  },
+  {
+   "bytes": 1307,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MakeAxisStreams"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 36,
+   "name": "MakeAxisStreams",
+   "package": "noisemodels",
+   "path": "+noisemodels/MakeAxisStreams.m",
+   "sha256": "d3729033fe1800c5f5e3b99c0becaacf2ab9c00b755af6c584eb48b6e94a449e"
+  },
+  {
+   "bytes": 1193,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RandnAxes"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 36,
+   "name": "RandnAxes",
+   "package": "noisemodels",
+   "path": "+noisemodels/RandnAxes.m",
+   "sha256": "b57a18f8b318501faeb24036a9a17ae6f42f27306abab8db31b8d9bb01e994fb"
+  },
+  {
+   "bytes": 5991,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SensorNoiseConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 221,
+   "name": "SensorNoiseConfig",
+   "package": "noisemodels",
+   "path": "+noisemodels/SensorNoiseConfig.m",
+   "sha256": "2a42358b28a27b24d9a37bd50180d27c4a015dd7b128d77075326eafb1a461c2"
+  },
+  {
+   "bytes": 7915,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateFiniteScalar",
+    "ValidateNonnegativeScalar",
+    "ValidatePositiveScalar",
+    "ValidateRequiredFields",
+    "ValidateScalarStruct",
+    "ValidateSensorNoiseConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 290,
+   "name": "ValidateFiniteScalar",
+   "package": "noisemodels",
+   "path": "+noisemodels/ValidateSensorNoiseConfig.m",
+   "sha256": "0f84dd95ce42481a79ed172e211d8aa2ac75a2de93bedb4fd4e8c2778cf2f90d"
+  },
+  {
+   "bytes": 11376,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildAlignedSensorData",
+    "alignOneStream"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 326,
+   "name": "BuildAlignedSensorData",
+   "package": "preprocessing",
+   "path": "+preprocessing/BuildAlignedSensorData.m",
+   "sha256": "451359bdbcb05b9c7a5d47607f752bd4e08a36a4d9f0a8b586f636699aafb88b"
+  },
+  {
+   "bytes": 13678,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildPreprocessingReport",
+    "artifactPaths",
+    "fallbackRates"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 371,
+   "name": "BuildPreprocessingReport",
+   "package": "preprocessing",
+   "path": "+preprocessing/BuildPreprocessingReport.m",
+   "sha256": "bab371a6f3705a009ffa0dccb5ae42151d6888d8ea3ad889c76cfdcb3a2f5610"
+  },
+  {
+   "bytes": 9367,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DetectSensorOutliers",
+    "anyFlag",
+    "physicalCheck",
+    "startupTransientCheck",
+    "statisticalCheck",
+    "suddenChangeCheck"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 298,
+   "name": "DetectSensorOutliers",
+   "package": "preprocessing",
+   "path": "+preprocessing/DetectSensorOutliers.m",
+   "sha256": "66467717cbc4713713fa8b21cdb397828188a5a620ad42a40060c82805423775"
+  },
+  {
+   "bytes": 13483,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DiscoverRuns",
+    "applyShallowSensorPolicy",
+    "entryNumber",
+    "entryText",
+    "excludedEntry",
+    "listRunFolders"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 455,
+   "name": "DiscoverRuns",
+   "package": "preprocessing",
+   "path": "+preprocessing/DiscoverRuns.m",
+   "sha256": "83bc3c55d9431dff9cac82f1099dd6d42c45146b61783f0b343dc02c419e17d4"
+  },
+  {
+   "bytes": 27654,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExportPreprocessedData",
+    "buildMatHierarchy",
+    "corruptCsvForTest",
+    "expectedCsvColumns",
+    "jsonSafe",
+    "numericColumnsMatch",
+    "safeDelete",
+    "writeReviewCsv"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 916,
+   "name": "ExportPreprocessedData",
+   "package": "preprocessing",
+   "path": "+preprocessing/ExportPreprocessedData.m",
+   "sha256": "6adc6d9d16d5994edd8bdad427cc67fb87339fe985781ffa2610f9dd30e14b32"
+  },
+  {
+   "bytes": 6042,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GetPreprocessingReport"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 184,
+   "name": "GetPreprocessingReport",
+   "package": "preprocessing",
+   "path": "+preprocessing/GetPreprocessingReport.m",
+   "sha256": "b21036b1f670bd7923d1f651783541b9f74f12fd7f6501a8b1ac97c3ba929ee0"
+  },
+  {
+   "bytes": 21945,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "CheckedMask = ~cellfun(@isnan, {Artifacts.CheckOk});",
+     "line": 331
+    },
+    {
+     "code": "Expected = FieldNames(~cellfun(@isempty, FieldNames));",
+     "line": 721
+    }
+   ],
+   "functions": [
+    "InspectRun",
+    "csvCheck",
+    "csvFileName",
+    "emptyArtifacts",
+    "entryText",
+    "expectedCsvFields",
+    "expectedMatVariable",
+    "inspectArtifact",
+    "inventoryArtifactSpecs",
+    "matCheck",
+    "matFileName",
+    "matFolder",
+    "readRegistryRuns",
+    "requiredArtifactSpecs"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 804,
+   "name": "InspectRun",
+   "package": "preprocessing",
+   "path": "+preprocessing/InspectRun.m",
+   "sha256": "9ed172a8dbb9e7038271875d724d4a49db07f93bbefe7d9bb560bef1d53355fc"
+  },
+  {
+   "bytes": 6783,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "InspectSensorQuality",
+    "outageRuns",
+    "requireProcessedFields",
+    "struct2array2"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 230,
+   "name": "InspectSensorQuality",
+   "package": "preprocessing",
+   "path": "+preprocessing/InspectSensorQuality.m",
+   "sha256": "f7f3d30c7a7f1d9c1885b85bf30caf875af07b494850b2c075ad43b917bf238a"
+  },
+  {
+   "bytes": 16590,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "if isempty(HeaderNames) || any(cellfun(@isempty, HeaderNames)) ||",
+     "line": 399
+    },
+    {
+     "code": "~all(cellfun(@isvarname, HeaderNames))",
+     "line": 400
+    }
+   ],
+   "functions": [
+    "LoadSensorData",
+    "csvFileName",
+    "detectMatFormat",
+    "dialectName",
+    "expectedMatVariable",
+    "finalizeStream",
+    "loadStream",
+    "matFileName",
+    "readCsvRaw",
+    "readMatStream",
+    "splitMatStream",
+    "streamTemplate"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 632,
+   "name": "LoadSensorData",
+   "package": "preprocessing",
+   "path": "+preprocessing/LoadSensorData.m",
+   "sha256": "157bd4dd065eb46dbc2ad4591387cb2845a84687132a2d0d0143888c04fb0503"
+  },
+  {
+   "bytes": 9739,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NormalizeSensorSchema",
+    "extractColumn",
+    "sourceFieldName",
+    "toLogicalAvailability"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 321,
+   "name": "NormalizeSensorSchema",
+   "package": "preprocessing",
+   "path": "+preprocessing/NormalizeSensorSchema.m",
+   "sha256": "230f2f818e6d14d959d58d4922c1d89c2f4895d9e66c308a9f89dd432ccf5bda"
+  },
+  {
+   "bytes": 3376,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NormalizeSensorUnits"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 113,
+   "name": "NormalizeSensorUnits",
+   "package": "preprocessing",
+   "path": "+preprocessing/NormalizeSensorUnits.m",
+   "sha256": "a57cf173f745c64b98562fbbf79aa451200c8dbd5942ffeb53b003270e4fd620"
+  },
+  {
+   "bytes": 21046,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PreprocessRun",
+    "allocateOutputDirectory",
+    "applyEligibilityGate",
+    "canonicalPath",
+    "isSameOrDescendant"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 632,
+   "name": "PreprocessRun",
+   "package": "preprocessing",
+   "path": "+preprocessing/PreprocessRun.m",
+   "sha256": "819103c60e38fd8e67bb6f1099cec3d4f4f203590b7d72d48ddb3b7a5211c816"
+  },
+  {
+   "bytes": 8127,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PreprocessingConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 235,
+   "name": "PreprocessingConfig",
+   "package": "preprocessing",
+   "path": "+preprocessing/PreprocessingConfig.m",
+   "sha256": "6cd4ec5f23236d4bea3ee23aef30f29dc78913ad10ea6ced3e0dc8f8a5586ade"
+  },
+  {
+   "bytes": 15848,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ProcessSensorTimestamps",
+    "emptySegments",
+    "isGapExceeded",
+    "resolveNominalRate"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 493,
+   "name": "ProcessSensorTimestamps",
+   "package": "preprocessing",
+   "path": "+preprocessing/ProcessSensorTimestamps.m",
+   "sha256": "e263793b02e86421a3040774c6d70218dc264f5ccb2e22a0c94b1e894eebc4b8"
+  },
+  {
+   "bytes": 3365,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ProjectPaths"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 96,
+   "name": "ProjectPaths",
+   "package": "preprocessing",
+   "path": "+preprocessing/ProjectPaths.m",
+   "sha256": "42c0533e4984d48d0985480674a8a55133fd651d61663e93d79e70cd07cf55e3"
+  },
+  {
+   "bytes": 6211,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "QualityFlags",
+    "finding",
+    "stateField"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 167,
+   "name": "QualityFlags",
+   "package": "preprocessing",
+   "path": "+preprocessing/QualityFlags.m",
+   "sha256": "f1632c1ca7bdd8e885aa10f57287f46cb23c65fd7e7d6b3cb47841972471a11b"
+  },
+  {
+   "bytes": 92909,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "eval([VariableName ' = Data;']);",
+     "line": 1888
+    }
+   ],
+   "functions": [
+    "RunPreprocessingStressTests",
+    "addPerf",
+    "assertEqualLocal",
+    "categoryA",
+    "categoryB",
+    "categoryC",
+    "categoryD",
+    "categoryE",
+    "categoryF",
+    "categoryG",
+    "categoryH",
+    "categoryI",
+    "categoryJ",
+    "categoryK",
+    "categoryL",
+    "categoryM",
+    "categoryN",
+    "expectEqual",
+    "fixtureRoot",
+    "freeMemGB",
+    "hashTree",
+    "localA1",
+    "localA2",
+    "localA3",
+    "localA4",
+    "localB1",
+    "localB2",
+    "localB3",
+    "localB4",
+    "localB5",
+    "localC1",
+    "localC2",
+    "localC3",
+    "localC4",
+    "localC5",
+    "localD1",
+    "localD2",
+    "localD3",
+    "localE1",
+    "localE2",
+    "localE3",
+    "localE4",
+    "localE5",
+    "localE6",
+    "localF1",
+    "localF2",
+    "localF3",
+    "localF4",
+    "localF5",
+    "localH1",
+    "localI1",
+    "localI2",
+    "localI3",
+    "localJ1",
+    "localK1",
+    "localL",
+    "localL3",
+    "localL4",
+    "localL5",
+    "localM",
+    "localN",
+    "makeAirStream",
+    "makeEmptyStream",
+    "makeSyntheticStream",
+    "memMB",
+    "readBytes",
+    "recordResult",
+    "runCaseStress",
+    "stressFixture",
+    "stressRunInfo",
+    "writeBarrierSupervisor",
+    "writeBarrierWorker",
+    "writeDiscoveryWorker",
+    "writeMatFixture",
+    "writeResults",
+    "writeStressCsv",
+    "writeWorkerScript"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 2183,
+   "name": "RunPreprocessingStressTests",
+   "package": "preprocessing",
+   "path": "+preprocessing/RunPreprocessingStressTests.m",
+   "sha256": "447be12415a2f59a31a718fbef333b15d2e0a942cb049137a1dcca7827c624d2"
+  },
+  {
+   "bytes": 218335,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "Checked = Artifacts(~cellfun(@isnan, {Artifacts.CheckOk}));",
+     "line": 1670
+    },
+    {
+     "code": "FoundMask = cellfun(@isfile, PlannedFiles);",
+     "line": 5529
+    },
+    {
+     "code": "LowerProducts = cellfun(@lower, ProductNames, 'UniformOutput', false);",
+     "line": 5553
+    },
+    {
+     "code": "LowerApproved = cellfun(@lower, ApprovedProducts,",
+     "line": 5554
+    }
+   ],
+   "functions": [
+    "ReviewListing",
+    "RunPreprocessingTests",
+    "assertApprox",
+    "assertErrorId",
+    "assertErrorIdIn",
+    "buildAirDataStream",
+    "buildDiscoveryFixture",
+    "buildExportFixture",
+    "buildImuStream",
+    "buildMalformedFixture",
+    "buildMissingFixture",
+    "buildRunInfo",
+    "buildSyntheticProcessed",
+    "checkAlignmentCausalZohAndReference",
+    "checkAlignmentDisabled",
+    "checkAlignmentDuplicateExclusion",
+    "checkAlignmentMaxSampleAge",
+    "checkAlignmentMissingSensorSkipped",
+    "checkAlignmentNativeRateImmutable",
+    "checkAlignmentNoFutureNoExtrapolation",
+    "checkAlignmentOutageValidityPropagation",
+    "checkAlignmentSegmentBoundaries",
+    "checkAllocationCollisionSequence",
+    "checkAllocationParentIsFileFailure",
+    "checkAllocationRecoveryAfterFailure",
+    "checkAllocationSequentialRepeated",
+    "checkAvailabilityOutageSeparation",
+    "checkBackwardThenIncreasing",
+    "checkBackwardToPreviouslySeenTime",
+    "checkCanonicalPathFailureTypedError",
+    "checkCanonicalPathNormalResolution",
+    "checkCanonicalPathParentTraversal",
+    "checkCanonicalPathRelativeResolution",
+    "checkCodeMessages",
+    "checkConfigOverrides",
+    "checkConfigRejectsInvalid",
+    "checkContractsDialectCoverage",
+    "checkContractsMagneticUnits",
+    "checkContractsRateFallbacks",
+    "checkContractsStreamsAndChannels",
+    "checkCsvSchemaTraceabilityAndNoFabrication",
+    "checkDefaultConfigValid",
+    "checkDefaultConfigValues",
+    "checkDependencyAcyclic",
+    "checkDependencyAllModulesAccounted",
+    "checkDependencyExpectedProducts",
+    "checkDependencyInjectedCycle",
+    "checkDependencyInjectedUnexpected",
+    "checkDependencyNoMissingModules",
+    "checkDependencyNoUnexpectedProjectDeps",
+    "checkDiscoverAndInspectReadOnly",
+    "checkDiscoverRunsCwdIndependence",
+    "checkDiscoverRunsRegistryCrossCheck",
+    "checkDuplicateAlsoBackwardJump",
+    "checkDuplicateAndBackwardSemantics",
+    "checkDuplicateNotBackward",
+    "checkExportFailureGuards",
+    "checkExportJsonPreprocessIDMismatch",
+    "checkExportJsonPublishFailure",
+    "checkExportJsonTempReadBackFailure",
+    "checkExportJsonTempWriteFailure",
+    "checkExportJsonTransactionalPublish",
+    "checkFailedExportNoRetrievableSuccess",
+    "checkFilenames",
+    "checkFullRoundTripVerification",
+    "checkGapOrSemantics",
+    "checkGetPreprocessingReportErrors",
+    "checkGetPreprocessingReportValidAndReadOnly",
+    "checkGetReportMalformedJson",
+    "checkGetReportMarkerOnly",
+    "checkGetReportPartialArtifactsPlusMarker",
+    "checkGetReportSuccessJsonPlusMarker",
+    "checkGroundTruthExcluded",
+    "checkInitialNonFinitePendingBreak",
+    "checkInspectRunArtifactChecks",
+    "checkInspectRunExcludedLocations",
+    "checkInspectRunNotFound",
+    "checkInspectRunRegisteredEligible",
+    "checkInspectRunUnregisteredReview",
+    "checkJsonNanInfAndMatConsistency",
+    "checkJsonValidTypesAndReadBack",
+    "checkLoadIdealCsvSynthesizedAvailable",
+    "checkLoadRealisticCsvAuto",
+    "checkLoadSensorDataCwdIndependence",
+    "checkMalformedSensorFile",
+    "checkMarkerPrecedenceUnchanged",
+    "checkMatAlignmentAndReadBack",
+    "checkMatHierarchyAndPreservation",
+    "checkMatV73AndV7CrossFormat",
+    "checkMatVariableDiscoveryUnknownName",
+    "checkMeasuredRateAdjacentIntervals",
+    "checkMetadataAbsentNotRecorded",
+    "checkMetadataEmptyJson",
+    "checkMetadataMalformedDecodeFailed",
+    "checkMetadataMissingOptionalFields",
+    "checkMetadataValidRecorded",
+    "checkMissingSensorFile",
+    "checkMultiplePendingDiscontinuities",
+    "checkNormalRegisteredRunPathUnchanged",
+    "checkNormalizeSchemaSynthesis",
+    "checkNormalizeUnitsScaling",
+    "checkOutlierChecksRetainValues",
+    "checkOutputsEmptyStreamConsistency",
+    "checkOutputsFailedExportNoFalseRefs",
+    "checkOutputsPartialOneCsv",
+    "checkOutputsPartialThreeCsvs",
+    "checkOutputsSuccessFourCsvs",
+    "checkPreprocessRunFailureMarkerAndRetrieval",
+    "checkPreprocessRunInvalidRun",
+    "checkPreprocessRunNoOverwriteUniqueIds",
+    "checkPreprocessRunPartialAndStrict",
+    "checkPreprocessRunSuccessRealRun",
+    "checkPreprocessRunUnregisteredApproval",
+    "checkProjectPathsCwdIndependence",
+    "checkProtectedDirectoryViaTraversal",
+    "checkProvenanceOffsetMapping",
+    "checkProvenanceRowOrderInvariant",
+    "checkPublishedReportRetrievable",
+    "checkQualityFindings",
+    "checkQualityStateFields",
+    "checkRealRunTimestampsAndProvenance",
+    "checkReportMissingSensorRepresentation",
+    "checkReportProvenanceCategories",
+    "checkReportQualityAlignmentUnits",
+    "checkResolution",
+    "checkRunDirectoryFailedRunsRejected",
+    "checkRunDirectoryRegisteredEligible",
+    "checkRunDirectoryRunIDMismatch",
+    "checkRunDirectorySyntheticProvenance",
+    "checkRunDirectoryUnregisteredApproved",
+    "checkRunDirectoryUnregisteredRejected",
+    "checkRunDirectoryWorkingRunsRejected",
+    "checkSegmentIdsAndTraceability",
+    "checkStartupTransientFlaggedRetained",
+    "checkStateFieldIndependence",
+    "checkStatisticalDeviationFloor",
+    "checkStatisticalDeviationFloorRejections",
+    "checkStatisticalPerSegmentNoCrossing",
+    "checkSuddenChangeSkipsInvalidReference",
+    "checkTraceabilityAndDialects",
+    "checkTraceabilityThroughProcessing",
+    "dependencyAudit",
+    "dfsVisit",
+    "expectEqual",
+    "fileBaseName",
+    "findCycles",
+    "fixtureDir",
+    "listFolders",
+    "makeManualPreprocessDir",
+    "makeMatStream",
+    "metadataFixture",
+    "plannedModuleNames",
+    "processChain",
+    "rawProcessedStream",
+    "readBytes",
+    "runCase",
+    "valueText",
+    "writeFixtureCsv"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 5870,
+   "name": "ReviewListing",
+   "package": "preprocessing",
+   "path": "+preprocessing/RunPreprocessingTests.m",
+   "sha256": "4d8be55648c090447d2ed58e8eada1a7eef64fe01221f751c5a9de9602d4fa8c"
+  },
+  {
+   "bytes": 9541,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SensorDataContracts",
+    "channelEntry",
+    "withCsvFile"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 229,
+   "name": "SensorDataContracts",
+   "package": "preprocessing",
+   "path": "+preprocessing/SensorDataContracts.m",
+   "sha256": "aab8e6e64ed60800994585f67a50ccb991943dc945d6aa9eb7bc0f31468928e9"
+  },
+  {
+   "bytes": 14780,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidatePreprocessingConfig",
+    "isDisabledCriterion",
+    "isIntegerScalar",
+    "isLogicalScalar",
+    "isNonnegFiniteScalar",
+    "isNonnegIntegerScalar",
+    "isPositiveFiniteScalar",
+    "isScalarStruct",
+    "isScalarStructWith",
+    "isTextScalar",
+    "measurementFieldNames"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 439,
+   "name": "ValidatePreprocessingConfig",
+   "package": "preprocessing",
+   "path": "+preprocessing/ValidatePreprocessingConfig.m",
+   "sha256": "5e5de6c38f92221da25ceae411c6e40358cf582a529ba54a3b21b9ec8dfe84c8"
+  },
+  {
+   "bytes": 11255,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AnalyzeBranch",
+    "getSub",
+    "lastFiniteRow",
+    "maxFiniteRows",
+    "stateBlockMeans",
+    "windowMetrics"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 437,
+   "name": "AnalyzeBranch",
+   "package": "resilience",
+   "path": "+resilience/AnalyzeBranch.m",
+   "sha256": "0b15c71f265e59fb0dfbca6bf527ee871e32eab2c6b78a00b265057b1d37de85"
+  },
+  {
+   "bytes": 16862,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AnalyzeRecovery",
+    "accuracyEnabled",
+    "accuracyOutcomeDefault",
+    "emptyRecord",
+    "isGNSSServiceLoss",
+    "operationalEnabled",
+    "sustainedAccuracy",
+    "sustainedOperational"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 617,
+   "name": "AnalyzeRecovery",
+   "package": "resilience",
+   "path": "+resilience/AnalyzeRecovery.m",
+   "sha256": "2dd4eb2d08810a172c160175c5d901e9939f25d6ef058a0db8f682db93642c8c"
+  },
+  {
+   "bytes": 10654,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildEventSchedule",
+    "channelText",
+    "corruptionNote",
+    "deriveSeed",
+    "periodicMask",
+    "semanticsText",
+    "windowMask",
+    "windowSemanticsText"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 352,
+   "name": "BuildEventSchedule",
+   "package": "resilience",
+   "path": "+resilience/BuildEventSchedule.m",
+   "sha256": "f641d4ff339dd7c05707aebc818136605f69c4b369899e699326846abe76374c"
+  },
+  {
+   "bytes": 11361,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CompareBranches",
+    "explainWindow",
+    "matchWindow",
+    "overallField",
+    "realizedWindow"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 342,
+   "name": "CompareBranches",
+   "package": "resilience",
+   "path": "+resilience/CompareBranches.m",
+   "sha256": "0de15b5ed64074914bfdf3b710f450f4903b10b1e2b692057f21d0400aded1ec"
+  },
+  {
+   "bytes": 13298,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExperimentDiagnosticsView",
+    "buildReport",
+    "getFieldOr",
+    "numOr",
+    "refreshReport",
+    "summarizeValue"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 553,
+   "name": "ExperimentDiagnosticsView",
+   "package": "resilience",
+   "path": "+resilience/ExperimentDiagnosticsView.m",
+   "sha256": "aafb334f087d9375a86e9d9b7b7d61fb2692eafea5625323f9bf7e6563a30595"
+  },
+  {
+   "bytes": 9620,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExperimentResultsView",
+    "metricRow",
+    "numOr",
+    "openFolder",
+    "placeholderRow",
+    "setFigure"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 361,
+   "name": "ExperimentResultsView",
+   "package": "resilience",
+   "path": "+resilience/ExperimentResultsView.m",
+   "sha256": "dfdc700db3102b9cef875e17fcb196dbb4a4b4f37debbbe818e461cac1ec0076"
+  },
+  {
+   "bytes": 8325,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExportBlock12Handoff",
+    "safeSub",
+    "stringOrEmptyLocal",
+    "writeJson"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 245,
+   "name": "ExportBlock12Handoff",
+   "package": "resilience",
+   "path": "+resilience/ExportBlock12Handoff.m",
+   "sha256": "0cb7b69724aa29ec536f1bfbc3128fc0290e399e599069df5727fa32c39aa9eb"
+  },
+  {
+   "bytes": 5787,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GetResilienceExport",
+    "fallback",
+    "loadTruth"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 218,
+   "name": "GetResilienceExport",
+   "package": "resilience",
+   "path": "+resilience/GetResilienceExport.m",
+   "sha256": "f0009e4dcc2bc0ae4c97be5c05282b1aea481c2531fe88b4ef534a09541b0076"
+  },
+  {
+   "bytes": 2412,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LoadExperiment",
+    "defaultOutputRoot"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 85,
+   "name": "LoadExperiment",
+   "package": "resilience",
+   "path": "+resilience/LoadExperiment.m",
+   "sha256": "df7fd1ff8ca65e7c9a557a2136bb6a46a6110cc66dd3ab9ea32179baef953c05"
+  },
+  {
+   "bytes": 10770,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "MonitorNavigationModes",
+    "criterionMet",
+    "partialAiding",
+    "transitionReason"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 409,
+   "name": "MonitorNavigationModes",
+   "package": "resilience",
+   "path": "+resilience/MonitorNavigationModes.m",
+   "sha256": "855984cb5f25b4d0d9876910d295db143447bb5a169dadd613c4ca825a22f2be"
+  },
+  {
+   "bytes": 25006,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PrepareBranchSource",
+    "changedStreams",
+    "col",
+    "copyOneFileBytes",
+    "copyTreeBytes",
+    "corruptGNSS",
+    "corruptGNSSPosition",
+    "degradeIMU",
+    "degradeMag",
+    "faultDelta",
+    "fileHash",
+    "hashSensorFiles",
+    "hydrateFile",
+    "matFileReadable",
+    "matFileWhosReadable",
+    "readCsv",
+    "setAvailable",
+    "setChannelsNaN",
+    "stripTrailingSep",
+    "verifyAndRepairMatCopies",
+    "writeCsv"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 1047,
+   "name": "PrepareBranchSource",
+   "package": "resilience",
+   "path": "+resilience/PrepareBranchSource.m",
+   "sha256": "1329b39844534cc14d6781b7b1b9c82a1cf0243acebfc5659e4d9020d77515e5"
+  },
+  {
+   "bytes": 9775,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ResilienceConfig",
+    "applyOverride",
+    "presetCatalog",
+    "presetEntry",
+    "setNested"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 267,
+   "name": "ResilienceConfig",
+   "package": "resilience",
+   "path": "+resilience/ResilienceConfig.m",
+   "sha256": "9578146bd89fa3fa882b6f15e70a923a3743a13a7881566e7cd4dca1f9893fe9"
+  },
+  {
+   "bytes": 25994,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "TblEvents.CellSelectionCallback = @selectRowCallback;",
+     "line": 409
+    },
+    {
+     "code": "TblEvents.CellEditCallback = @editCellCallback;",
+     "line": 410
+    },
+    {
+     "code": "'Validate', @validateCallback,",
+     "line": 703
+    },
+    {
+     "code": "'Run', @runCallback,",
+     "line": 704
+    },
+    {
+     "code": "'Load', @loadCallback,",
+     "line": 705
+    },
+    {
+     "code": "'CollectConfig', @collectConfig);",
+     "line": 706
+    }
+   ],
+   "functions": [
+    "ResilienceGUI",
+    "addEventCallback",
+    "applyParamsCallback",
+    "collectConfig",
+    "editCellCallback",
+    "loadCallback",
+    "onOff",
+    "parseEvents",
+    "removeEventCallback",
+    "runCallback",
+    "selectRowCallback",
+    "setBusy",
+    "summarizeResult",
+    "updateEnableState",
+    "validateCallback"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 840,
+   "name": "ResilienceGUI",
+   "package": "resilience",
+   "path": "+resilience/ResilienceGUI.m",
+   "sha256": "5330537131a5a8d3e7788cd6fe653e3e552781dc3db38a676f499c95e65e3854"
+  },
+  {
+   "bytes": 7555,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ResiliencePlots",
+    "exportFig",
+    "safeGet",
+    "shadeWindows"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 299,
+   "name": "ResiliencePlots",
+   "package": "resilience",
+   "path": "+resilience/ResiliencePlots.m",
+   "sha256": "d5c7141e45a7c42e095bb4d6b9a51f5a400ef4f77385b3a556f9a3e5961fa4ed"
+  },
+  {
+   "bytes": 1968,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ResolveSourceBounds"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 86,
+   "name": "ResolveSourceBounds",
+   "package": "resilience",
+   "path": "+resilience/ResolveSourceBounds.m",
+   "sha256": "0e44052c3fa0e8b4a92402ceb4fe6253bb4eb66bd852763547cae7d5a7f3fbf7"
+  },
+  {
+   "bytes": 46500,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunExperiment",
+    "branchManifestView",
+    "branchSpec",
+    "buildManifest",
+    "comparisonManifestView",
+    "extractAvailability",
+    "getSub",
+    "gitRevision",
+    "hasPartialLoss",
+    "implementationProvenance",
+    "isCompleteDenial",
+    "isGNSSEvent",
+    "loadResults",
+    "localWorkspaceRoot",
+    "overallStatus",
+    "planBranches",
+    "readCsvFull",
+    "readCsvTimeColumn",
+    "readRunEventReport",
+    "readStreamTimes",
+    "relocatePreprocessOutput",
+    "resolveSource",
+    "sliceAnalyses",
+    "splitRuns",
+    "stringOrEmpty",
+    "synthesizeMagLossEvents",
+    "trialSeedOf",
+    "unmaskLegacyWindow",
+    "valuesPresentInWindow",
+    "workspaceSetup",
+    "writeBranchAnalysis",
+    "writeCsvLocal"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 1643,
+   "name": "RunExperiment",
+   "package": "resilience",
+   "path": "+resilience/RunExperiment.m",
+   "sha256": "0b99d6c52f994159b911574ee5e21897efd8f33630ba9b8a363a0409fac852c2"
+  },
+  {
+   "bytes": 3386,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunNavigationResilience"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 109,
+   "name": "RunNavigationResilience",
+   "package": "resilience",
+   "path": "+resilience/RunNavigationResilience.m",
+   "sha256": "ec7b5ad1a75eaf2072320b4547cc71e7b747e34fa1db4b753a34458861f90446"
+  },
+  {
+   "bytes": 19497,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "Futures{k} = parfeval(Pool, @runOneTrial, 1,",
+     "line": 243
+    }
+   ],
+   "functions": [
+    "RunResilienceMonteCarlo",
+    "aggregateTrials",
+    "compactTrials",
+    "describeVector",
+    "emptyTrials",
+    "fixedTimeEnsemble",
+    "loadNEESCheckpoints",
+    "runOneTrial",
+    "runParallel",
+    "runSerial",
+    "scenarioSelectorFromName",
+    "trialSourceConfig",
+    "writeSummaryCsv"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 808,
+   "name": "RunResilienceMonteCarlo",
+   "package": "resilience",
+   "path": "+resilience/RunResilienceMonteCarlo.m",
+   "sha256": "6bece78da59af26cf994a6177d3ac7e30ecb06bb31eae3a6a1b7cc642fa0098a"
+  },
+  {
+   "bytes": 116775,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "Results = runStage(Results, State, @testT03InvalidConfig, 'T03');",
+     "line": 60
+    },
+    {
+     "code": "Results = runStage(Results, State, @testT02EventBoundaries, 'T02');",
+     "line": 61
+    },
+    {
+     "code": "Results = runStage(Results, State, @testT09MetricsFixtures, 'T09');",
+     "line": 62
+    },
+    {
+     "code": "Results = runStage(Results, State, @testT08CausalityScan, 'T08');",
+     "line": 63
+    },
+    {
+     "code": "Results = runStage(Results, State, @testT12GUISmoke, 'T12');",
+     "line": 64
+    },
+    {
+     "code": "Results = runStage(Results, State, @testT14PreScan, 'T14');",
+     "line": 65
+    },
+    {
+     "code": "feval(App.ConfigControls.AddEventButton.ButtonPushedFcn, [], []);",
+     "line": 3279
+    },
+    {
+     "code": "feval(T.CellSelectionCallback, T, struct('Indices', [2, 1]));",
+     "line": 3283
+    },
+    {
+     "code": "feval(App.ConfigControls.RemoveEventButton.ButtonPushedFcn, [], []);",
+     "line": 3284
+    },
+    {
+     "code": "Log = strjoin(cellfun(@char,",
+     "line": 3307
+    },
+    {
+     "code": "ResultText = strjoin(cellfun(@char,",
+     "line": 3322
+    },
+    {
+     "code": "Rep = strjoin(cellfun(@char, DataD.ReportText(:)',",
+     "line": 3360
+    },
+    {
+     "code": "RepF = strjoin(cellfun(@char, DataF.ReportText(:)',",
+     "line": 3376
+    }
+   ],
+   "functions": [
+    "RunResilienceTests",
+    "bounds",
+    "buildSynthRun",
+    "check",
+    "codeOnly",
+    "containsIssues",
+    "emptyResults",
+    "event",
+    "fileHashLocal",
+    "findWindow",
+    "handoffEntry",
+    "loadBranchAnalysis",
+    "loadBranchResults",
+    "loadResultsMat",
+    "loadState",
+    "magPolicyCheck",
+    "matchedSourceCheck",
+    "modesPrefix",
+    "numOrNaNTxt",
+    "pickRegisteredRun",
+    "presetExtra",
+    "runKindCase",
+    "runStage",
+    "saveState",
+    "saveStateLocal",
+    "seriesDiff",
+    "seriesDiffMasked",
+    "sourceBounds",
+    "sourceUnchangedCheck",
+    "synthAvailZero",
+    "synthDiffers",
+    "synthTimes",
+    "testArtifactRoot",
+    "testDegradationKinds",
+    "testF03EstimatorSelection",
+    "testGUIClosure",
+    "testGUIGeometry",
+    "testGUIResultsDiagnostics",
+    "testMCParallel",
+    "testMainExperiment",
+    "testNumericalReporting",
+    "testRecoveryClassification",
+    "testReportingCorrections",
+    "testScenarioPaths",
+    "testT01LegacyRegression",
+    "testT02EventBoundaries",
+    "testT03InvalidConfig",
+    "testT04CompleteLoss",
+    "testT05PartialIntermittentCorrupt",
+    "testT06AidingComparison",
+    "testT07Recovery",
+    "testT08CausalityScan",
+    "testT08PrefixInvariance",
+    "testT09MetricsFixtures",
+    "testT10MonteCarlo",
+    "testT11Persistence",
+    "testT12GUISmoke",
+    "testT13IntegrationContract",
+    "testT14PreScan",
+    "testT14ProtectionFinal",
+    "writeLog",
+    "writeSynthCsv"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 3759,
+   "name": "RunResilienceTests",
+   "package": "resilience",
+   "path": "+resilience/RunResilienceTests.m",
+   "sha256": "8483c518ae73c7d31d83c23eb5961a6eabc02a663bec0ae28728ef8a8f1f4019"
+  },
+  {
+   "bytes": 3085,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SaveExperiment"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 114,
+   "name": "SaveExperiment",
+   "package": "resilience",
+   "path": "+resilience/SaveExperiment.m",
+   "sha256": "c2e8c3a3a5d6c84d3f0476f7e34ced92e2f99d2e19576c7a5508d866d03d73d0"
+  },
+  {
+   "bytes": 24325,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateExperimentConfig",
+    "channelGroup",
+    "checkMagnitude",
+    "checkPositive",
+    "eventsOverlap",
+    "eventsOverlapWindow",
+    "fail",
+    "isGNSSDenyingForInit",
+    "optionalSeedOk",
+    "validateEventParams",
+    "validateEventPreset"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 892,
+   "name": "ValidateExperimentConfig",
+   "package": "resilience",
+   "path": "+resilience/ValidateExperimentConfig.m",
+   "sha256": "b87a099af04f382b05e1a5fa232cbdef5431d975c1b418b3fbe643bfb52409ae"
+  },
+  {
+   "bytes": 1933,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "normalizeSensorFaultKind"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 57,
+   "name": "normalizeSensorFaultKind",
+   "package": "resilience",
+   "path": "+resilience/normalizeSensorFaultKind.m",
+   "sha256": "bc2114b9acbf90706cb2fb0a08a9f3804aa137844282ce1c093772491871a43a"
+  },
+  {
+   "bytes": 4438,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildIdealSensorTelemetry"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 150,
+   "name": "BuildIdealSensorTelemetry",
+   "package": "sensormodels",
+   "path": "+sensormodels/BuildIdealSensorTelemetry.m",
+   "sha256": "9a49d875b679e66a3478d1dbd33c78983b9717babb8dd8beef324d7a807ac04d"
+  },
+  {
+   "bytes": 5562,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildSensorTimeline"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 181,
+   "name": "BuildSensorTimeline",
+   "package": "sensormodels",
+   "path": "+sensormodels/BuildSensorTimeline.m",
+   "sha256": "75a98518cda45846c56ac960208d0df2d632f50419673ca916ffa36d57d706fb"
+  },
+  {
+   "bytes": 8884,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateIdealAirData"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 279,
+   "name": "GenerateIdealAirData",
+   "package": "sensormodels",
+   "path": "+sensormodels/GenerateIdealAirData.m",
+   "sha256": "a32fa981e1c5fd936912b08c86fe042b74a3b384ae0167ffc3080a3af5c8d9ce"
+  },
+  {
+   "bytes": 7195,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateIdealGNSS"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 258,
+   "name": "GenerateIdealGNSS",
+   "package": "sensormodels",
+   "path": "+sensormodels/GenerateIdealGNSS.m",
+   "sha256": "a7b2ace98d944eb26c6b6b29a84213c3bd69fd8ce4857a939ef9a425cfa31863"
+  },
+  {
+   "bytes": 12091,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateIdealIMU"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 428,
+   "name": "GenerateIdealIMU",
+   "package": "sensormodels",
+   "path": "+sensormodels/GenerateIdealIMU.m",
+   "sha256": "e56fe35f6e4a82cabdffec772e412638292057581fe2d713cfa7a31225775fae"
+  },
+  {
+   "bytes": 8091,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateIdealMagnetometer"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 283,
+   "name": "GenerateIdealMagnetometer",
+   "package": "sensormodels",
+   "path": "+sensormodels/GenerateIdealMagnetometer.m",
+   "sha256": "6063f3466a99ef2153304b7d56eb343afecdd211fe772ce260c427bee4a0bf4c"
+  },
+  {
+   "bytes": 4102,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SensorConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 140,
+   "name": "SensorConfig",
+   "package": "sensormodels",
+   "path": "+sensormodels/SensorConfig.m",
+   "sha256": "777e9b7e3fe548a5e7dab3e7a69a7ce0077411bad6a82b7da5c7679b21a00009"
+  },
+  {
+   "bytes": 11034,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateAirData",
+    "ValidateAvailability",
+    "ValidateGNSS",
+    "ValidateIMU",
+    "ValidateIdealSensorTelemetry",
+    "ValidateMagnetometer",
+    "ValidateSensorMetadata",
+    "ValidateSensorStructure",
+    "ValidateSignalMatrix",
+    "ValidateSignalVector"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 435,
+   "name": "ValidateAirData",
+   "package": "sensormodels",
+   "path": "+sensormodels/ValidateIdealSensorTelemetry.m",
+   "sha256": "f176937abe22a948054c5fbd32cea48f1b62a0b6ff6af9933f055d3ec8d17eb1"
+  },
+  {
+   "bytes": 12330,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateNonnegativeFiniteScalar",
+    "ValidatePositiveFiniteScalar",
+    "ValidateRequiredFields",
+    "ValidateSensorConfig",
+    "ValidateTextScalar"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 400,
+   "name": "ValidateNonnegativeFiniteScalar",
+   "package": "sensormodels",
+   "path": "+sensormodels/ValidateSensorConfig.m",
+   "sha256": "58992a29ccf9d9a9e89d608b1475697e629414000293f201f7f04086c1ca7fc9"
+  },
+  {
+   "bytes": 4576,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ApplySensorSimulation"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 163,
+   "name": "ApplySensorSimulation",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/ApplySensorSimulation.m",
+   "sha256": "b8340f6f122c54f5b2362c4a95b5eb75db02596ce53f947356c917f9a94ca382"
+  },
+  {
+   "bytes": 2570,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildSensorSimulation"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 85,
+   "name": "BuildSensorSimulation",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/BuildSensorSimulation.m",
+   "sha256": "805db99a9be29feec090bfea35f76d35397160370fb41281c8da76014ce78b62"
+  },
+  {
+   "bytes": 3676,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SensorSimulationConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 133,
+   "name": "SensorSimulationConfig",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/SensorSimulationConfig.m",
+   "sha256": "51e33ecdcaa585b79491f84dfacebd076b03bc421a00f169dcdb934dae069d14"
+  },
+  {
+   "bytes": 6663,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SimulateAirspeed"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 229,
+   "name": "SimulateAirspeed",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/SimulateAirspeed.m",
+   "sha256": "295d0b4e5bbd3715843f949923a4449301c25fe8cff59b630892a78c0da73960"
+  },
+  {
+   "bytes": 8149,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SimulateGNSS"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 303,
+   "name": "SimulateGNSS",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/SimulateGNSS.m",
+   "sha256": "32b6dbc597c98e189935195bc3a0e403de4d64f0aa51f776c37f73fa80f2c98a"
+  },
+  {
+   "bytes": 5947,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SimulateIMU"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 211,
+   "name": "SimulateIMU",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/SimulateIMU.m",
+   "sha256": "528000f2526bd4714ab083416859beee328002b1d67b0e0d6ffa49848492cd01"
+  },
+  {
+   "bytes": 5466,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SimulateMagnetometer"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 185,
+   "name": "SimulateMagnetometer",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/SimulateMagnetometer.m",
+   "sha256": "1622baa6522126fceaa5b0c995edf74f165f10a2cb878c8ec8b1280c9cc46aa5"
+  },
+  {
+   "bytes": 10029,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateAvailability",
+    "ValidateMatrix3",
+    "ValidateRequiredFields",
+    "ValidateSensorSimulationInput",
+    "ValidateTimeAndMetadata",
+    "ValidateVector"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 382,
+   "name": "ValidateAvailability",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/ValidateSensorSimulationInput.m",
+   "sha256": "965820517a7502abf3e1274933ab41740c9af1772e7004aa49c32495e9affa89"
+  },
+  {
+   "bytes": 5867,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "WriteSensorTelemetry"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 188,
+   "name": "WriteSensorTelemetry",
+   "package": "sensorsimulation",
+   "path": "+sensorsimulation/WriteSensorTelemetry.m",
+   "sha256": "ed31b2818643946ccf513a9eeb04d9efb0186679b45a014e6eb7465ccfdb09b7"
+  },
+  {
+   "bytes": 72338,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "DefText = strjoin(arrayfun(@num2str, Default(:)', 'UniformOutput', false), ', ');",
+     "line": 1549
+    }
+   ],
+   "functions": [
+    "RunFullPipeline",
+    "askEstimatorSelection",
+    "askGenerationConfig",
+    "askInt",
+    "askPercent",
+    "askResilienceMCConfig",
+    "askSeedList",
+    "askString",
+    "askYesNo",
+    "branchSummary",
+    "browseAndSelectExperiment",
+    "buildEstimationConfig",
+    "buildExperimentViews",
+    "chainExecuted",
+    "countDirs",
+    "defaultOptions",
+    "desktopAvailable",
+    "estimateStage",
+    "estimatorChainLabel",
+    "estimatorSelectionValue",
+    "estimatorText",
+    "executedChainLabel",
+    "existsNote",
+    "finalizeResult",
+    "generateStage",
+    "getStatus",
+    "isNotExecutedChain",
+    "lastStatus",
+    "listEstimationRevisions",
+    "listExperimentEntries",
+    "listPreprocessRevisions",
+    "manifestField",
+    "normalizeStatus",
+    "opBrowseResilienceExperiments",
+    "opBrowseRuns",
+    "opEstimate",
+    "opFullPipeline",
+    "opGenerate",
+    "opLaunchResilienceGUI",
+    "opLoadResilienceExperiment",
+    "opOpenExperimentArchive",
+    "opPreprocess",
+    "opPreprocessAndEstimate",
+    "opProjectInfo",
+    "opRunResilienceExperiment",
+    "opRunResilienceMonteCarlo",
+    "opViewResults",
+    "pickRegisteredRun",
+    "plotResults",
+    "preflightCard",
+    "preprocessStage",
+    "printExperimentDetails",
+    "printExperimentSummary",
+    "printExperimentTable",
+    "printProjectStatus",
+    "projectPaths",
+    "readExperimentManifest",
+    "resolveExperimentTarget",
+    "runMenu",
+    "scenarioName",
+    "scenarioText",
+    "selectExistingRun",
+    "selectSavedExperiment",
+    "showCompletedPlots",
+    "textListValue",
+    "truthPosition",
+    "validateOutputs"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 1566,
+   "name": "RunFullPipeline",
+   "package": "",
+   "path": "RunFullPipeline.m",
+   "sha256": "f41d2dce1d1c3761a91d9a27e63d32d8d2c18016b83645b5cc1de0535c4154a9"
+  },
+  {
+   "bytes": 7013,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildValidationRun",
+    "addField",
+    "addGeodeticNoise",
+    "checkPair",
+    "findAirNoise",
+    "writeJson"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 190,
+   "name": "BuildValidationRun",
+   "package": "",
+   "path": "ValidationLab/BuildValidationRun.m",
+   "sha256": "da7b6ebf4eee871f8e36c39fef278235c5d179eacde525dd27f87cd09fd771ca"
+  },
+  {
+   "bytes": 6230,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateAnalyticGroundTruth"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 169,
+   "name": "GenerateAnalyticGroundTruth",
+   "package": "",
+   "path": "ValidationLab/GenerateAnalyticGroundTruth.m",
+   "sha256": "ad61b55fa774809d53c7c17e9cd1b85527aa4e93151d56bc01a3463f32da2cfd"
+  },
+  {
+   "bytes": 19353,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunMonteCarlo",
+    "meanOrNaN",
+    "numOrNaN",
+    "ternary",
+    "trialLevelCI"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 501,
+   "name": "RunMonteCarlo",
+   "package": "",
+   "path": "ValidationLab/RunMonteCarlo.m",
+   "sha256": "ee54b29c5e459d66f6087a024f8550ecde308d0015a007f3c64ba9dbf2a6e46c"
+  },
+  {
+   "bytes": 3449,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ApplyScenarioSensorEvents"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 87,
+   "name": "ApplyScenarioSensorEvents",
+   "package": "",
+   "path": "production/ApplyScenarioSensorEvents.m",
+   "sha256": "0bbb248dce730a930060a315c93f9599facc04c2e283514daee5b4bf48b76aa9"
+  },
+  {
+   "bytes": 6789,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "BuildGenerationConfig",
+    "revisionHashes",
+    "sha256File"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 166,
+   "name": "BuildGenerationConfig",
+   "package": "",
+   "path": "production/BuildGenerationConfig.m",
+   "sha256": "724a21db77aefeae67719ffb8e48564986866ea19b1c9ab26a564cd0d70e3b80"
+  },
+  {
+   "bytes": 6013,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CreateProductionRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 223,
+   "name": "CreateProductionRun",
+   "package": "",
+   "path": "production/CreateProductionRun.m",
+   "sha256": "72d62d8d10160ea9682615c39aca4bba277839224bd491e432e65f02ba47973d"
+  },
+  {
+   "bytes": 13020,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExecuteProductionRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 427,
+   "name": "ExecuteProductionRun",
+   "package": "",
+   "path": "production/ExecuteProductionRun.m",
+   "sha256": "f54f42f242384b4d7714884f2b3cb732482f0655dd75e511c09f331eb95a4911"
+  },
+  {
+   "bytes": 13891,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "FinalizeProductionRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 463,
+   "name": "FinalizeProductionRun",
+   "package": "",
+   "path": "production/FinalizeProductionRun.m",
+   "sha256": "9ec4ecb7d7ed15f94ce415aafc71efcd1006fc03f11e5e34e4f9e513a69cf3d3"
+  },
+  {
+   "bytes": 9262,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GenerateProductionRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 233,
+   "name": "GenerateProductionRun",
+   "package": "",
+   "path": "production/GenerateProductionRun.m",
+   "sha256": "0e66e7b212ce4b0ac3170651080621fc92cfcd1f1674be9177eb8a1b997e5da8"
+  },
+  {
+   "bytes": 5263,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ProductionRunConfig"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 193,
+   "name": "ProductionRunConfig",
+   "package": "",
+   "path": "production/ProductionRunConfig.m",
+   "sha256": "e365f94e520ae00ddafdea0ff6a82d539d838b2c4d8808575b93e7de492d5cc0"
+  },
+  {
+   "bytes": 10430,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RegisterProductionRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 405,
+   "name": "RegisterProductionRun",
+   "package": "",
+   "path": "production/RegisterProductionRun.m",
+   "sha256": "bea995fa572277574f81486ba11358f17a9b35aa626a32a462f0e4068925377a"
+  },
+  {
+   "bytes": 15306,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ValidateProductionRun"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 488,
+   "name": "ValidateProductionRun",
+   "package": "",
+   "path": "production/ValidateProductionRun.m",
+   "sha256": "f3816d90b84e31a533c04a67fc7f666dceb2a2914293ddea675b640685da7bdd"
+  },
+  {
+   "bytes": 9553,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "WriteGroundTruthTelemetry"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 335,
+   "name": "WriteGroundTruthTelemetry",
+   "package": "",
+   "path": "production/WriteGroundTruthTelemetry.m",
+   "sha256": "7ff446757e16eceb728845497193a34fb6d232f77fdb4a5eed66b7fbf35f1b62"
+  },
+  {
+   "bytes": 9788,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "WriteIdealSensorTelemetry"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 346,
+   "name": "WriteIdealSensorTelemetry",
+   "package": "",
+   "path": "production/WriteIdealSensorTelemetry.m",
+   "sha256": "b5aee829f7acdd449d50ccde75f88c92033c2d0a986e32c347e2ad7285223276"
+  },
+  {
+   "bytes": 12228,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "WriteRunMetadata"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 399,
+   "name": "WriteRunMetadata",
+   "package": "",
+   "path": "production/WriteRunMetadata.m",
+   "sha256": "0406c1e395c0f6e5503ac0240a698e112843f876be74630fd89c15d6397571dc"
+  }
+ ],
+ "git": {
+  "branch": "main",
+  "head": "93ee26948340f7ed6222303080e4662cb1a52430"
+ },
+ "schema_version": 1,
+ "totals": {
+  "classes": 2,
+  "dependency_edges": 480,
+  "files": 185,
+  "functions": 956,
+  "lines": 64200
+ }
+}
