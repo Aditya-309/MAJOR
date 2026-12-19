@@ -1,8 +1,14 @@
 # INTERFACES — public APIs and contracts
 
+`simulation.LabTiming(u,b,row)` is internal to the UI: row-based `Remaining`, `Field`, `Minimum`, `Maximum`, `Room` govern defaults, Compute availability and `LabControls` validation. `Manifest.Events` records requests; `Manifest.Realized` records observed times. No change to API command units or causal forecast selection.
+
+`app=simulation.RunSimulationGUI()` exposes native controls plus Load, Play, Pause, Seek, Compute, Select, Current and Library. Start and slider snap to a single recorded time. `LabTiming` and `LabControls` share request limits. `LabLayout`, `LabScene` and `FlightView` are display-only: Follow uses a translated graphics group, not a new trajectory. Storage resolves through `simulation.Registry` (ID → readable folder; legacy UUID folders unchanged), `simulation.ExperimentName` derives `SIMnnn_*` labels, `simulation.ExperimentCatalog` writes the derived index files, `simulation.TrimInfo` reports verified initialization resets and `simulation.FileSHA256` is the standard raw-file hash. `RunBranch`/`CreateExperiment` accept an optional trailing provenance string. Read-only exports remain `MAJOR.Simulation/1.0`. See [correction tests](BLOCK12_CORRECTIONS.md) and [usability evidence](BLOCK12_USABILITY.md).
+
+Block 12: `simulation.CreateExperiment(source,span,seed,provenance,corruption)` -> `simulation.RunBranch(parentID,events,selection,analysis)` -> `simulation.GetSimulationExport(id)`. Optional trailing arguments; use `simulation.Event` for deltas. `RunFullPipeline` adds `LaunchSimulationGUI` (14, returns App), `BrowseSimulationExperiments` (15, returns App and linked Library) and `LoadSimulationExperiment` (requires immutable `ExperimentID`, returns Experiment and ExperimentID, no recomputation). `ProjectInfo` adds SimulationRoot, SimulationWork, SimulationImports and SimulationArchive. Failed records are available through the registry only. See [Block 12](blocks/BLOCK_12.md).
+
 ## User-facing entry point
 
-`RunFullPipeline.m` — the single launcher (interactive menu with 0-7 selections; programmatic `RunFullPipeline(Options)`). See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the operation list and `RunFullPipeline.m:1-37` for the authoritative option/result contract. Result struct: `Operation, Status, RunID, PreprocessID, EstimationID, RunDirectory, EstimationDirectory, GenerationConfig, Validation, EventReport`; failures return `Status='Failed'` with `ErrorIdentifier/ErrorMessage` and are never reported as success.
+`RunFullPipeline.m` — the single launcher (interactive menu with 0–15 selections; programmatic `RunFullPipeline(Options)`). See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the operation list and `RunFullPipeline.m:1-56` for the authoritative option/result contract. Result struct: `Operation, Status, RunID, PreprocessID, EstimationID, RunDirectory, EstimationDirectory, GenerationConfig, Validation, EventReport`; failures return `Status='Failed'` with `ErrorIdentifier/ErrorMessage` and are never reported as success.
 
 ## Block 9 public API (`+preprocessing`)
 

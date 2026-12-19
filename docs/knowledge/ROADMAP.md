@@ -1,5 +1,9 @@
 # ROADMAP — Blocks 11-13
 
+[Block 12](blocks/BLOCK_12.md) and Block 11 are implemented. The [release record](BLOCK12_CLOSURE.md) supersedes the milestones below. The native T12-10 failure remains; Block 13 has a [read-only handoff](BLOCK13_HANDOFF.md), not an implementation.
+
+## Historical planning notes
+
 Roadmap source: user directive 2026-12-12 (authoritative). Blocks 1–10 are complete and frozen; the roadmap is development-only work on top.
 
 ## Block 11 — GPS-denied navigation and robustness (IMPLEMENTED 2026-12-13)

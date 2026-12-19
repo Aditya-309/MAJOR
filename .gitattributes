@@ -1,3 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 *.mat filter=lfs diff=lfs merge=lfs -text
+# Block 12 hashes source bytes; keep the original LF representation on Windows.
++simulation/*.m text eol=lf

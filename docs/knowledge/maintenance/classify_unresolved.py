@@ -28,6 +28,28 @@ GDIR = ROOT / "docs/knowledge/graph"
 
 # Verified by targeted greps (2026-12-12) — see KNOWN_LIMITATIONS L-13.
 VERIFIED_MAP = {
+    # Block 11/12 call-site review: property indexing, unit-test methods,
+    # and Java/.NET interop. Only classify the observed qualified names.
+    **dict.fromkeys((
+        "C.CovDiagPeak", "Covariance.CovDiagEnd", "Covariance.CovDiagPeak",
+        "Evidence.EligibleGNSSPosition", "Evidence.EligibleGNSSVelocity",
+        "Evidence.UsableGNSS", "ex.stack", "fig.InnerPosition",
+    ), "parser_limitation"),
+    **dict.fromkeys((
+        "T.assertEqual", "T.assertError", "tc.assertEqual", "tc.assertGreaterThan",
+        "tc.assertTrue", "tc.press", "tc.verifyEqual", "tc.verifyError",
+        "tc.verifyGreaterThan", "tc.verifyGreaterThanOrEqual", "tc.verifyLessThan",
+        "tc.verifyLessThanOrEqual", "tc.verifyNotEmpty", "tc.verifyTrue",
+    ), "matlab_builtin"),
+    **dict.fromkeys((
+        "Arrays.asList", "Directory.GetFileSystemEntries", "File.GetAttributes",
+        "Files.isSymbolicLink", "MD.digest", "UUID.randomUUID", "attr.HasFlag",
+        "h.digest", "j.exists", "j.getCanonicalPath", "j.getParentFile", "j.getPath",
+        "j.isAbsolute", "j.toPath", "lang.ProcessBuilder", "lang.String", "m.digest",
+        "parent.exists", "parent.getCanonicalPath", "parent.getParentFile", "parent.getPath",
+        "parent.toPath", "pb.directory", "pb.redirectErrorStream", "pb.redirectOutput",
+        "pb.start", "proc.destroyForcibly", "proc.exitValue", "proc.waitFor", "util.ArrayList",
+    ), "external"),
     "containers.Map": "matlab_builtin",              # containers.Map class
     "lang.makeValidName": "matlab_builtin",          # matlab.lang.makeValidName
     "codetools.requiredFilesAndProducts": "matlab_builtin",

@@ -74,15 +74,15 @@
    {
     "id": 11,
     "label_verified": true,
-    "package": "-",
-    "status": "planned",
+    "package": "+resilience",
+    "status": "implemented",
     "title": "GPS-denied navigation and robustness"
    },
    {
     "id": 12,
     "label_verified": true,
-    "package": "-",
-    "status": "planned",
+    "package": "+simulation",
+    "status": "implemented",
     "title": "Interactive what-if simulation"
    },
    {
@@ -147,7 +147,8 @@
    "L-03 weakly observable biases",
    "L-04 correlated-sample statistics",
    "L-05 flat-Earth model",
-   "L-06 IMU+mag only in outages"
+   "L-06 IMU+mag only in outages",
+   "T12-10 native timing FAIL: 117.67455 m"
   ],
   "project": {
    "conventions": "SI, WGS-84, local NED, body [X fwd Y right Z down], ZYX Euler, quaternion [w x y z], magnetic T, 200 Hz truth",
@@ -160,12 +161,12 @@
   "roadmap": [
    {
     "block": 11,
-    "status": "planned",
+    "status": "implemented",
     "title": "GPS-denied navigation and robustness"
    },
    {
     "block": 12,
-    "status": "planned",
+    "status": "implemented",
     "title": "Interactive what-if simulation"
    },
    {
@@ -225,7 +226,8 @@
   "validation": {
    "evidence_locations": [
     "production/Estimation/<RunID>/<EstimationID>/",
-    "MAJOR_ARCHIVE (external)"
+    "MAJOR_ARCHIVE (external)",
+    "docs/knowledge/BLOCK12_CLOSURE.md"
    ],
    "headline_reported": "held-out MC 100/100 seeds 725001+: NEES 20.3, coverage 98.9%, RMSE 0.671 (external, not re-run)",
    "in_repo_suites": [
@@ -254,15 +256,19 @@
  },
  "schema_version": 1,
  "structural": {
-  "dynamic_dispatch_sites": 40,
+  "dynamic_dispatch_sites": 61,
   "entry_points": [
    {
     "incoming_refs": 407,
     "path": "+preprocessing/RunPreprocessingStressTests.m"
    },
    {
-    "incoming_refs": 138,
+    "incoming_refs": 139,
     "path": "+preprocessing/PreprocessingConfig.m"
+   },
+   {
+    "incoming_refs": 102,
+    "path": "+simulation/RunSimulationGUI.m"
    },
    {
     "incoming_refs": 49,
@@ -273,8 +279,16 @@
     "path": "+preprocessing/PreprocessRun.m"
    },
    {
-    "incoming_refs": 44,
+    "incoming_refs": 45,
     "path": "+preprocessing/BuildAlignedSensorData.m"
+   },
+   {
+    "incoming_refs": 43,
+    "path": "+simulation/SafePath.m"
+   },
+   {
+    "incoming_refs": 42,
+    "path": "+preprocessing/LoadSensorData.m"
    },
    {
     "incoming_refs": 41,
@@ -282,35 +296,47 @@
    },
    {
     "incoming_refs": 41,
-    "path": "+preprocessing/LoadSensorData.m"
+    "path": "+preprocessing/SensorDataContracts.m"
    },
    {
-    "incoming_refs": 40,
-    "path": "+preprocessing/SensorDataContracts.m"
+    "incoming_refs": 38,
+    "path": "+preprocessing/ProcessSensorTimestamps.m"
    },
    {
     "incoming_refs": 38,
     "path": "+resilience/RunExperiment.m"
    },
    {
-    "incoming_refs": 37,
-    "path": "+preprocessing/ProcessSensorTimestamps.m"
+    "incoming_refs": 33,
+    "path": "+simulation/Channels.m"
    },
    {
-    "incoming_refs": 30,
+    "incoming_refs": 33,
+    "path": "+preprocessing/ExportPreprocessedData.m"
+   },
+   {
+    "incoming_refs": 31,
     "path": "+preprocessing/BuildPreprocessingReport.m"
    },
    {
-    "incoming_refs": 29,
+    "incoming_refs": 30,
     "path": "+preprocessing/InspectRun.m"
-   },
-   {
-    "incoming_refs": 29,
-    "path": "+preprocessing/ExportPreprocessedData.m"
    },
    {
     "incoming_refs": 26,
     "path": "+resilience/ExperimentDiagnosticsView.m"
+   },
+   {
+    "incoming_refs": 26,
+    "path": "+simulation/RunPrediction.m"
+   },
+   {
+    "incoming_refs": 26,
+    "path": "+simulation/ExperimentLibrary.m"
+   },
+   {
+    "incoming_refs": 26,
+    "path": "+resilience/ValidateExperimentConfig.m"
    },
    {
     "incoming_refs": 23,
@@ -322,48 +348,24 @@
    },
    {
     "incoming_refs": 22,
-    "path": "+resilience/ValidateExperimentConfig.m"
-   },
-   {
-    "incoming_refs": 20,
-    "path": "+resilience/ResilienceConfig.m"
-   },
-   {
-    "incoming_refs": 19,
-    "path": "+resilience/ExperimentResultsView.m"
-   },
-   {
-    "incoming_refs": 18,
-    "path": "+dynamics/AerodynamicMoments.m"
-   },
-   {
-    "incoming_refs": 18,
-    "path": "+preprocessing/InspectSensorQuality.m"
-   },
-   {
-    "incoming_refs": 18,
-    "path": "+preprocessing/GetPreprocessingReport.m"
-   },
-   {
-    "incoming_refs": 16,
-    "path": "+estimation/BuildMeasurementTimeline.m"
-   },
-   {
-    "incoming_refs": 15,
     "path": "+resilience/RunResilienceTests.m"
    },
    {
-    "incoming_refs": 15,
-    "path": "+estimation/StateDefinition.m"
+    "incoming_refs": 21,
+    "path": "+resilience/ResilienceConfig.m"
+   },
+   {
+    "incoming_refs": 20,
+    "path": "+simulation/LoadExperiment.m"
    }
   ],
-  "git_head": "93ee26948340f7ed6222303080e4662cb1a52430",
+  "git_head": "e6763726126bc86d637a26129e3a1234ab71bfbe",
   "packages": [
    {
     "classes": 0,
     "files": 16,
     "functions": 93,
-    "lines": 6191,
+    "lines": 6226,
     "name": "(root)"
    },
    {
@@ -442,6 +444,13 @@
     "functions": 14,
     "lines": 1879,
     "name": "sensorsimulation"
+   },
+   {
+    "classes": 0,
+    "files": 56,
+    "functions": 228,
+    "lines": 5111,
+    "name": "simulation"
    }
   ]
  }

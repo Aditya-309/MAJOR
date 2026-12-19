@@ -1,5 +1,13 @@
 # MATHEMATICS — conventions, frames and models
 
+Block 12 display: let M map NED to [East, North, -Down]. A body point with display scale s and body-to-NED rotation R is at M(p + s R x). In Follow, the parent transform subtracts M p_selected from every 3D point, including the reference and event markers. This is a translation, not a rotation or a change to the physical baseline. The Relative view plots M(p_selected - p_reference).
+
+Block 12 GUI: for row i, time budget = (number of recorded rows − i) times the native step. The verified nominal request time is round(t₁ + (i − 1) dt, 8); require the recorded time to match within 1e−8 s. The scheduler uses the nominal decimal interval and three-tick endpoint, allowing only one floating-point spacing for addition at that endpoint. No change to JSBSim predicates for registered runs, physical history, or the estimator's t ≤ origin cutoff. Requested timing and observed activation are distinct.
+
+Block 12 refinement compares **event-equivalent** initial-value problems. Script predicates at target minus 1.25 ms select a common target tick on 10, 5 and 2.5 ms grids; assert actual event notifications and compare all aligned samples, including trim. The paired effect is `(alternative − baseline)_coarse − (alternative − baseline)_fine`. The historical native-switch test still fails. See [numerical evidence](BLOCK12_CORRECTIONS.md) and [prediction equations and assumptions](blocks/BLOCK_12.md#predictions-and-probability).
+
+[Block 12](blocks/BLOCK_12.md) distinguishes physical prefix replay and local step sensitivities from short-horizon causal forecasts. First-order propagation, sigma-point approximations and empirical intervals are not aircraft certification or estimator consistency tests.
+
 All statements verified against source headers; formulas are the implemented ones, not textbook aspirations.
 
 ## Frames, units, attitude

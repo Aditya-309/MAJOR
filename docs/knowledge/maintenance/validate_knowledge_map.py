@@ -71,7 +71,8 @@ def main() -> int:
         excluded_prefixes = ("production/Preprocessed/TestArtifacts/",)
         on_disk = set()
         skip_dirs = {".git", "FailedRuns", "WorkingRuns", "Runs", "Preprocessed",
-                     "Estimation", "node_modules", "__pycache__"}
+                     "Estimation", "Resilience", "Workspace", "Simulation", "imports",
+                     "temp", "node_modules", "__pycache__"}
         for p in ROOT.rglob("*.m"):
             rel = p.relative_to(ROOT).as_posix()
             if rel.startswith("docs/"):

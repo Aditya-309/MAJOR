@@ -1,16 +1,20 @@
 # PROJECT_CONTEXT — startup document (read this first)
 
+**Blocks 1–12 complete.** See the [release and freeze record](BLOCK12_CLOSURE.md) and [Block 13 read-only handoff](BLOCK13_HANDOFF.md). The owner confirmed acceptance; **T12-10 FAIL — 117.67455 m** is retained. No dashboard implementation.
+
 **Project:** Adaptive Flight State Reconstruction and Trajectory Estimation (MATLAB R2024b + JSBSim 1.3.1, Cessna 172P `c172p`). Generate a flight with realistic multi-sensor corruption, preprocess measurements, reconstruct the aircraft state with a 15-state EKF/UKF, and report statistical accuracy/consistency. No AI/ML anywhere.
 
 **Knowledge map:** this file is the compact entry point. Detailed docs live in `docs/knowledge/` ([INDEX.md](INDEX.md)). Freshness check: `python docs/knowledge/maintenance/update_knowledge_map.py check` (report says STALE → run `update` and review flagged docs).
 
 ## Architecture in one paragraph
 
-Ten MATLAB packages implement the pipeline: scenario (`+flightscenario`, Block 6) → JSBSim ground truth (`+groundtruthtelemetry`, Block 7, 200 Hz) → ideal sensors (`+sensormodels`, Block 4) → noise/bias (`+noisemodels`, Block 5) → realistic sensors (`+sensorsimulation`, Block 8) → preprocessing/alignment/quality (`+preprocessing`, Block 9) → 15-state EKF/UKF reconstruction + smoothing + evaluation + reports (`+estimation`, Block 10). `+coordinates` (Block 2) and `+dynamics` (Block 3) supply conventions/transforms and supporting dynamics; `+config` (Block 1, inferred label) holds aircraft constants. Runtime outputs: `production/Runs|Preprocessed|Estimation/`, registry `production/RunRegistry.json` (protected).
+The core pipeline uses ten MATLAB packages: scenario (`+flightscenario`, Block 6) → JSBSim ground truth (`+groundtruthtelemetry`, Block 7, 200 Hz) → ideal sensors (`+sensormodels`, Block 4) → noise/bias (`+noisemodels`, Block 5) → realistic sensors (`+sensorsimulation`, Block 8) → preprocessing/alignment/quality (`+preprocessing`, Block 9) → 15-state EKF/UKF reconstruction + smoothing + evaluation + reports (`+estimation`, Block 10). `+coordinates` (Block 2) and `+dynamics` (Block 3) supply conventions/transforms and supporting dynamics; `+config` (Block 1, inferred label) holds aircraft constants. Runtime outputs: `production/Runs|Preprocessed|Estimation/`, registry `production/RunRegistry.json` (protected).
+
+`+resilience` (11) evaluates navigation faults and recovery. `+simulation` (12) branches physical and navigation histories, reconstructs EKF/UKF tracks and propagates short-horizon estimates with analytical and empirical uncertainty. Active records are in `production/Simulation`; verified handoff inputs remain in `imports/Block11`. Workspace strings in saved results are historical only.
 
 ## Primary launcher
 
-`RunFullPipeline.m` — interactive menu (no args) or programmatic `RunFullPipeline(Options)` dispatching `Operation` = `FullPipeline` (default) / `GenerateOnly` / `PreprocessExisting` / `EstimateExisting` / `PreprocessAndEstimate` / `ViewResults` / `BrowseRuns`. Setup: `cd('<root>'); addpath(pwd); addpath(fullfile(pwd,'production'))`. Explicit calls are non-interactive and suitable for Block 11/12 integration.
+`RunFullPipeline.m` — interactive menu (no args) or programmatic `RunFullPipeline(Options)` dispatching `Operation` = `FullPipeline` (default) / `GenerateOnly` / `PreprocessExisting` / `EstimateExisting` / `PreprocessAndEstimate` / `ViewResults` / `BrowseRuns`. Setup: `cd('<root>'); addpath(pwd); addpath(fullfile(pwd,'production'))`. Menus 8–11 manage resilience, 12–13 show project and archive information, 14 opens the flight lab and 15 its linked Library. GUI calls open windows. See [interfaces](INTERFACES.md) for ID-based loading.
 
 ## Production estimator configuration
 
@@ -22,14 +26,14 @@ SI units; WGS-84; local **NED** navigation frame anchored at the run origin (fla
 
 ## Frozen / protected boundaries
 
-- Blocks 1–8 source packages are **frozen** (`+preprocessing` is also protected). Never modify.
+- Protect all twelve packages, runtime imports and existing registries. Require explicit authorization for any change.
 - `production/Runs/`, `production/Preprocessed/`, `production/Estimation/`, `RunRegistry.json` are protected outputs.
 - Historical archives (never regenerate, never edit): `MAJOR_ARCHIVE` sibling directory.
-- Git: local commits only; no remote operations. Current roadmap (Blocks 11 GPS-denied navigation & robustness → 12 interactive what-if simulation → 13 dashboard) is development only; hidden-state/parameter estimation stays **out of scope**.
+- Git: local commits only; no remote operations. Block 13 is a contract only; hidden-state/parameter estimation stays **out of scope**.
 
 ## Current phase and key limitations
 
-Blocks 1–10 complete and validated (FINAL ROBUSTNESS cycle 2026-12-11, `main @ 93ee269`). **Block 11 implemented 2026-12-13** in `+resilience/` (GPS-denied navigation & adaptive robustness: matched branch experiments, causal mode/recovery diagnostics, MC statistics, GUI laboratory, Block 12 handoff; T01–T14 acceptance executed — see [blocks/BLOCK_11.md](blocks/BLOCK_11.md)), awaiting independent review. Working tree holds the pre-existing uncommitted changes (see [SESSION_HANDOFF.md](SESSION_HANDOFF.md)) plus the new `+resilience/` package and knowledge docs. Research/validation software — not certified, no operational claims. Known S5 attitude-NEES limitation: magnetometer observability null direction (rotation about body B); weakly observable biases rely on consider propagation; NIS/NEES statistics use correlated samples (indicative only). Full list: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+See [release evidence](BLOCK12_CLOSURE.md) and [Block 11](blocks/BLOCK_11.md). Research/validation software — not certified, no operational claims. Known S5 attitude-NEES limitation: magnetometer observability null direction (rotation about body B); weakly observable biases rely on consider propagation; NIS/NEES statistics use correlated samples (indicative only). Full list: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## Established workflow rules
 

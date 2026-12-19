@@ -3,21 +3,21 @@
   {
    "category": "matlab_builtin",
    "code": "PathJob = parfeval(Pool, @addpath, 0, ProjectRoot);",
-   "line": 394,
+   "line": 503,
    "path": "+estimation/RunStateReconstruction.m",
    "reason": "function handle to MATLAB built-in"
   },
   {
    "category": "internal_unresolved",
    "code": "Jobs(1) = parfeval(Pool, @runOneChain, 5, FilterEKF, 'EKF',",
-   "line": 397,
+   "line": 506,
    "path": "+estimation/RunStateReconstruction.m",
    "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
   },
   {
    "category": "internal_unresolved",
    "code": "Jobs(2) = parfeval(Pool, @runOneChain, 5, FilterUKF, 'UKF',",
-   "line": 399,
+   "line": 508,
    "path": "+estimation/RunStateReconstruction.m",
    "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
   },
@@ -132,11 +132,317 @@
    "line": 5554,
    "path": "+preprocessing/RunPreprocessingTests.m",
    "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "TblEvents.CellSelectionCallback = @selectRowCallback;",
+   "line": 409,
+   "path": "+resilience/ResilienceGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "TblEvents.CellEditCallback = @editCellCallback;",
+   "line": 410,
+   "path": "+resilience/ResilienceGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Validate', @validateCallback,",
+   "line": 703,
+   "path": "+resilience/ResilienceGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Run', @runCallback,",
+   "line": 704,
+   "path": "+resilience/ResilienceGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Load', @loadCallback,",
+   "line": 705,
+   "path": "+resilience/ResilienceGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'CollectConfig', @collectConfig);",
+   "line": 706,
+   "path": "+resilience/ResilienceGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Futures{k} = parfeval(Pool, @runOneTrial, 1,",
+   "line": 243,
+   "path": "+resilience/RunResilienceMonteCarlo.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Results = runStage(Results, State, @testT03InvalidConfig, 'T03');",
+   "line": 60,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Results = runStage(Results, State, @testT02EventBoundaries, 'T02');",
+   "line": 61,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Results = runStage(Results, State, @testT09MetricsFixtures, 'T09');",
+   "line": 62,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Results = runStage(Results, State, @testT08CausalityScan, 'T08');",
+   "line": 63,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Results = runStage(Results, State, @testT12GUISmoke, 'T12');",
+   "line": 64,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "Results = runStage(Results, State, @testT14PreScan, 'T14');",
+   "line": 65,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "feval(App.ConfigControls.AddEventButton.ButtonPushedFcn, [], []);",
+   "line": 3279,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "feval(T.CellSelectionCallback, T, struct('Indices', [2, 1]));",
+   "line": 3283,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "feval(App.ConfigControls.RemoveEventButton.ButtonPushedFcn, [], []);",
+   "line": 3284,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "Log = strjoin(cellfun(@char,",
+   "line": 3307,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "ResultText = strjoin(cellfun(@char,",
+   "line": 3322,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "Rep = strjoin(cellfun(@char, DataD.ReportText(:)',",
+   "line": 3360,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "RepF = strjoin(cellfun(@char, DataF.ReportText(:)',",
+   "line": 3376,
+   "path": "+resilience/RunResilienceTests.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Tech', u.Tech, 'Controls', u, 'Refresh', @refresh, 'LoadSelected', @loadSelected,",
+   "line": 89,
+   "path": "+simulation/ExperimentLibrary.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Tech', u.Tech, 'Controls', u, 'Refresh', @refresh, 'LoadSelected', @loadSelected,",
+   "line": 89,
+   "path": "+simulation/ExperimentLibrary.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "scene=struct('Update',@update,'Planes',planes,'Scale',scale,'Map',map,'ReferenceRows',ia,'Comparison',d);",
+   "line": 193,
+   "path": "+simulation/LabScene.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "if any(~cellfun(@isempty,{b.Events.Kind}))",
+   "line": 249,
+   "path": "+simulation/PlotAnalysis.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "mc = @simulation.RunSimulationMonteCarlo;",
+   "line": 88,
+   "path": "+simulation/PredTests.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "fprintf('C12 %s %.4g/%.4g k%d n%d max@time/end P %.8g@%.6g/%.8g V %.7g@%.6g/%.7g A %.7g@%.6g/%.7g\\n',",
+   "line": 50,
+   "path": "+simulation/RefinementTests.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "keepRow = ~cellfun(@isempty, {r.Experiments.ID});",
+   "line": 45,
+   "path": "+simulation/Registry.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "u.LoadButton.ButtonPushedFcn=@(~,~)safe(@loadFlight);u.Demo.ButtonPushedFcn=@(~,~)demo();",
+   "line": 18,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "u.Ref.ValueChangedFcn=@(~,~)safe(@paint);compute.ButtonPushedFcn=@(~,~)safe(@branch);",
+   "line": 20,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "u.Ref.ValueChangedFcn=@(~,~)safe(@paint);compute.ButtonPushedFcn=@(~,~)safe(@branch);",
+   "line": 20,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+   "line": 41,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+   "line": 41,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+   "line": 41,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+   "line": 41,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app.Compute=@()safe(@branch);app.Select=@(id)safe(@()choose(id));app.Current=@current;app.SceneState=@()sceneState();",
+   "line": 42,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app.Compute=@()safe(@branch);app.Select=@(id)safe(@()choose(id));app.Current=@current;app.SceneState=@()sceneState();",
+   "line": 42,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "fig.WindowScrollWheelFcn=@scrollWheel;",
+   "line": 68,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "fig.WindowButtonDownFcn=@dragStart;",
+   "line": 69,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "fig.WindowButtonMotionFcn=@dragMove;",
+   "line": 70,
+   "path": "+simulation/RunSimulationGUI.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "jobs{i} = parfeval(pool,@batch,1,I,seed,edges(i)+1:edges(i+1));",
+   "line": 107,
+   "path": "+simulation/RunSimulationMonteCarlo.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "name=item{1};clock=tic;fn=str2func(['simulation.' name]);",
+   "line": 21,
+   "path": "+simulation/RunSimulationTests.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "DefText = strjoin(arrayfun(@num2str, Default(:)', 'UniformOutput', false), ', ');",
+   "line": 1593,
+   "path": "RunFullPipeline.m",
+   "reason": "function handle to MATLAB built-in"
   }
  ],
- "git_head": "93ee26948340f7ed6222303080e4662cb1a52430",
+ "git_head": "e6763726126bc86d637a26129e3a1234ab71bfbe",
  "method": "rule-based with textual string/comment detection and verified-name anchoring (see script header)",
  "qualified_calls": [
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "A.CovDiag",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "MaxCov = max(abs(A.CovDiag(:) - B.CovDiag(:)), [], 'omitnan');",
+   "sites": 2,
+   "string_sites": 0
+  },
   {
    "callers": [
     "+estimation/RunFilter.m"
@@ -157,7 +463,7 @@
    "code_sites": 1,
    "name": "A.NEES",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "plot(Te,A.NEES(:),'b-',Tu,B.NEES(:),'r--'); grid on;",
+   "sample": "if hasNE, plot(Te,A.NEES(:),'b-','DisplayName','EKF'); end",
    "sites": 1,
    "string_sites": 0
   },
@@ -187,6 +493,18 @@
   },
   {
    "callers": [
+    "+resilience/ExperimentDiagnosticsView.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "A.Recovery",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R = A.Recovery(k);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/RunFilter.m"
    ],
    "category": "parser_limitation",
@@ -195,6 +513,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "A.SourceRowIdx(AirDataCount) = Events.SourceRowIdx(k);",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "A.State",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "MaxState = max(abs(A.State(:) - B.State(:)), [], 'omitnan');",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -218,6 +548,44 @@
    "name": "A.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "A.Time_s(AirDataCount) = t_e;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ExperimentDiagnosticsView.m",
+    "+resilience/ExperimentResultsView.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "A.Windows",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "W = A.Windows(k);",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ValidateExperimentConfig.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Accuracy.PositionBound_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "all(isfinite(Rec.Accuracy.PositionBound_m(:))) && ...",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "AddEventButton.ButtonPushedFcn",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "C.AddEventButton.ButtonPushedFcn(C.AddEventButton, []);",
    "sites": 1,
    "string_sites": 0
   },
@@ -410,6 +778,30 @@
   },
   {
    "callers": [
+    "+resilience/CompareBranches.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Analysis.Windows",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B = Rec.Analysis.Windows(k);",
+   "sites": 2,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "Arrays.asList",
+   "reason": "verified by targeted source grep",
+   "sample": "pb=java.lang.ProcessBuilder(java.util.ArrayList(java.util.Arrays.asList(stringArray(args))));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/RunFilter.m"
    ],
    "category": "parser_limitation",
@@ -434,13 +826,157 @@
   },
   {
    "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Availability.Available",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "AvailMask = Availability.Available(:) & ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Availability.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "(Availability.Time_s(:) > EndEff - 1e-12);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.Alternative",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B.Paths(:,:,j) = p; B.Alternative(:,:,j) = a; B.Valid(j) = true;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(abs(B.Cov(3,3,end)-(3+.36*h^2+.09*h^4/4))<1e-9);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "B.CovDiag",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "MaxCov = max(abs(A.CovDiag(:) - B.CovDiag(:)), [], 'omitnan');",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "RunFullPipeline.m"
    ],
    "category": "parser_limitation",
    "code_sites": 1,
    "name": "B.NEES",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "plot(Te,A.NEES(:),'b-',Tu,B.NEES(:),'r--'); grid on;",
+   "sample": "if hasNU, plot(Tu,B.NEES(:),'r--','DisplayName','UKF'); end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "err = max(err,norm(B.P(end,:)-ref));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.Paths",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B.Paths(:,:,j) = p; B.Alternative(:,:,j) = a; B.Valid(j) = true;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/CompareBranches.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.RealizedWindow_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "V = B.RealizedWindow_s(Index);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.Reason",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B.Reason(j) = \"Nonfinite path or paired difference\";",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.Samples",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B.Samples(j,:) = x';",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "B.State",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "MaxState = max(abs(A.State(:) - B.State(:)), [], 'omitnan');",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "B.Valid",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B.Paths(:,:,j) = p; B.Alternative(:,:,j) = a; B.Valid(j) = true;",
    "sites": 1,
    "string_sites": 0
   },
@@ -482,6 +1018,199 @@
   },
   {
    "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Body.Padding",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "sum(u.Body.Padding([2 4]))-sum(u.Side.Padding([2 4]));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ResiliencePlots.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "C.CovDiagPeak",
+   "reason": "verified by targeted source grep",
+   "sample": "Bar = sqrt(max(C.CovDiagPeak(1:3), 0));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavEvents.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "C.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "C.Events(k) = struct('Label',sprintf('%s_%d',e.Kind,k),'Type',kind, ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 5,
+   "name": "Callbacks.CollectConfig",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "Cfg = App.Callbacks.CollectConfig();",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "Callbacks.Load",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "App.Callbacks.Load();",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "Callbacks.Validate",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "App.Callbacks.Validate();",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 8,
+   "name": "Cfg.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "E3 = Cfg.Events(3);",
+   "sites": 8,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Cfg.Presets",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "P = Cfg.Presets(k);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ResilienceGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Cfg0.Presets",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "PresetNames{end + 1} = char(Cfg0.Presets(k).Name); %#ok<AGROW>",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ResilienceGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Check.Issues",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "TxtDiag.Value = [{Msg}; Check.Issues(:); Check.Warnings(:)];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ResilienceGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Check.Warnings",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "TxtDiag.Value = [{Msg}; Check.Issues(:); Check.Warnings(:)];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/CompareBranches.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Comparison.Explanations",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Comparison.Explanations(end + 1) = X;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/CompareBranches.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Comparison.Pairs",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Comparison.Pairs(end + 1) = Pair;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ResilienceConfig.m",
+    "+resilience/RunExperiment.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "Config.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "GNSSEvents = Config.Events(GNSSMask);",
+   "sites": 4,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "Config.Recovery",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 1,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "ConfigGrid.Children",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if strcmp(ConfigGrid.Children(k).Type, 'uipanel') && ...",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/InitializeConsider.m"
    ],
    "category": "parser_limitation",
@@ -518,6 +1247,68 @@
   },
   {
    "callers": [
+    "+simulation/PredStatistics.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Convergence.EffectSE",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "M.Convergence.EffectSE(i,:) = std(M.Effect.Endpoint(j,:),0,1)/sqrt(k(i));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Convergence.EndpointMean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "M.Convergence.EndpointMean(i,:) = mean(Y(j,:),1);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Convergence.MeanEffect",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "M.Convergence.MeanEffect(i,:) = mean(M.Effect.Endpoint(j,:),1);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ExperimentDiagnosticsView.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Covariance.CovDiagEnd",
+   "reason": "verified by targeted source grep",
+   "sample": "Cd = A.Covariance.CovDiagEnd(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ExperimentDiagnosticsView.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Covariance.CovDiagPeak",
+   "reason": "verified by targeted source grep",
+   "sample": "Cp = A.Covariance.CovDiagPeak(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+preprocessing/RunPreprocessingTests.m"
    ],
    "category": "parser_limitation",
@@ -525,6 +1316,42 @@
    "name": "CurrentCodeDefaults.Description",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "expectEqual(Report.CurrentCodeDefaults.Description(1:8), ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "D.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(contains(D.CovarianceSource,'Diagonal') && abs(D.Cov(1,1,end)-1.64)<1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "DataD.ReportText",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Rep = strjoin(cellfun(@char, DataD.ReportText(:)', ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "DataF.ReportText",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "RepF = strjoin(cellfun(@char, DataF.ReportText(:)', ...",
    "sites": 1,
    "string_sites": 0
   },
@@ -602,13 +1429,13 @@
   },
   {
    "callers": [
-    "production/BuildGenerationConfig.m"
+    "+simulation/NavWorkspace.m"
    ],
    "category": "external",
    "code_sites": 1,
-   "name": "Digest.update",
+   "name": "Directory.GetFileSystemEntries",
    "reason": "verified by targeted source grep",
-   "sample": "Digest.update(Bytes);",
+   "sample": "assert(System.IO.Directory.GetFileSystemEntries(work).Length == 0, ...",
    "sites": 1,
    "string_sites": 0
   },
@@ -627,13 +1454,25 @@
   },
   {
    "callers": [
+    "+resilience/AnalyzeBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "E.RequestedWindow_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "W0 = E.RequestedWindow_s(1);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "RunFullPipeline.m"
    ],
    "category": "parser_limitation",
    "code_sites": 1,
    "name": "E.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "Te = E.Time_s(:); Tu = U.Time_s(:);",
+   "sample": "Te = E.Time_s(:); Xe = E.State; Ce = E.CovDiag;",
    "sites": 1,
    "string_sites": 0
   },
@@ -651,14 +1490,14 @@
   },
   {
    "callers": [
-    "RunFullPipeline.m"
+    "+simulation/NavTests.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 1,
-   "name": "EKF.NIS",
+   "code_sites": 2,
+   "name": "EKF.CovFull",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "plot(I.EKF.Time_s(:),I.EKF.NIS(:),'b.',I.UKF.Time_s(:),I.UKF.NIS(:),'r.');",
-   "sites": 1,
+   "sample": "isequaln(B.EKF.CovFull(pre,:),clean.EKF.CovFull(pre,:)));",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -667,9 +1506,99 @@
    ],
    "category": "parser_limitation",
    "code_sites": 1,
+   "name": "EKF.NIS",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if hasIE, plot(I.EKF.Time_s(:),I.EKF.NIS(:),'b.','DisplayName','EKF'); end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "EKF.State",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(any(pre) && isequaln(B.EKF.State(pre,:),clean.EKF.State(pre,:)) && ...",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m",
+    "RunFullPipeline.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
    "name": "EKF.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "plot(I.EKF.Time_s(:),I.EKF.NIS(:),'b.',I.UKF.Time_s(:),I.UKF.NIS(:),'r.');",
+   "sample": "assert(B.EKF.Time_s(1)<events(1).Start && B.EKF.Time_s(end)>events(end).Start);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m",
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "Effect.Endpoint",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "M.Convergence.MeanEffect(i,:) = mean(M.Effect.Endpoint(j,:),1);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/IntegrationTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Effect.Mean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 mean east %.7g CI [%.7g %.7g] m\\n',m.Effect.Mean(end,2),m.Effect.MeanCILower(end,2),m.Effect.Mean",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/IntegrationTests.m",
+    "+simulation/PlotAnalysis.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "Effect.MeanCILower",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 mean east %.7g CI [%.7g %.7g] m\\n',m.Effect.Mean(end,2),m.Effect.MeanCILower(end,2),m.Effect.Mean",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/IntegrationTests.m",
+    "+simulation/PlotAnalysis.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "Effect.MeanCIUpper",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 mean east %.7g CI [%.7g %.7g] m\\n',m.Effect.Mean(end,2),m.Effect.MeanCILower(end,2),m.Effect.Mean",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Ellipsoid.Axes_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "M.Ellipsoid.Axes_m(:,:,i) = V*diag(sqrt(scale*d));",
    "sites": 1,
    "string_sites": 0
   },
@@ -807,6 +1736,115 @@
   },
   {
    "callers": [
+    "+resilience/RunExperiment.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "EstimationResults.mat",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 2,
+   "string_sites": 2
+  },
+  {
+   "callers": [
+    "+resilience/MonitorNavigationModes.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Ev.Eligible",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "PosElig = Ev.Eligible(Ev.Type == 2);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Ev.NEES",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "NEES = Ev.NEES(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Ev.RequestedWindow_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Start = Ev.RequestedWindow_s(1);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/PrepareBranchSource.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Ev.SampleIdx",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Idx = Ev.SampleIdx(:);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/MonitorNavigationModes.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "Ev.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Times = unique(Ev.Time_s(IsGNSSPos));",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "EvalError.PositionError3D_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "E = EvalError.PositionError3D_m(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "EvalError.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T = EvalError.Time_s(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ResilienceGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Event.Indices",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Row = Event.Indices(1, 1);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/RunFilter.m"
    ],
    "category": "parser_limitation",
@@ -921,6 +1959,56 @@
   },
   {
    "callers": [
+    "+resilience/AnalyzeRecovery.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Evidence.EligibleGNSSPosition",
+   "reason": "verified by targeted source grep",
+   "sample": "Modes.Evidence.EligibleGNSSPosition(:) > 0 ...",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Evidence.EligibleGNSSVelocity",
+   "reason": "verified by targeted source grep",
+   "sample": "Modes.Evidence.EligibleGNSSVelocity(:) > 0), 1, 'first');",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Evidence.UsableGNSS",
+   "reason": "verified by targeted source grep",
+   "sample": "MUsable = Modes.Evidence.UsableGNSS(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "Execution.ValueChangedFcn",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "C.Execution.ValueChangedFcn(C.Execution, []);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/MeasurementModel.m"
    ],
    "category": "parser_limitation",
@@ -930,6 +2018,92 @@
    "sample": "",
    "sites": 1,
    "string_sites": 1
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "F.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "q = F.P(end,3)+sqrt(F.Cov(3,3,end))*randn(s,N,1);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "F.CovDiag",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "SigPre = sqrt(sum(F.CovDiag(iPre, 1:3)));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "F.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "q = F.P(end,3)+sqrt(F.Cov(3,3,end))*randn(s,N,1);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "F.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.assertEqual(F.Time_s([1 end]),[1;4.05]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "FigGrid.Children",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "ConfigGrid = FigGrid.Children(1).Children(1).Children(1);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Figure.Children",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "FigGrid = App.Figure.Children(1);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m",
+    "+simulation/ImportNavigation.m",
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 5,
+   "name": "File.GetAttributes",
+   "reason": "verified by targeted source grep",
+   "sample": "attr=System.IO.File.GetAttributes(f);",
+   "sites": 5,
+   "string_sites": 0
   },
   {
    "callers": [
@@ -953,6 +2127,19 @@
    "reason": "verified by targeted source grep",
    "sample": "java.nio.file.Files.createDirectory( ...",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 2,
+   "name": "Files.isSymbolicLink",
+   "reason": "verified by targeted source grep",
+   "sample": "assert(~java.nio.file.Files.isSymbolicLink(j.toPath()), ...",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -1053,16 +2240,16 @@
   },
   {
    "callers": [
+    "+estimation/BuildEstimationReport.m",
     "+estimation/CalculateConfidence.m",
-    "+estimation/CalculateIntegrityIndex.m",
-    "+estimation/RunSmoothing.m"
+    "+estimation/CalculateIntegrityIndex.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 6,
+   "code_sites": 7,
    "name": "Forward.CovDiag",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "SigmaP = sqrt(Forward.CovDiag(:, Idx.pN:Idx.pD));",
-   "sites": 6,
+   "sample": "Summary.FinalSigmaPosition_m = sqrt(Forward.CovDiag(end, 1:3));",
+   "sites": 7,
    "string_sites": 0
   },
   {
@@ -1092,28 +2279,28 @@
   },
   {
    "callers": [
+    "+estimation/BuildEstimationReport.m",
     "+estimation/CalculateConfidence.m",
     "+estimation/CalculateIntegrityIndex.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 4,
+   "code_sites": 6,
    "name": "Forward.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "t = Forward.Time_s(k);",
-   "sites": 4,
+   "sample": "Summary.TimeRange_s = [Forward.Time_s(1), Forward.Time_s(end)];",
+   "sites": 6,
    "string_sites": 0
   },
   {
    "callers": [
-    "+estimation/BuildEstimationReport.m",
     "+estimation/DetectModelMismatch.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 1,
    "name": "ForwardEKF.CovDiag",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "'FinalSigmaPosition_m', sqrt(ForwardEKF.CovDiag(end, 1:3))), ...",
-   "sites": 2,
+   "sample": "ForwardEKF.CovDiag(Ia, NavSpan) + ...",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -1130,28 +2317,26 @@
   },
   {
    "callers": [
-    "+estimation/BuildEstimationReport.m",
     "+estimation/BuildInvestigationEvents.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 4,
+   "code_sites": 2,
    "name": "ForwardEKF.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "'TimeRange_s', [ForwardEKF.Time_s(1), ForwardEKF.Time_s(end)], ...",
-   "sites": 4,
+   "sample": "ForwardEKF.Time_s(InvalidSteps(1)), ...",
+   "sites": 2,
    "string_sites": 0
   },
   {
    "callers": [
-    "+estimation/BuildEstimationReport.m",
     "+estimation/DetectModelMismatch.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 1,
    "name": "ForwardUKF.CovDiag",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "'FinalSigmaPosition_m', sqrt(ForwardUKF.CovDiag(end, 1:3))));",
-   "sites": 2,
+   "sample": "ForwardUKF.CovDiag(Ib, NavSpan));",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -1168,25 +2353,13 @@
   },
   {
    "callers": [
-    "+estimation/BuildEstimationReport.m"
-   ],
-   "category": "parser_limitation",
-   "code_sites": 2,
-   "name": "ForwardUKF.Time_s",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "'TimeRange_s', [ForwardUKF.Time_s(1), ForwardUKF.Time_s(end)], ...",
-   "sites": 2,
-   "string_sites": 0
-  },
-  {
-   "callers": [
     "RunFullPipeline.m"
    ],
    "category": "parser_limitation",
    "code_sites": 2,
    "name": "Fwd.CovDiag",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "CovOK = all(isfinite(Fwd.CovDiag(:))) && all(Fwd.CovDiag(:) >= 0);",
+   "sample": "CovOK = RowsOK && all(isfinite(Fwd.CovDiag(:))) && all(Fwd.CovDiag(:) >= 0);",
    "sites": 2,
    "string_sites": 0
   },
@@ -1198,20 +2371,84 @@
    "code_sites": 1,
    "name": "Fwd.State",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "DimOK = size(Fwd.State, 2) >= 15; FiniteOK = all(isfinite(Fwd.State(:)));",
+   "sample": "FiniteOK = RowsOK && all(isfinite(Fwd.State(:)));",
    "sites": 1,
    "string_sites": 0
   },
   {
    "callers": [
-    "RunFullPipeline.m"
+    "+resilience/AnalyzeBranch.m",
+    "+resilience/GetResilienceExport.m",
+    "+resilience/RunResilienceMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 6,
+   "name": "Fwd.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Time = Fwd.Time_s(:);",
+   "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "G.AirDensity_kgpm3",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.Rates=G.AngularRateBody_radps; T.Density=G.AirDensity_kgpm3(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
    ],
    "category": "parser_limitation",
    "code_sites": 2,
-   "name": "Fwd.Time_s",
+   "name": "G.AlternativeP",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "if TimeOK, Verdicts{end+1} = sprintf('OK (monotonic, %.2f-%.2f s)', Fwd.Time_s(1), Fwd.Time_s(end));",
+   "sample": "assert(isequal(G.P(1,:),[6 5 -6.25]) && isequal(G.P(1,:),G.AlternativeP(1,:)));",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "G.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(G.P(1,:),[6 5 -6.25]) && isequal(G.P(1,:),G.AlternativeP(1,:)));",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/GetResilienceExport.m",
+    "+simulation/Flight.m",
+    "+simulation/Navigate.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "G.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Truth.Time_s = G.Time_s(:);",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "G.VelocityBody_mps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.V(k,:)=(C*G.VelocityBody_mps(k,:)')';",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -1294,6 +2531,18 @@
    "sample": "GNSS.Velocity_NED_mps(:,1), ...",
    "sites": 3,
    "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunExperiment.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "GNSS.csv",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 1,
+   "string_sites": 1
   },
   {
    "callers": [
@@ -1417,6 +2666,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "'Status', HealthMonitor.Type(hh).Status, ...",
    "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "I.Offset_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isequal(F.Time_s,F.Origin_s+I.Offset_s) || I.Offset_s(1)~=0 || ...",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -1617,6 +2878,18 @@
   },
   {
    "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Input.Root",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Z.Input.Root(7,7) = realmax/2;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/CalculateIntegrityIndex.m"
    ],
    "category": "parser_limitation",
@@ -1665,6 +2938,154 @@
   },
   {
    "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "L.Column",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isfinite(L.Row(1)) || ~isfinite(L.Column(1))",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "L.Row",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isfinite(L.Row(1)) || ~isfinite(L.Column(1))",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "M.AlternativePaths",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "E = M.AlternativePaths(:,:,M.Valid)-P;",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceMonteCarlo.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "M.Branches",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B = M.Branches(b);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "M.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "C = M.Cov(:,:,i);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "M.InputSamples",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "X = M.InputSamples(M.Valid,:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "M.Lower",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.assertEqual(M.Lower(end,:),B(1,:),'AbsTol',1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "M.Mean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.assertEqual(M.Mean(end,:),sum(P,1)/20,'AbsTol',1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "M.Median",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.assertEqual(M.Median(end,:),(B(10,:)+B(11,:))/2,'AbsTol',1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "M.Mode",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Modes = M.Mode(Pre);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m",
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "M.Paths",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "P = M.Paths(:,:,M.Valid);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredStatistics.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "M.Quantiles",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "M.Lower = M.Quantiles(:,:,1); M.Upper = M.Quantiles(:,:,5);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/MonitorUpdate.m",
     "+estimation/SensorHealthMonitor.m"
    ],
@@ -1674,6 +3095,92 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Status = M.Type(Type).Status;",
    "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "M.Upper",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T.assertEqual(M.Upper(end,:),B(end,:),'AbsTol',1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "MC.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "f.EmpiricalRelativeCovError=norm(f.Cov(:,:,end)-b.MC.Cov(:,:,end),'fro')/max(eps,norm(b.MC.Cov(:,:,end),'fro')",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/IntegrationTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "MC.MeanCI",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 physicalMC %s valid %d mean east %.7g CI [%.7g %.7g] m elapsed %.4g s\\n',p.ID,p.MC.Valid,p.MC.Mea",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/IntegrationTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "MC.MeanEffect",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 physicalMC %s valid %d mean east %.7g CI [%.7g %.7g] m elapsed %.4g s\\n',p.ID,p.MC.Valid,p.MC.Mea",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunExperiment.m",
+    "+resilience/RunResilienceMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "MC.Seeds",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "TrialSeed = Config.MC.Seeds(1);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "MCResult.TrialResults",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T = MCResult.TrialResults(k);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/PrepareBranchSource.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "external",
+   "code_sites": 2,
+   "name": "MD.digest",
+   "reason": "verified by targeted source grep",
+   "sample": "Digest = typecast(MD.digest(), 'uint8');",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -1703,15 +3210,16 @@
   },
   {
    "callers": [
-    "+estimation/EstimationConfig.m"
+    "+estimation/EstimationConfig.m",
+    "+resilience/ResilienceConfig.m"
    ],
    "category": "parser_limitation",
    "code_sites": 0,
    "name": "Magnetometer.NoiseSigma_uT",
    "reason": "occurs only in string/comment text (no code call site)",
    "sample": "",
-   "sites": 1,
-   "string_sites": 1
+   "sites": 3,
+   "string_sites": 3
   },
   {
    "callers": [
@@ -1728,13 +3236,27 @@
   },
   {
    "callers": [
-    "production/BuildGenerationConfig.m"
+    "+resilience/PrepareBranchSource.m",
+    "+resilience/RunResilienceTests.m",
+    "+simulation/Digest.m"
    ],
    "category": "external",
-   "code_sites": 1,
+   "code_sites": 6,
    "name": "MessageDigest.getInstance",
    "reason": "verified by targeted source grep",
-   "sample": "Digest = java.security.MessageDigest.getInstance('SHA-256');",
+   "sample": "MD = java.security.MessageDigest.getInstance('SHA-256');",
+   "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "Metric.ValueChangedFcn",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "u.Metric.ValueChangedFcn([],[]);drawnow; % same metric value: re-analyse explicitly",
    "sites": 1,
    "string_sites": 0
   },
@@ -1748,6 +3270,31 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Metrics.NEESProtected(k) = ...",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Modes.Mode",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "MMode = Modes.Mode(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m",
+    "+resilience/ExperimentDiagnosticsView.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Modes.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "MTime = Modes.Time_s(:);",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -1872,11 +3419,49 @@
   },
   {
    "callers": [
+    "+resilience/ExperimentResultsView.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "O.PositionRMSE_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "P = O.PositionRMSE_m(:);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/ExperimentResultsView.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "O.VelocityRMSE_mps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "V = O.VelocityRMSE_mps(:);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+preprocessing/PreprocessRun.m"
    ],
    "category": "parser_limitation",
    "code_sites": 0,
    "name": "Options.ApproveUnregistered",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 1,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "RunFullPipeline.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "Options.Config",
    "reason": "occurs only in string/comment text (no code call site)",
    "sample": "",
    "sites": 1,
@@ -1908,6 +3493,54 @@
   },
   {
    "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Outcome.ExactBinomialCI95",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(Y.Outcome.Hits==0 && abs(Y.Outcome.ExactBinomialCI95(2)-(1-.025^(1/20)))<1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Overall.VelocityRMSE_mps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "V = A.Overall.VelocityRMSE_mps(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/PrepareBranchSource.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "P.Axes",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Axes = logical(P.Axes(:))';",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/PrepareBranchSource.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "P.Magnitude",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Magnitude = P.Magnitude(:);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+estimation/MeasurementModel.m"
    ],
    "category": "parser_limitation",
@@ -1917,6 +3550,18 @@
    "sample": "",
    "sites": 1,
    "string_sites": 1
+  },
+  {
+   "callers": [
+    "+resilience/ValidateExperimentConfig.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Params.Magnitude",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "all(isfinite(Params.Magnitude(:)));",
+   "sites": 1,
+   "string_sites": 0
   },
   {
    "callers": [
@@ -1935,14 +3580,14 @@
    "callers": [
     "+estimation/EvaluateAgainstGroundTruth.m",
     "+groundtruthtelemetry/DetectTermination.m",
-    "+sensormodels/GenerateIdealGNSS.m"
+    "+resilience/GetResilienceExport.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 6,
+   "code_sites": 8,
    "name": "Position.Altitude_m",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "GT.Position.Altitude_m(:), InitInfo.Anchor);",
-   "sites": 6,
+   "sites": 8,
    "string_sites": 0
   },
   {
@@ -1961,28 +3606,28 @@
    "callers": [
     "+estimation/EvaluateAgainstGroundTruth.m",
     "+groundtruthtelemetry/DetectTermination.m",
-    "+sensormodels/GenerateIdealGNSS.m"
+    "+resilience/GetResilienceExport.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 5,
+   "code_sites": 6,
    "name": "Position.Latitude_rad",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "GT.Position.Latitude_rad(:), GT.Position.Longitude_rad(:), ...",
-   "sites": 5,
+   "sites": 6,
    "string_sites": 0
   },
   {
    "callers": [
     "+estimation/EvaluateAgainstGroundTruth.m",
     "+groundtruthtelemetry/DetectTermination.m",
-    "+sensormodels/GenerateIdealGNSS.m"
+    "+resilience/GetResilienceExport.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 5,
+   "code_sites": 6,
    "name": "Position.Longitude_rad",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "GT.Position.Latitude_rad(:), GT.Position.Longitude_rad(:), ...",
-   "sites": 5,
+   "sites": 6,
    "string_sites": 0
   },
   {
@@ -2096,6 +3741,18 @@
   },
   {
    "callers": [
+    "+resilience/ResilienceGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "R.BranchSummaries",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "B = R.BranchSummaries(k);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+groundtruthtelemetry/ConvertGroundTruthState.m",
     "+groundtruthtelemetry/DetectTermination.m"
    ],
@@ -2159,6 +3816,54 @@
   },
   {
    "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "RemoveEventButton.ButtonPushedFcn",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "C.RemoveEventButton.ButtonPushedFcn(C.RemoveEventButton, []);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunExperiment.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "ResilienceConfig.Presets",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 1,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "+resilience/PrepareBranchSource.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Result.RealizedEvents",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Ev = Result.RealizedEvents(k);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Row.NEES",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Row.NEES(end + 1) = NEES(Idx);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "ValidationLab/RunMonteCarlo.m"
    ],
    "category": "parser_limitation",
@@ -2166,6 +3871,18 @@
    "name": "Row.NEESAtCheckpoints",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Row.NEESAtCheckpoints(c) = NEESeries(j);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Row.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Row.Time_s(end + 1) = Checkpoints(c);",
    "sites": 1,
    "string_sites": 0
   },
@@ -2262,6 +3979,55 @@
    "name": "S.Altitude_m",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "S.Altitude_m(:), nan(N, 3)];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunExperiment.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "S.Available",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "'Available', logical(S.Available(:)));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "S.CovDiag",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "d = S.CovDiag(k,:)';",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "S.CovFull",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "C = reshape(S.CovFull(k,:),15,15);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "S.Degraded",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "F.Degraded = isfield(S,'Degraded') && S.Degraded(k);",
    "sites": 1,
    "string_sites": 0
   },
@@ -2399,14 +4165,29 @@
   },
   {
    "callers": [
-    "+estimation/BuildMeasurementTimeline.m"
+    "+simulation/PredTests.m",
+    "+simulation/RunPrediction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 5,
+   "code_sites": 3,
+   "name": "S.State",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "S.State(1,4) = -1;",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+estimation/BuildMeasurementTimeline.m",
+    "+resilience/RunExperiment.m",
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 15,
    "name": "S.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "S.Time_s(:), EventCodes.IMUPropagation, 'IMU', ...",
-   "sites": 5,
+   "sites": 15,
    "string_sites": 0
   },
   {
@@ -2418,6 +4199,18 @@
    "name": "S.TrueAirspeed_mps",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Zair = [S.TrueAirspeed_mps(:), S.DynamicPressure_Pa(:), ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "S.Valid",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if k==0 || t-S.Time_s(k)>1 || (isfield(S,'Valid') && ~isequal(S.Valid(k),true))",
    "sites": 1,
    "string_sites": 0
   },
@@ -2459,6 +4252,66 @@
   },
   {
    "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "S1.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Ok = isequal(S1.Events(1).SampleIdx, S2.Events(1).SampleIdx);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "S2.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Ok = isequal(S1.Events(1).SampleIdx, S2.Events(1).SampleIdx);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "S3.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Ok = ~isequal(S1.Events(1).SampleIdx, S3.Events(1).SampleIdx) ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "SA.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "SameTimes = isequal(SA.Time_s(PreA), SB.Time_s(PreB));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "SB.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "SameTimes = isequal(SA.Time_s(PreA), SB.Time_s(PreB));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+groundtruthtelemetry/BuildJSBSimRun.m"
    ],
    "category": "parser_limitation",
@@ -2467,6 +4320,32 @@
    "reason": "occurs only in string/comment text (no code call site)",
    "sample": "",
    "sites": 1,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 6,
+   "name": "Sched.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Idx = Sched.Events(1).SampleIdx;",
+   "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeBranch.m",
+    "+resilience/AnalyzeRecovery.m",
+    "+resilience/BuildEventSchedule.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 7,
+   "name": "Schedule.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "E = Schedule.Events(k);",
+   "sites": 8,
    "string_sites": 1
   },
   {
@@ -2504,6 +4383,54 @@
    "sample": "",
    "sites": 2,
    "string_sites": 2
+  },
+  {
+   "callers": [
+    "+resilience/ResilienceConfig.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "SensorNoiseConfig.m",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 2,
+   "string_sites": 2
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Series.PositionError3D_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "all(isfinite(Branch.Series.PositionError3D_m( ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Side.Padding",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "sum(u.Body.Padding([2 4]))-sum(u.Side.Padding([2 4]));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Slider.Limits",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "loOff=u.Slider.Limits(1);",
+   "sites": 2,
+   "string_sites": 0
   },
   {
    "callers": [
@@ -2588,6 +4515,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "SmoothingEKF.Time_s(Indices(k)), ...",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "SourceMode.ValueChangedFcn",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "C.SourceMode.ValueChangedFcn(C.SourceMode, []);",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -2695,14 +4634,15 @@
   },
   {
    "callers": [
-    "+preprocessing/RunPreprocessingTests.m"
+    "+resilience/PrepareBranchSource.m",
+    "+resilience/RunExperiment.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 3,
-   "name": "Stream.Channels",
+   "code_sites": 22,
+   "name": "Stream.Data",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "Channel = Stream.Channels(ChannelIndex);",
-   "sites": 3,
+   "sample": "fprintf(FID, '%.17g', Stream.Data(r, c));",
+   "sites": 22,
    "string_sites": 0
   },
   {
@@ -2793,6 +4733,194 @@
   },
   {
    "callers": [
+    "+resilience/BuildEventSchedule.m",
+    "+resilience/RunExperiment.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "StreamTimes.GNSS",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Times = StreamTimes.GNSS(:);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/BuildEventSchedule.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "StreamTimes.IMU",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Times = StreamTimes.IMU(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/BuildEventSchedule.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "StreamTimes.Magnetometer",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Times = StreamTimes.Magnetometer(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Summary.Results",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R = Summary.Results(k);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "T.Airspeed",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tas=sprintf('%.2f',T.Airspeed(row));if ~isfinite(T.Airspeed(row)),tas='N/A';end",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "T.Branches",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R = T.Branches(b);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m",
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "T.Euler",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "T=b.Track;v=T.V(row,:);angles=rad2deg(T.Euler(row,:));up=-T.P(row,3);navTxt='';",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "T.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "mode{1},c.Dt,k,mat2str(times,10),T.Time_s(i+1),jump,-diff(T.Anchor.Altitude_m+T.P(i:i+1,3)), ...",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m",
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "T.Q",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "norm(diff(T.V(i:i+1,:))),2*acos(min(1,abs(T.Q(i,:)*T.Q(i+1,:)'))));",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m",
+    "+simulation/TrimInfo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "T.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(jump>100 && abs(T.Time_s(i+1)-times(2))<c.Dt+1e-8);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "T.U",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(all(abs(T.U(m,1:4))<=1+1e-9,'all') && all(T.U(m,4)>=-1e-9), ...",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m",
+    "+simulation/RunSimulationGUI.m",
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "T.V",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "norm(diff(T.V(i:i+1,:))),2*acos(min(1,abs(T.Q(i,:)*T.Q(i+1,:)'))));",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 14,
+   "name": "T.assertEqual",
+   "reason": "verified by targeted source grep",
+   "sample": "T.assertEqual(F.Time_s([1 end]),[1;4.05]);",
+   "sites": 14,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 3,
+   "name": "T.assertError",
+   "reason": "verified by targeted source grep",
+   "sample": "T.assertError(@()simulation.RunPrediction(Z,1,1),'Simulation:RunPrediction:Forward');",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentLibrary.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "Table.Selection",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "s = rows(u.Table.Selection(1));",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+preprocessing/ExportPreprocessedData.m"
    ],
    "category": "parser_limitation",
@@ -2801,6 +4929,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "~isequaln(TableData.SourceRowIdx(:), ...",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/RunResilienceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Text.Value",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "App.DiagnosticsControls.Text.Value(:)', 'UniformOutput', 0), ...",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -2815,6 +4955,85 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Time_s = Timeline.Time_s(:);",
    "sites": 9,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "Track.Euler",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "step=[norm(diff(u.Track.P(i,:))),norm(diff(u.Track.V(i,:))),norm(diff(u.Track.Euler(i,:)))];",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/LabScene.m",
+    "+simulation/LocalResponse.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 6,
+   "name": "Track.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "step=[norm(diff(u.Track.P(i,:))),norm(diff(u.Track.V(i,:))),norm(diff(u.Track.Euler(i,:)))];",
+   "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m",
+    "+simulation/CreateExperiment.m",
+    "+simulation/ForecastBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 15,
+   "name": "Track.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "u.Seek(min(6,max(3.5,u.Current().Track.Time_s(end)-1)));drawnow;",
+   "sites": 15,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LabControls.m",
+    "+simulation/RunBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "Track.U",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "v=b.Track.U(sample,k)+u.Delta.Value;",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 8,
+   "name": "Track.V",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "step=[norm(diff(u.Track.P(i,:))),norm(diff(u.Track.V(i,:))),norm(diff(u.Track.Euler(i,:)))];",
+   "sites": 8,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Tree.Children",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tc.verifyGreaterThanOrEqual(numel(findobj(u.Axes,'Type','line')),2);tc.verifyNotEmpty(u.Tree.Children(1).Child",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -2866,6 +5085,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "fprintf(fid, ',%.12g', U.CorrectionNorm(Row));",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "U.CovWeights",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "U.CovWeights = U.MeanWeights; U.CovWeights(1) = 2;",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -3079,7 +5310,7 @@
    "code_sites": 1,
    "name": "UKF.NIS",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "plot(I.EKF.Time_s(:),I.EKF.NIS(:),'b.',I.UKF.Time_s(:),I.UKF.NIS(:),'r.');",
+   "sample": "if hasIU, plot(I.UKF.Time_s(:),I.UKF.NIS(:),'r.','DisplayName','UKF'); end",
    "sites": 1,
    "string_sites": 0
   },
@@ -3091,8 +5322,46 @@
    "code_sites": 1,
    "name": "UKF.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
-   "sample": "plot(I.EKF.Time_s(:),I.EKF.NIS(:),'b.',I.UKF.Time_s(:),I.UKF.NIS(:),'r.');",
+   "sample": "if hasIU, plot(I.UKF.Time_s(:),I.UKF.NIS(:),'r.','DisplayName','UKF'); end",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "UT.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.UTRelativeCov = norm(Y.Cov(:,:,end)-F.UT.Cov(:,:,end),'fro')/norm(F.UT.Cov(:,:,end),'fro');",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "UT.Mean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.UTMeanSE = max(abs(Y.Mean(end,:)-F.UT.Mean(end,:))./(Y.Std(end,:)/sqrt(N)));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m",
+    "+simulation/NavTests.m",
+    "+simulation/Publish.m"
+   ],
+   "category": "external",
+   "code_sites": 6,
+   "name": "UUID.randomUUID",
+   "reason": "verified by targeted source grep",
+   "sample": "out=fullfile(simulation.SafePath('work'),['accept_' char(java.util.UUID.randomUUID())]);",
+   "sites": 6,
    "string_sites": 0
   },
   {
@@ -3136,14 +5405,16 @@
   },
   {
    "callers": [
-    "+estimation/CalculateSensorContribution.m"
+    "+estimation/CalculateSensorContribution.m",
+    "+resilience/AnalyzeRecovery.m",
+    "+resilience/MonitorNavigationModes.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 4,
+   "code_sites": 6,
    "name": "Updates.Outcome",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Applied = Rows(strcmp(Updates.Outcome(Rows), 'Applied'));",
-   "sites": 4,
+   "sites": 6,
    "string_sites": 0
   },
   {
@@ -3179,11 +5450,11 @@
     "+estimation/DetectModelMismatch.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 5,
+   "code_sites": 7,
    "name": "Updates.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "'Warning', Updates.Time_s(k), Updates.Time_s(k), ...",
-   "sites": 5,
+   "sites": 7,
    "string_sites": 0
   },
   {
@@ -3196,6 +5467,19 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "AppliedTrace = Updates.TraceChange(Applied);",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+resilience/AnalyzeRecovery.m",
+    "+resilience/MonitorNavigationModes.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Updates.Type",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "UType = Updates.Type(:);",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -3248,6 +5532,468 @@
   },
   {
    "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "X.AltitudeAGL_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(all(X.AltitudeAGL_m(1:n-1)>1.5),'Simulation:Flight:Ground','Unscheduled ground contact.');",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.UTRelativeCov = norm(Y.Cov(:,:,end)-F.UT.Cov(:,:,end),'fro')/norm(F.UT.Cov(:,:,end),'fro');",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.FailureReason",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(all(strlength(Y.FailureReason(~Y.Valid))>0) && Y.Outcome.Trials==Y.ValidCount);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.InputSamples",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "X = Y.InputSamples(:,1:7);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.Lower",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.HeldOutCoverage = mean(q>=Y.Lower(end,3) & q<=Y.Upper(end,3));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.Mean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.UTMeanSE = max(abs(Y.Mean(end,:)-F.UT.Mean(end,:))./(Y.Std(end,:)/sqrt(N)));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Y.Paths",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(Y.ValidCount==500 && isequal(Y.Paths(:,:,1:20),M.Paths));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.Std",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.UTMeanSE = max(abs(Y.Mean(end,:)-F.UT.Mean(end,:))./(Y.Std(end,:)/sqrt(N)));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Y.Upper",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "R.HeldOutCoverage = mean(q>=Y.Lower(end,3) & q<=Y.Upper(end,3));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "Z.CovDiag",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Z.CovDiag(3:end,:) = -1; Z.Time_s(3:end) = [9;12];",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "Z.CovFull",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Z = S; Z.State(3:end,:) = NaN; Z.CovFull(3:end,:) = Inf;",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Z.State",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Z = S; Z.State(3:end,:) = NaN; Z.CovFull(3:end,:) = Inf;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Z.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "Z.CovDiag(3:end,:) = -1; Z.Time_s(3:end) = [9;12];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CompareTrajectories.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.Airspeed",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "d.Airspeed=b.Airspeed(j)-a.Airspeed(i);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.Density",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(a.Rates(i,:),b.Rates(j,:)) && isequal(a.Density(i),b.Density(j)), ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.Euler",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if isempty(added),added=a.Events([]);end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.ID",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "title(ax,sprintf('%s   /   %s  vs  %s',mode,b.ID(5:12),a.ID(5:12)),'Color','w');",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m",
+    "+simulation/CompareTrajectories.m",
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 7,
+   "name": "a.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
+   "sites": 7,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CompareTrajectories.m",
+    "+simulation/SourceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "a.Q",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=a.Q(i,:); y=b.Q(j,:); y(sum(x.*y,2)<0,:)=-y(sum(x.*y,2)<0,:);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.Rates",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(a.Rates(i,:),b.Rates(j,:)) && isequal(a.Density(i),b.Density(j)), ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m",
+    "+simulation/CompareTrajectories.m",
+    "+simulation/SourceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "a.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(any(i) && isequal(a.Time_s(i),b.Time_s(j)),'Simulation:Replay:Time','Prefix clocks disagree.');",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m",
+    "+simulation/CompareTrajectories.m",
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 5,
+   "name": "a.V",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m",
+    "+simulation/ImportNavigation.m",
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 5,
+   "name": "attr.HasFlag",
+   "reason": "verified by targeted source grep",
+   "sample": "assert(~attr.HasFlag(System.IO.FileAttributes.ReparsePoint),'Simulation:Flight:Link','Unsafe model link.');",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "ax.XLim",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "ax.XLim=[max(ax.XLim(1),trim.Time_s) ax.XLim(2)];",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "b.Added",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if any(new),limit=min([b.Added(new>0).Start]);end",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CompareTrajectories.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "b.Airspeed",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "d.Airspeed=b.Airspeed(j)-a.Airspeed(i);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "b.Density",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(a.Rates(i,:),b.Rates(j,:)) && isequal(a.Density(i),b.Density(j)), ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "b.Euler",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LabControls.m",
+    "+simulation/PlotAnalysis.m",
+    "+simulation/Publish.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 18,
+   "name": "b.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "est=u.Estimator.Value;events=b.Events([]);analysis=struct();",
+   "sites": 18,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m",
+    "+simulation/Publish.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "b.ID",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "title(ax,sprintf('%s   /   self-comparison %s',mode,b.ID(5:12)),'Color','w');",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m",
+    "+simulation/CompareTrajectories.m",
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "b.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CompareTrajectories.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "b.Q",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=a.Q(i,:); y=b.Q(j,:); y(sum(x.*y,2)<0,:)=-y(sum(x.*y,2)<0,:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "b.Rates",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(a.Rates(i,:),b.Rates(j,:)) && isequal(a.Density(i),b.Density(j)), ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LabScene.m",
+    "+simulation/PlotAnalysis.m",
+    "+simulation/Publish.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 9,
+   "name": "b.Realized",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[~,j]=min(abs(t-b.Realized(k)));",
+   "sites": 9,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m",
+    "+simulation/CompareTrajectories.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "b.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(any(i) && isequal(a.Time_s(i),b.Time_s(j)),'Simulation:Replay:Time','Prefix clocks disagree.');",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CheckReplay.m",
+    "+simulation/CompareTrajectories.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "b.V",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+preprocessing/RunPreprocessingTests.m"
    ],
    "category": "matlab_builtin",
@@ -3261,39 +6007,859 @@
   {
    "callers": [
     "+estimation/MagneticReferenceNED.m",
-    "+preprocessing/RunPreprocessingTests.m"
+    "+preprocessing/RunPreprocessingTests.m",
+    "+resilience/ResiliencePlots.m"
    ],
    "category": "matlab_builtin",
-   "code_sites": 4,
+   "code_sites": 9,
    "name": "containers.Map",
    "reason": "verified by targeted source grep",
    "sample": "MemoMap = containers.Map('KeyType', 'char', 'ValueType', 'any');",
+   "sites": 9,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "d.Along",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tc.verifyEqual(max(d.Attitude_rad),0);tc.verifyTrue(isnan(d.Along(1)) && isnan(d.Cross(1)));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "d.Altitude",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tc.verifyEqual(d.Final,13,'AbsTol',1e-10);tc.verifyEqual(d.Horizontal(1),5);tc.verifyEqual(d.Altitude(1),12);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "d.Cross",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tc.verifyEqual(max(d.Attitude_rad),0);tc.verifyTrue(isnan(d.Along(1)) && isnan(d.Cross(1)));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CompareTrajectories.m",
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 7,
+   "name": "d.Delta",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "d.Horizontal=hypot(d.Delta(:,1),d.Delta(:,2)); d.Altitude=-d.Delta(:,3);",
+   "sites": 7,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "d.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tc.verifyEqual(b.Events,e);tc.verifyEqual(d.Events(1),e);tc.verifyEqual(d.Root,a.ID);tc.verifyEqual(d.Parent,b",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "d.Horizontal",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tc.verifyEqual(d.Final,13,'AbsTol',1e-10);tc.verifyEqual(d.Horizontal(1),5);tc.verifyEqual(d.Altitude(1),12);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CompareTrajectories.m",
+    "+simulation/CoreTests.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "d.Separation",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[d.Maximum,k]=max(d.Separation);d.PeakTime=t(k);d.Final=d.Separation(end);d.EndTime=t(end);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 5,
+   "name": "d.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "mode{1},steps(i),steps(l),k,numel(d.Time_s),d.Maximum,d.PeakTime,d.Final,vm,d.Time_s(iv),v(end),rm,d.Time_s(ir",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "d.Vertical",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "u.Distance.Text=sprintf('H %.3f   |V| %.3f   \u0394h %+.3f   3D %.3f m',d.Horizontal(jd),d.Vertical(jd),d.Altitude(",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavEvents.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "e.Kind",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "params = struct('DeniedChannels',e.Kind(5:end-4));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "ex.stack",
+   "reason": "verified by targeted source grep",
+   "sample": "fprintf('C12 GUI error %s at %s:%d: %s\\n',ex.identifier,ex.stack(1).name,ex.stack(1).line,ex.message);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m",
+    "+simulation/LabScene.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "f.Cov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "f.EmpiricalRelativeCovError=norm(f.Cov(:,:,end)-b.MC.Cov(:,:,end),'fro')/max(eps,norm(b.MC.Cov(:,:,end),'fro')",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "f.Error_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "f.EndpointError_m=f.Error_m(end); b.Forecast=f;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/IntegrationTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "f.MinimumEigenvalue",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 forecast %.6g m minEig %.6g UT %.6g relativeCov %.6g valid %d failed %d\\n',f.EndpointError_m,f.Mi",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LabScene.m",
+    "+simulation/NavRead.m",
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 11,
+   "name": "f.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "ft=f.Time_s(:);pt=interp1(t,T.P,ft,'linear',nan);",
+   "sites": 11,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentLibrary.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "fig.InnerPosition",
+   "reason": "verified by targeted source grep",
+   "sample": "room = fig.InnerPosition(4)-sum(outer.Padding([2 4]))-2*outer.RowSpacing- ...",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "fig.Position",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if fig.Position(3)<1340,u.Viewport.ColumnWidth={1340};end",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+simulation/Navigate.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "gps.Available",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "avail = struct('Time_s',gps.Time_s(:),'Available',logical(gps.Available(:)));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+simulation/Navigate.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "gps.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "avail = struct('Time_s',gps.Time_s(:),'Available',logical(gps.Available(:)));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "h.ButtonPushedFcn",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "h.ButtonPushedFcn([],[]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "h.Entries",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "e = h.Entries(strcmp(ids,branch));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Digest.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "h.digest",
+   "reason": "verified by targeted source grep",
+   "sample": "m.update(h.digest()); clear c",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+preprocessing/PreprocessRun.m",
+    "+simulation/AcceptanceTests.m",
+    "+simulation/CreateExperiment.m"
+   ],
+   "category": "external",
+   "code_sites": 31,
+   "name": "io.File",
+   "reason": "verified by targeted source grep",
+   "sample": "java.io.File(ParentDirectory).toPath(), ...",
+   "sites": 31,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "item.Added",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "txt=sprintf('%s at %.4g s',label,item.Added(1).Start);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "item.Created",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if isempty(name),name=[item.Type ' \u00b7 ' item.Created(1:min(16,end))];end",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 2,
+   "name": "j.exists",
+   "reason": "verified by targeted source grep",
+   "sample": "if j.exists()",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 3,
+   "name": "j.getCanonicalPath",
+   "reason": "verified by targeted source grep",
+   "sample": "assert(j.isAbsolute() && isfile(file) && strcmpi(file,char(j.getCanonicalPath())), ...",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 3,
+   "name": "j.getParentFile",
+   "reason": "verified by targeted source grep",
+   "sample": "j = j.getParentFile();",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 8,
+   "name": "j.getPath",
+   "reason": "verified by targeted source grep",
+   "sample": "attr = System.IO.File.GetAttributes(char(j.getPath()));",
+   "sites": 8,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 3,
+   "name": "j.isAbsolute",
+   "reason": "verified by targeted source grep",
+   "sample": "assert(j.isAbsolute() && isfile(file) && strcmpi(file,char(j.getCanonicalPath())), ...",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavWorkspace.m",
+    "+simulation/SafePath.m"
+   ],
+   "category": "external",
+   "code_sites": 4,
+   "name": "j.toPath",
+   "reason": "verified by targeted source grep",
+   "sample": "(contains(char(j.getPath()),'OneDrive') && strcmpi(char(j.toPath().toRealPath(javaArray('java.nio.file.LinkOpt",
    "sites": 4,
    "string_sites": 0
   },
   {
    "callers": [
-    "+preprocessing/PreprocessRun.m"
+    "+simulation/Flight.m"
    ],
    "category": "external",
-   "code_sites": 4,
-   "name": "io.File",
+   "code_sites": 1,
+   "name": "lang.ProcessBuilder",
    "reason": "verified by targeted source grep",
-   "sample": "java.io.File(ParentDirectory).toPath(), ...",
-   "sites": 4,
+   "sample": "pb=java.lang.ProcessBuilder(java.util.ArrayList(java.util.Arrays.asList(stringArray(args))));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "lang.String",
+   "reason": "verified by targeted source grep",
+   "sample": "for k=1:numel(args), a(k)=java.lang.String(args{k}); end",
+   "sites": 1,
    "string_sites": 0
   },
   {
    "callers": [
     "+groundtruthtelemetry/ConvertGroundTruthState.m",
+    "+resilience/PrepareBranchSource.m",
     "production/BuildGenerationConfig.m"
    ],
    "category": "matlab_builtin",
-   "code_sites": 2,
+   "code_sites": 4,
    "name": "lang.makeValidName",
    "reason": "verified by targeted source grep",
    "sample": "matlab.lang.makeValidName(PropertyName);",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "lib.Close",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "lib.Close();",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 4,
+   "name": "lib.Refresh",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "lib.Controls.Sort.Value='Name';lib.Refresh();drawnow;",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Altitude",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "'FinalHorizontal_m',m.Horizontal(end),'FinalAltitude_m',m.Altitude(end));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Branches",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "b = m.Branches(strcmp({m.Branches.BranchID},branch));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 0,
+   "name": "m.Cov",
+   "reason": "occurs only in string/comment text (no code call site)",
+   "sample": "",
+   "sites": 1,
+   "string_sites": 1
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Draws",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(m.Draws(j,:),(2*rand(stream,1,2)-1).*[.2 .02]));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.EffectCov",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(max(abs(ci-m.MeanCI(:,2)))<1e-12 && abs(var(z)-m.EffectCov(2,2))<1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PhysicalEnsemble.m",
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "m.Effects",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[m.ProbEastPositive,m.ProbabilityCI]=binofit(nnz(m.Effects(:,2)>0),N);",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Horizontal",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "'FinalHorizontal_m',m.Horizontal(end),'FinalAltitude_m',m.Altitude(end));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Lower",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fill(ax,[tx(:);flipud(tx(:))],[m.Lower(:,c);flipud(m.Upper(:,c))],violet, ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Mean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "plot(ax,tx,m.Mean(:,c),'w','LineWidth',2,'DisplayName',['Mean ' comp{c}]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.MeanCI",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(max(abs(ci-m.MeanCI(:,2)))<1e-12 && abs(var(z)-m.EffectCov(2,2))<1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LocalResponse.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "D=(p.P(q,:)-m.P(q,:))/(2*step);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m",
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "m.Paths",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "y=reshape(m.Paths(:,c,:),numel(tx),[]);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.ProbabilityCI",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[~,bin]=binofit(nnz(z>0),N);assert(max(abs(bin(:)-m.ProbabilityCI(:)))<1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Reference",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(m.Effects,reshape(m.Paths(end,:,:)-m.Reference(end,:,:),3,N)'));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.RunningMean",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(abs(m.RunningMean(end,2)-mean(z))<1e-12);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LocalResponse.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(model.Time_s,p.Time_s(q),m.Time_s(q)),'Simulation:Preview:Alignment','Grid mismatch.');",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Upper",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fill(ax,[tx(:);flipud(tx(:))],[m.Lower(:,c);flipud(m.Upper(:,c))],violet, ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Digest.m",
+    "+simulation/FileSHA256.m"
+   ],
+   "category": "external",
+   "code_sites": 2,
+   "name": "m.digest",
+   "reason": "verified by targeted source grep",
+   "sample": "key=lower(reshape(dec2hex(typecast(m.digest(),'uint8'),2).',1,[]));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentLibrary.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "mainApp.Current",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "st = mainApp.Current();",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentLibrary.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "mainApp.Select",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "mainApp.Select(s.ID);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LabScene.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "mo.Mode",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "s=[s char(string(mo.Mode(k)))];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "native.Results",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "report.NativePass=report.native.Results(1,2,1)<1;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "opt.AccelSigma_mps2",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "opt.AccelSigma_mps2 (1,3) double {mustBeReal,mustBeFinite,mustBeNonnegative} = [0 0 0]",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "opt.DeltaRate_radps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "opt.DeltaRate_radps (1,1) double {mustBeReal,mustBeFinite} = pi/180",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "opt.Precision_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "opt.Precision_m (1,1) double {mustBeReal,mustBeNonnegative,mustBeFinite} = 0",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "opt.RateSigma_radps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "opt.RateSigma_radps (1,1) double {mustBeReal,mustBeFinite,mustBeNonnegative} = pi/180",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunPrediction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "opt.Rate_radps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "opt.Rate_radps (1,1) double {mustBeReal,mustBeFinite} = 0",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "opt.Threshold_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "opt.Threshold_m (1,1) double {mustBeReal,mustBeNonnegative,mustBeFinite} = 1",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentLibrary.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "outer.Padding",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "room = fig.InnerPosition(4)-sum(outer.Padding([2 4]))-2*outer.RowSpacing- ...",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LocalResponse.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "p.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "D=(p.P(q,:)-m.P(q,:))/(2*step);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LocalResponse.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "p.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(model.Time_s,p.Time_s(q),m.Time_s(q)),'Simulation:Preview:Alignment','Grid mismatch.');",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "p.U",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "change=find(abs(q.U(:,1)-p.U(:,1))>1e-8);",
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -3307,31 +6873,945 @@
    "sample": "",
    "sites": 1,
    "string_sites": 1
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "parent.exists",
+   "reason": "verified by targeted source grep",
+   "sample": "if parent.exists()",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "parent.getCanonicalPath",
+   "reason": "verified by targeted source grep",
+   "sample": "assert(strcmpi(char(parent.getCanonicalPath()),path) && startsWith(path,local,'IgnoreCase',true));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "parent.getParentFile",
+   "reason": "verified by targeted source grep",
+   "sample": "parent = parent.getParentFile();",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 4,
+   "name": "parent.getPath",
+   "reason": "verified by targeted source grep",
+   "sample": "path = char(parent.getPath());",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "parent.toPath",
+   "reason": "verified by targeted source grep",
+   "sample": "(contains(char(parent.getPath()),'OneDrive') && strcmpi(char(parent.toPath().toRealPath(javaArray('java.nio.fi",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "pb.directory",
+   "reason": "verified by targeted source grep",
+   "sample": "pb.directory(java.io.File(w)); pb.redirectErrorStream(true); pb.redirectOutput(java.io.File(fullfile(w,'engine",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "pb.redirectErrorStream",
+   "reason": "verified by targeted source grep",
+   "sample": "pb.directory(java.io.File(w)); pb.redirectErrorStream(true); pb.redirectOutput(java.io.File(fullfile(w,'engine",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "pb.redirectOutput",
+   "reason": "verified by targeted source grep",
+   "sample": "pb.directory(java.io.File(w)); pb.redirectErrorStream(true); pb.redirectOutput(java.io.File(fullfile(w,'engine",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "pb.start",
+   "reason": "verified by targeted source grep",
+   "sample": "clock=tic; proc=pb.start();",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "pilot.Alternative",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "e = reshape(pilot.Alternative(end,:,:)-pilot.Paths(end,:,:),3,[]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "pilot.Paths",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "e = reshape(pilot.Alternative(end,:,:)-pilot.Paths(end,:,:),3,[]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationMonteCarlo.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "pilot.Reason",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "nnz(~pilot.Valid),strjoin(unique(pilot.Reason(~pilot.Valid)),', '));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "proc.destroyForcibly",
+   "reason": "verified by targeted source grep",
+   "sample": "proc.destroyForcibly();error('Simulation:Flight:Timeout','JSBSim timeout in %s',w);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "proc.exitValue",
+   "reason": "verified by targeted source grep",
+   "sample": "assert(proc.exitValue()==0 && isfile(q.TelemetryFile),'Simulation:Flight:Engine','JSBSim failed; see %s',w);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "proc.waitFor",
+   "reason": "verified by targeted source grep",
+   "sample": "if ~proc.waitFor(120,java.util.concurrent.TimeUnit.SECONDS)",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "q.Mode",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "nav=[filter{1} ' ' char(string(q.Mode(k)))];break",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "q.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('C12 command first/return %.9g %.9g\\n',q.Time_s(change(1)),q.Time_s(change(end)+1));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RefinementTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "q.U",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "change=find(abs(q.U(:,1)-p.U(:,1))>1e-8);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Registry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 7,
+   "name": "r.Experiments",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isfield(r, 'Experiments') || isempty(r.Experiments), r.Experiments = blank(); r.Experiments([]) = []; end",
+   "sites": 7,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PhysicalEnsemble.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "r.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "base(:,:,k)=r.P(ix,:);paths(:,:,k)=s.P(ix,:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CreateExperiment.m",
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "r.Runs",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "entry=r.Runs(k); selector=entry.ScenarioSelector;",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PhysicalEnsemble.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "r.U",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(r.Time_s,s.Time_s) && max(abs(r.U(:,6)-s.U(:,6)))<1e-8,'Simulation:Ensemble:Pair','Wind mismatc",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CreateExperiment.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "recorded.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "cap=min(cap,recorded.Time_s(end));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "registry.Runs",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "source = registry.Runs(strcmp({registry.Runs.RunID},run) & strcmp({registry.Runs.Status},'REGISTERED'));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "row.RealizedWindow_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(row.RowsAffected>0 && isfinite(row.RealizedWindow_s(1)), ...",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m",
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "s.CovDiag",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "'CovDiag',s.CovDiag(1:i,:),'CovFull',[],'Status',s.Status);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m",
+    "+simulation/ReviewTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "s.CovFull",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isempty(s.CovFull),x.CovFull=s.CovFull(1:i,:);end",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentCatalog.m",
+    "+simulation/ExperimentLibrary.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "s.ID",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "r = struct('Sequence', 0, 'Name', s.Name, 'ShortID', s.ID(5:12), 'ID', s.ID, ...",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PhysicalEnsemble.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "s.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "base(:,:,k)=r.P(ix,:);paths(:,:,k)=s.P(ix,:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m",
+    "+simulation/LabScene.m",
+    "+simulation/PlotAnalysis.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "s.State",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=struct('Time_s',s.Time_s(1:i),'State',s.State(1:i,:), ...",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "s.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=struct('Time_s',s.Time_s(1:i),'State',s.State(1:i,:), ...",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PhysicalEnsemble.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "s.U",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(isequal(r.Time_s,s.Time_s) && max(abs(r.U(:,6)-s.U(:,6)))<1e-8,'Simulation:Ensemble:Pair','Wind mismatc",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "scene.Update",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "if page==1,scene.Update(row);end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "slider.Limits",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if cursor>=slider.Limits(2),freeze();state('Completed');end",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 6,
+   "name": "st.ID",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('C12 B %s final=%.6f parent=%s\\n',st.ID(5:12),scene.Comparison.Final,st.Parent(5:12));",
+   "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "st.Parent",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('C12 B %s final=%.6f parent=%s\\n',st.ID(5:12),scene.Comparison.Final,st.Parent(5:12));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "t.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 S%d n%d dt %.5g end %.5g maxTAS %.6g engine %.4g\\n',k,g.SampleCount,g.SampleTime_s,t.Time_s(end),",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 3,
+   "name": "tc.assertEqual",
+   "reason": "verified by targeted source grep",
+   "sample": "new=setdiff(after,failed);tc.assertEqual(numel(new),1);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 1,
+   "name": "tc.assertGreaterThan",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.assertGreaterThan(v.Cursor,19);u.Seek(20);u.Compute();w=u.Current();tc.assertEqual(w.Parent,v.ID,u.Status.T",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 1,
+   "name": "tc.assertTrue",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.assertTrue(a.Eligible,jsonencode(a.Validation));tc.TestData.A=a;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 13,
+   "name": "tc.press",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.press(u.Demo);drawnow;",
+   "sites": 13,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 22,
+   "name": "tc.verifyEqual",
+   "reason": "verified by targeted source grep",
+   "sample": "a=tc.TestData.A;tc.verifyTrue(a.Config.Registered);tc.verifyEqual(a.Validation.Rows,numel(a.Track.Time_s));",
+   "sites": 22,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 10,
+   "name": "tc.verifyError",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.verifyError(@()simulation.CreateExperiment('Run_000_19990101_000000'),'Simulation:Source:Unknown');",
+   "sites": 10,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 3,
+   "name": "tc.verifyGreaterThan",
+   "reason": "verified by targeted source grep",
+   "sample": "x=item{1};tc.verifyGreaterThan(x.Summary.Maximum_m,.01);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 1,
+   "name": "tc.verifyGreaterThanOrEqual",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.verifyGreaterThanOrEqual(numel(findobj(u.Axes,'Type','line')),2);tc.verifyNotEmpty(u.Tree.Children(1).Child",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 6,
+   "name": "tc.verifyLessThan",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.verifyLessThan(step,[1 .2 .01]);fprintf('B12 continuity m m/s rad %.7g %.7g %.7g\\n',step);",
+   "sites": 6,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 1,
+   "name": "tc.verifyLessThanOrEqual",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.verifyLessThanOrEqual(abs(b.Realized-20),.01000001);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 1,
+   "name": "tc.verifyNotEmpty",
+   "reason": "verified by targeted source grep",
+   "sample": "tc.verifyGreaterThanOrEqual(numel(findobj(u.Axes,'Type','line')),2);tc.verifyNotEmpty(u.Tree.Children(1).Child",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "matlab_builtin",
+   "code_sites": 3,
+   "name": "tc.verifyTrue",
+   "reason": "verified by targeted source grep",
+   "sample": "a=tc.TestData.A;tc.verifyTrue(a.Config.Registered);tc.verifyEqual(a.Validation.Rows,numel(a.Track.Time_s));",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/CreateExperiment.m",
+    "+simulation/Flight.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "tl.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[g,t,m]=simulation.Flight(struct('Selector',k,'End',min(300,tl.Time_s(end)),'Dt',tl.SampleTime_s),[]);",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/LabScene.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "track.Q",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "rot=coordinates.Quaternion2DCM(track.Q(row,:));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ForecastBranch.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "truth.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "query(abs(query-truth.Time_s(end))<1e-8)=truth.Time_s(end);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "u.Compute",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "tc.assertGreaterThan(v.Cursor,19);u.Seek(20);u.Compute();w=u.Current();tc.assertEqual(w.Parent,v.ID,u.Status.T",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m",
+    "+simulation/CoreTests.m",
+    "+simulation/IntegrationTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 18,
+   "name": "u.Current",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "assert(~isempty(u.Current()),'Demo flight must load.');",
+   "sites": 18,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m",
+    "+simulation/LabLayout.m",
+    "+simulation/LabScene.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 23,
+   "name": "u.Layers",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "assert(u.Layers(6).Value,'After trim must default on for a verified reset.');",
+   "sites": 23,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "u.Load",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "u.Source.Value=tc.TestData.A.Config.RunID;u.Load();u.Seek(19);u.Play();pause(.6);u.Pause();v=u.Current();",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "u.Outcome",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "accepted = strcmp(u.Outcome(:),'Applied') & ismember(u.Type(:),[2,3]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "u.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "err=norm(a.P(end,:)-u.P(end,:)-b.P(end,:)+v.P(end,:));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "u.Pause",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "u.Source.Value=tc.TestData.A.Config.RunID;u.Load();u.Seek(19);u.Play();pause(.6);u.Pause();v=u.Current();",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "u.Play",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "u.Source.Value=tc.TestData.A.Config.RunID;u.Load();u.Seek(19);u.Play();pause(.6);u.Pause();v=u.Current();",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 3,
+   "name": "u.SceneState",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "st=u.Current();scene=u.SceneState();",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m",
+    "+simulation/CoreTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 8,
+   "name": "u.Seek",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "u.Seek(20);drawnow;",
+   "sites": 8,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m",
+    "+simulation/IntegrationTests.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "u.Select",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "u.Select(v.ID);q=u.Current();tc.verifyEqual(q.ID,v.ID);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "u.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "t = u.Time_s(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/NavTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "u.Type",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "accepted = strcmp(u.Outcome(:),'Applied') & ismember(u.Type(:),[2,3]);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/AcceptanceTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "usr.ID",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('C12 K user experiment %s added; usability assertions still pass (%d active)\\n',usr.ID(5:12),numel(rep",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Flight.m"
+   ],
+   "category": "external",
+   "code_sites": 1,
+   "name": "util.ArrayList",
+   "reason": "verified by targeted source grep",
+   "sample": "pb=java.lang.ProcessBuilder(java.util.ArrayList(java.util.Arrays.asList(stringArray(args))));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "v.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "err=norm(a.P(end,:)-u.P(end,:)-b.P(end,:)+v.P(end,:));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "x.Altitude_m",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "a=struct('Latitude_rad',x.Latitude_rad(1),'Longitude_rad',x.Longitude_rad(1),'Altitude_m',x.Altitude_m(1));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/GetSimulationExport.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "x.Branches",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x.Branches=simulation.DiscoverExperiments();x.Branches=x.Branches(strcmp({x.Branches.Root},b.Root));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ExperimentLibrary.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "x.Created",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if isempty(code), code = [x.Type ' ' x.Created(1:min(10,end))]; end",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "x.Latitude_rad",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "a=struct('Latitude_rad',x.Latitude_rad(1),'Longitude_rad',x.Longitude_rad(1),'Altitude_m',x.Altitude_m(1));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/Track.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "x.Longitude_rad",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "a=struct('Latitude_rad',x.Latitude_rad(1),'Longitude_rad',x.Longitude_rad(1),'Altitude_m',x.Altitude_m(1));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "x.Realized",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "fprintf('B12 %s %s max %.7g final %.7g realized %.8f wall %.3f\\n',x.Type,x.ID,x.Summary.Maximum_m,x.Summary.Fi",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/CoreTests.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "z.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "z=a.Track;z.P(2,1)=10;tc.verifyError(@()simulation.CheckReplay(a.Track,z,10),'Simulation:Replay:Mismatch');",
+   "sites": 1,
+   "string_sites": 0
   }
  ],
  "schema_version": 2,
  "summary": {
   "call_kinds": {
-   "dynamic_dispatch": 4,
-   "external": 8,
-   "matlab_builtin": 3,
-   "parser_limitation": 242
+   "dynamic_dispatch": 26,
+   "external": 37,
+   "matlab_builtin": 17,
+   "parser_limitation": 516
   },
   "call_sites": {
-   "dynamic_dispatch": 6,
-   "external": 11,
-   "matlab_builtin": 8,
-   "parser_limitation": 559
+   "dynamic_dispatch": 68,
+   "external": 108,
+   "matlab_builtin": 97,
+   "parser_limitation": 1156
   },
   "dynamic_sites": {
-   "dynamic_dispatch": 1,
-   "internal_unresolved": 9,
-   "matlab_builtin": 9
+   "dynamic_dispatch": 5,
+   "internal_unresolved": 39,
+   "matlab_builtin": 17
   },
   "totals": {
-   "call_kinds": 257,
-   "call_sites": 584,
-   "dynamic_sites": 19
+   "call_kinds": 596,
+   "call_sites": 1429,
+   "dynamic_sites": 61
   }
  }
 }

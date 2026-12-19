@@ -3,7 +3,7 @@ function Result = RunFullPipeline(Options)
 %
 %   RUNFULLPIPELINE() with no arguments opens an interactive Command-Window
 %   menu that consolidates every user-facing workflow (generation,
-%   preprocessing, estimation, result viewing, run browsing).
+%   preprocessing, estimation, resilience, saved flights and the Block 12 laboratory).
 %
 %   Result = RUNFULLPIPELINE(Options) runs programmatically (batch/tests),
 %   dispatching on Options.Operation. Supported operations:
@@ -20,6 +20,9 @@ function Result = RunFullPipeline(Options)
 %                   'LoadResilienceExperiment' load a saved experiment (read-only)
 %                   'RunResilienceMonteCarlo' Block 11 multi-seed Monte Carlo
 %                   'RunResilienceExperiment' run Options.Config (Block 11)
+%                   'LaunchSimulationGUI'    open the Block 12 flight laboratory (App)
+%                   'BrowseSimulationExperiments' open its linked Library (App, Library)
+%                   'LoadSimulationExperiment' read a saved flight by immutable ID (Experiment)
 %                   'ProjectInfo'           project and storage information
 %                   'OpenExperimentArchive' list MAJOR_ARCHIVE\Resilience
 %
@@ -39,6 +42,7 @@ function Result = RunFullPipeline(Options)
 %                          plotted, never validated as OK, never fabricated.
 %       .Config            resilience.ResilienceConfig() struct  [resilience ops]
 %       .ExperimentID      saved experiment id or directory  [LoadResilienceExperiment]
+%                          immutable B12_... ID only          [LoadSimulationExperiment]
 %       .ExperimentDir     saved experiment directory         [LoadResilienceExperiment]
 %
 %   The production estimator is the approved 15-state EKF/UKF with
@@ -100,6 +104,23 @@ function Result = RunFullPipeline(Options)
                 Result = opBrowseRuns(Options);
             case 'LaunchResilienceGUI'
                 Result = opLaunchResilienceGUI(Options);
+            case 'LaunchSimulationGUI'
+                App = simulation.RunSimulationGUI();
+                Result = struct('Operation', Options.Operation, 'Status', 'Completed', 'App', App);
+            case 'BrowseSimulationExperiments'
+                App = simulation.RunSimulationGUI();
+                try
+                    Library = simulation.ExperimentLibrary(App);
+                catch ME
+                    close(App.Figure);
+                    rethrow(ME);
+                end
+                Result = struct('Operation', Options.Operation, 'Status', 'Completed', ...
+                    'App', App, 'Library', Library);
+            case 'LoadSimulationExperiment'
+                Experiment = simulation.LoadExperiment(Options.ExperimentID);
+                Result = struct('Operation', Options.Operation, 'Status', 'Completed', ...
+                    'ExperimentID', Experiment.ID, 'Experiment', Experiment);
             case 'BrowseResilienceExperiments'
                 Result = opBrowseResilienceExperiments(Options);
             case 'LoadResilienceExperiment'
@@ -184,9 +205,12 @@ function Result = runMenu(ProjectRoot)
         fprintf(' Project and Data Management\n');
         fprintf(' 12 = View project and storage information\n');
         fprintf(' 13 = Open experiment archive\n');
+        fprintf(' Interactive Flight Simulation Laboratory - Block 12\n');
+        fprintf(' 14 = Open flight laboratory (What-If and Future Prediction)\n');
+        fprintf(' 15 = Browse and load saved flights in the Experiment Library\n');
         fprintf('  0 = Exit\n');
         fprintf('------------------------------------------------------------\n');
-        choice = askInt('Select option [0-13]: ', 0, 13);
+        choice = askInt('Select option [0-15]: ', 0, 15);
 
         try
         switch choice
@@ -230,6 +254,10 @@ function Result = runMenu(ProjectRoot)
                 Result = RunFullPipeline(struct('Operation', 'ProjectInfo'));
             case 13
                 Result = RunFullPipeline(struct('Operation', 'OpenExperimentArchive'));
+            case 14
+                Result = RunFullPipeline(struct('Operation', 'LaunchSimulationGUI'));
+            case 15
+                Result = RunFullPipeline(struct('Operation', 'BrowseSimulationExperiments'));
             case 0
                 fprintf('\nExiting MAJOR launcher.\n');
                 Result = struct('Operation', 'Menu', 'Status', 'Exited');
@@ -463,6 +491,10 @@ function P = projectPaths()
     P.WorkingRunsRoot = fullfile(Root, 'production', 'WorkingRuns');
     P.RunRegistryFile = fullfile(Root, 'production', 'RunRegistry.json');
     P.ArchiveRoot = fullfile(fileparts(Root), 'MAJOR_ARCHIVE');
+    P.SimulationRoot = fullfile(Root, 'production', 'Simulation');
+    P.SimulationImports = fullfile(Root, 'imports', 'Block11');
+    P.SimulationWork = fullfile(Root, 'temp', 'Block12Work');
+    P.SimulationArchive = fullfile(P.ArchiveRoot, 'Simulation');
     P.ArchiveResilienceRoot = fullfile(P.ArchiveRoot, 'Resilience');
     P.TempWorkspaceRoot = fullfile(getenv('TEMP'), 'MAJOR_ResilienceWorkspaces');
 end
@@ -1091,6 +1123,12 @@ function Result = opProjectInfo(~)
     fprintf('  production/Preprocessed: %s\n', P.PreprocessedRoot);
     fprintf('  production/Estimation  : %s\n', P.EstimationRoot);
     fprintf('  production/Resilience  : %s\n', P.ResilienceRoot);
+    fprintf('  production/Simulation  : %s\n', P.SimulationRoot);
+    fprintf('  Block 12 imports       : %s\n', P.SimulationImports);
+    fprintf('  Scratch (on demand)    : %s\n', P.SimulationWork);
+    fprintf('  Read-only flights      : %s\n', P.SimulationArchive);
+    fprintf('  Blocks 1-12 complete. Laboratory: 14 | Saved flights: 15\n');
+    fprintf('  Research limits: native timing test T12-10 failed (117.67455 m).\n');
     fprintf('  production/FailedRuns  : %s\n', P.FailedRunsRoot);
     fprintf('  production/WorkingRuns : %s\n', P.WorkingRunsRoot);
     fprintf('  RunRegistry.json       : %s%s\n', P.RunRegistryFile, existsNote(P.RunRegistryFile));
@@ -1104,6 +1142,8 @@ function Result = opProjectInfo(~)
         'PreprocessedRoot', P.PreprocessedRoot, 'EstimationRoot', P.EstimationRoot, ...
         'ResilienceRoot', P.ResilienceRoot, 'FailedRunsRoot', P.FailedRunsRoot, ...
         'WorkingRunsRoot', P.WorkingRunsRoot, 'RunRegistryFile', P.RunRegistryFile, ...
+        'SimulationRoot', P.SimulationRoot, 'SimulationImports', P.SimulationImports, ...
+        'SimulationWork', P.SimulationWork, 'SimulationArchive', P.SimulationArchive, ...
         'TempWorkspaceRoot', P.TempWorkspaceRoot, 'ArchiveRoot', P.ArchiveRoot);
 end
 
@@ -1403,14 +1443,18 @@ end
 
 %% ---- menu status helpers --------------------------------------------
 function printProjectStatus()
-%PRINTPROJECTSTATUS Compact project status through Block 11 (menu header).
+%PRINTPROJECTSTATUS Compact project status through Block 12 (menu header).
     P = projectPaths();
     nRuns = countDirs(P.RunRoot, 'Run_*');
     nExp = countDirs(P.ResilienceRoot, 'EXP_*');
     nMC = countDirs(P.ResilienceRoot, 'MC_*');
-    fprintf(' PROJECT STATUS (through Block 11)\n');
+    fprintf(' PROJECT STATUS (through Block 12)\n');
     fprintf('   Blocks 1-8 simulation + 9 preprocessing + 10 estimation (15-state EKF/UKF): ACTIVE\n');
     fprintf('   Block 11 Navigation Resilience: ACTIVE\n');
+    fprintf('   Block 12 Interactive Flight Simulation Laboratory: COMPLETE\n');
+    fprintf('   Saved flights: %d completed | %d failed records retained\n', ...
+        numel(dir(fullfile(P.SimulationRoot, '*', 'SIM*', 'Manifest.json'))), ...
+        numel(dir(fullfile(P.SimulationRoot, '*', 'SIM*', 'Failed.json'))));
     fprintf('   Registered flights: %d | Resilience experiments: %d | Monte Carlo runs: %d\n', ...
         nRuns, nExp, nMC);
 end

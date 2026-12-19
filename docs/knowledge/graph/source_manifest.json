@@ -3407,12 +3407,1117 @@
    "sha256": "ed31b2818643946ccf513a9eeb04d9efb0186679b45a014e6eb7465ccfdb09b7"
   },
   {
-   "bytes": 72338,
+   "bytes": 10180,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "AcceptanceTests",
+    "closeAll",
+    "pressOrCall"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 186,
+   "name": "AcceptanceTests",
+   "package": "simulation",
+   "path": "+simulation/AcceptanceTests.m",
+   "sha256": "85c473316c55834884d902b1394171a7c29cca2a9d8c9199c70f497e4496d963"
+  },
+  {
+   "bytes": 438,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Channels"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 8,
+   "name": "Channels",
+   "package": "simulation",
+   "path": "+simulation/Channels.m",
+   "sha256": "66779a8fd50796d2e1886cd060b9fb4f8a855d2b324c1118319f895fc9c1e882"
+  },
+  {
+   "bytes": 962,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CheckReplay"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 14,
+   "name": "CheckReplay",
+   "package": "simulation",
+   "path": "+simulation/CheckReplay.m",
+   "sha256": "f66298ac17776848ff152683244823ba3ac154bff9ef504e8733f55e0b677a19"
+  },
+  {
+   "bytes": 1153,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CompareTrajectories"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 18,
+   "name": "CompareTrajectories",
+   "package": "simulation",
+   "path": "+simulation/CompareTrajectories.m",
+   "sha256": "e24a335d75c27e9959bc068e22a8432a6b5c329db5c2be6047872514365ba3cf"
+  },
+  {
+   "bytes": 7734,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CoreTests",
+    "failedDirs",
+    "setupOnce",
+    "testBranches",
+    "testCoordinates",
+    "testFailures",
+    "testGUI",
+    "testLauncher",
+    "testPreview",
+    "testReplay",
+    "testScenarios",
+    "testSensitivity",
+    "testSource"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 125,
+   "name": "CoreTests",
+   "package": "simulation",
+   "path": "+simulation/CoreTests.m",
+   "sha256": "31670e4875dba15d8c56e7298c487280eed57b93076106ad4d1212f3e555b592"
+  },
+  {
+   "bytes": 4644,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "CreateExperiment",
+    "baseline"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 84,
+   "name": "CreateExperiment",
+   "package": "simulation",
+   "path": "+simulation/CreateExperiment.m",
+   "sha256": "f41fbabb85439a15b4407ab97cc79c834b77370698662abcfad4e3b8ddbc02ca"
+  },
+  {
+   "bytes": 863,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Digest"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 20,
+   "name": "Digest",
+   "package": "simulation",
+   "path": "+simulation/Digest.m",
+   "sha256": "f2c3d1ea2d9dcb027cb11892307106ec06ea6f105c955cc5a6579e439ecc2c89"
+  },
+  {
+   "bytes": 2132,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DiscoverExperiments",
+    "alignAppend",
+    "collect"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 52,
+   "name": "DiscoverExperiments",
+   "package": "simulation",
+   "path": "+simulation/DiscoverExperiments.m",
+   "sha256": "eb5157cb24577a70ad43727c16023abaab8a340a27e9fa121bdca1af6c8e2208"
+  },
+  {
+   "bytes": 258,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "DisplayNavigation"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 5,
+   "name": "DisplayNavigation",
+   "package": "simulation",
+   "path": "+simulation/DisplayNavigation.m",
+   "sha256": "5ef3efe0df5660e9bc6fe4b3b2d844cd7f0dccd52697cc7672484f02f8203876"
+  },
+  {
+   "bytes": 295,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Event"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 6,
+   "name": "Event",
+   "package": "simulation",
+   "path": "+simulation/Event.m",
+   "sha256": "1eb60a8cbbab4cf4be2969d643dec9c69f91930da09654c588e59d37000222bb"
+  },
+  {
+   "bytes": 6379,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExperimentCatalog",
+    "eventText",
+    "forecastText",
+    "head",
+    "lookup",
+    "metric",
+    "w"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 115,
+   "name": "ExperimentCatalog",
+   "package": "simulation",
+   "path": "+simulation/ExperimentCatalog.m",
+   "sha256": "07179fa171de85997ca9f4c68cb5cef04d08a0c7eef44fc32a18b84eeb510ab4"
+  },
+  {
+   "bytes": 21624,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "'Tech', u.Tech, 'Controls', u, 'Refresh', @refresh, 'LoadSelected', @loadSelected,",
+     "line": 89
+    },
+    {
+     "code": "'Tech', u.Tech, 'Controls', u, 'Refresh', @refresh, 'LoadSelected', @loadSelected,",
+     "line": 89
+    }
+   ],
+   "functions": [
+    "ExperimentLibrary",
+    "apply",
+    "catalog",
+    "compatibilityOf",
+    "conventionOf",
+    "corruptionOf",
+    "details",
+    "displayName",
+    "doubleClick",
+    "estimatorText",
+    "eventText",
+    "fitTable",
+    "forecastText",
+    "kindOf",
+    "lbl",
+    "loadSelected",
+    "metricsOf",
+    "outputsOf",
+    "provenanceOf",
+    "rawOf",
+    "recent",
+    "refOf",
+    "refresh",
+    "scientificallyVerified",
+    "showRows",
+    "toggleTech",
+    "uieditFieldFix"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 422,
+   "name": "ExperimentLibrary",
+   "package": "simulation",
+   "path": "+simulation/ExperimentLibrary.m",
+   "sha256": "815915f936dd97a004fc18630aff594a603d20de64f2bf043228144cef2ac647"
+  },
+  {
+   "bytes": 1579,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ExperimentName",
+    "num",
+    "scenarioShort"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 36,
+   "name": "ExperimentName",
+   "package": "simulation",
+   "path": "+simulation/ExperimentName.m",
+   "sha256": "55cee3e242060cc346c20293fd412ac2526d4a8ec661a5a6e752851a0465b870"
+  },
+  {
+   "bytes": 723,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "FileSHA256"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 15,
+   "name": "FileSHA256",
+   "package": "simulation",
+   "path": "+simulation/FileSHA256.m",
+   "sha256": "59ee6dd8f8d588f1b68b4c61dc6549adedc093da5668c84c76c5289e2b563ad6"
+  },
+  {
+   "bytes": 1860,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Fingerprint"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 37,
+   "name": "Fingerprint",
+   "package": "simulation",
+   "path": "+simulation/Fingerprint.m",
+   "sha256": "e40629523afcd14f230cd3a84ee7176cd53f1e5634c54c889d54615e6cf8dac8"
+  },
+  {
+   "bytes": 6148,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Flight",
+    "stringArray",
+    "write"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 110,
+   "name": "Flight",
+   "package": "simulation",
+   "path": "+simulation/Flight.m",
+   "sha256": "b19e4815e92e3ef93f8a938c4b087798ef9848a9450b8e0712bf2120dfd80d89"
+  },
+  {
+   "bytes": 1373,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "FlightView",
+    "plate"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 24,
+   "name": "FlightView",
+   "package": "simulation",
+   "path": "+simulation/FlightView.m",
+   "sha256": "c30c05e7f990dbc3755d001aa99d762b55c73880fdc0099290c27c3dc99c2b5f"
+  },
+  {
+   "bytes": 2943,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ForecastBranch"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 55,
+   "name": "ForecastBranch",
+   "package": "simulation",
+   "path": "+simulation/ForecastBranch.m",
+   "sha256": "97baf73a08573d487ca70e05d69e0ccdd60428dcceb2019584a0216cc009e7cb"
+  },
+  {
+   "bytes": 945,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "GetSimulationExport"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 12,
+   "name": "GetSimulationExport",
+   "package": "simulation",
+   "path": "+simulation/GetSimulationExport.m",
+   "sha256": "bea14d1a282480a754771b8f8455549625697f4ea6d063636da11a24e5b16ed6"
+  },
+  {
+   "bytes": 6913,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ImportNavigation",
+    "handoff",
+    "localFile",
+    "verifiedImport"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 129,
+   "name": "ImportNavigation",
+   "package": "simulation",
+   "path": "+simulation/ImportNavigation.m",
+   "sha256": "85a079fb1ec52af26efb07d0cfb45d833c19b633a57e325bcee3af7d7b34fdbd"
+  },
+  {
+   "bytes": 3062,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "IntegrationTests"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 40,
+   "name": "IntegrationTests",
+   "package": "simulation",
+   "path": "+simulation/IntegrationTests.m",
+   "sha256": "3738acb0a72c3386de89cc7c5014b595cba4faf304467f73c976cee3b9c93814"
+  },
+  {
+   "bytes": 2645,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LabControls"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 53,
+   "name": "LabControls",
+   "package": "simulation",
+   "path": "+simulation/LabControls.m",
+   "sha256": "3b1b0afa18caad6717171b1b000aca734c21c36deec4777ea321267484edbab8"
+  },
+  {
+   "bytes": 12320,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LabLayout",
+    "button",
+    "drop",
+    "grid",
+    "label",
+    "number",
+    "put",
+    "row"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 146,
+   "name": "LabLayout",
+   "package": "simulation",
+   "path": "+simulation/LabLayout.m",
+   "sha256": "6e542eaf7b2f14964be2c3a7c9857dd50cb0458586a1b8903a9aba25038e73ba"
+  },
+  {
+   "bytes": 13810,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "scene=struct('Update',@update,'Planes',planes,'Scale',scale,'Map',map,'ReferenceRows',ia,'Comparison',d);",
+     "line": 193
+    }
+   ],
+   "functions": [
+    "LabScene",
+    "getLock",
+    "layer",
+    "limits",
+    "navStatus",
+    "setDots",
+    "statusLine",
+    "update"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 280,
+   "name": "LabScene",
+   "package": "simulation",
+   "path": "+simulation/LabScene.m",
+   "sha256": "85f38b253c44b2c37d63a53de39e1925d52e5339cd3511b600e1b173d19a9aaf"
+  },
+  {
+   "bytes": 1169,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LabTiming"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 28,
+   "name": "LabTiming",
+   "package": "simulation",
+   "path": "+simulation/LabTiming.m",
+   "sha256": "8c19b2dbfa0fc13bade386c24deb563817abe5d3a822ab9e4f85084c4f85468a"
+  },
+  {
+   "bytes": 1936,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LoadExperiment"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 39,
+   "name": "LoadExperiment",
+   "package": "simulation",
+   "path": "+simulation/LoadExperiment.m",
+   "sha256": "a60684c56cc84b60921027130492becf298aa8d839cfc17eebd7e337aa3e5d4c"
+  },
+  {
+   "bytes": 1726,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "LocalResponse"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 28,
+   "name": "LocalResponse",
+   "package": "simulation",
+   "path": "+simulation/LocalResponse.m",
+   "sha256": "63fed8edb36964d2e69942276a2c7db4ac7ef7b5abbfca83a0b436774526a9c8"
+  },
+  {
+   "bytes": 2877,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NavEvents"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 61,
+   "name": "NavEvents",
+   "package": "simulation",
+   "path": "+simulation/NavEvents.m",
+   "sha256": "58f9b0b8f7bbe8d218bc0704ec73d519e1e06cdb7d2cab2e8115d8d993937aa1"
+  },
+  {
+   "bytes": 2965,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NavRead"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 68,
+   "name": "NavRead",
+   "package": "simulation",
+   "path": "+simulation/NavRead.m",
+   "sha256": "0ff9936674b127316f8f1bc931d3fdc4b45451797fdd174c87e6319893e66c65"
+  },
+  {
+   "bytes": 5731,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NavTests",
+    "reject",
+    "reserve"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 108,
+   "name": "NavTests",
+   "package": "simulation",
+   "path": "+simulation/NavTests.m",
+   "sha256": "3d67013c33aba945b5abc0f9708bddb190bad62c32d3686fe36dc569a2ed77b5"
+  },
+  {
+   "bytes": 1683,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "NavWorkspace"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 31,
+   "name": "NavWorkspace",
+   "package": "simulation",
+   "path": "+simulation/NavWorkspace.m",
+   "sha256": "8df11af4c44a4a36d2b79b5bbfc871a7637e232efd28bea8d066f19abbf75779"
+  },
+  {
+   "bytes": 8183,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Navigate",
+    "preprocess",
+    "stageLayout",
+    "stageSensors"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 162,
+   "name": "Navigate",
+   "package": "simulation",
+   "path": "+simulation/Navigate.m",
+   "sha256": "5f9e745ec97d60efc0c900a3bef98e61ac232b3deab9a778b6c1ce0bd8569fd7"
+  },
+  {
+   "bytes": 2481,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PhysicalEnsemble"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 38,
+   "name": "PhysicalEnsemble",
+   "package": "simulation",
+   "path": "+simulation/PhysicalEnsemble.m",
+   "sha256": "84a46cf853e54c2b72969f71e5aba2fccac35058c33a49c7fd268bf8e2ed5451"
+  },
+  {
+   "bytes": 18365,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "if any(~cellfun(@isempty,{b.Events.Kind}))",
+     "line": 249
+    }
+   ],
+   "functions": [
+    "PlotAnalysis",
+    "degradationText",
+    "finish",
+    "maskTrack",
+    "suffix"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 311,
+   "name": "PlotAnalysis",
+   "package": "simulation",
+   "path": "+simulation/PlotAnalysis.m",
+   "sha256": "4ad7785ad1ffca7089c99ccf8c73778162c736028701cdb7fe0b69adbc218a8e"
+  },
+  {
+   "bytes": 1714,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PredMotion",
+    "arc"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 52,
+   "name": "PredMotion",
+   "package": "simulation",
+   "path": "+simulation/PredMotion.m",
+   "sha256": "eff59e8383bcba2423ae071bde9428709dad8f411f7fb77b2c7fc60a6ba70753"
+  },
+  {
+   "bytes": 3317,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "PredStatistics",
+    "associations"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 74,
+   "name": "PredStatistics",
+   "package": "simulation",
+   "path": "+simulation/PredStatistics.m",
+   "sha256": "d7c113e9d8f948cede8138a5510de7ff5af518a183c4163f53fa578054944513"
+  },
+  {
+   "bytes": 8259,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "mc = @simulation.RunSimulationMonteCarlo;",
+     "line": 88
+    }
+   ],
+   "functions": [
+    "PredTests",
+    "ensembles",
+    "schedules"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 168,
+   "name": "PredTests",
+   "package": "simulation",
+   "path": "+simulation/PredTests.m",
+   "sha256": "efbad162e93915e0d89c25da9ef0a4a3c1eef7b50f0fc24577a9708dc0c7bde2"
+  },
+  {
+   "bytes": 252,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Preview"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 5,
+   "name": "Preview",
+   "package": "simulation",
+   "path": "+simulation/Preview.m",
+   "sha256": "e6f8d8cbe03ef1aac4c0a4f57f2543a92a5f4c3a80c3f6a500af3aea128dd335"
+  },
+  {
+   "bytes": 5646,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Publish",
+    "record",
+    "sidecars"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 97,
+   "name": "Publish",
+   "package": "simulation",
+   "path": "+simulation/Publish.m",
+   "sha256": "4ea4f4559361f4661d09c5ba046bdf1411e3a840401722d4797be8a3828a9f4b"
+  },
+  {
+   "bytes": 3901,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "fprintf('C12 %s %.4g/%.4g k%d n%d max@time/end P %.8g@%.6g/%.8g V %.7g@%.6g/%.7g A %.7g@%.6g/%.7g\\n',",
+     "line": 50
+    }
+   ],
+   "functions": [
+    "RefinementTests"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 68,
+   "name": "RefinementTests",
+   "package": "simulation",
+   "path": "+simulation/RefinementTests.m",
+   "sha256": "59cbe65db1b80f9fb9c6afbacf8d2a704d2121c1a071f79064a2ace0846bf78f"
+  },
+  {
+   "bytes": 7638,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "keepRow = ~cellfun(@isempty, {r.Experiments.ID});",
+     "line": 45
+    }
+   ],
+   "functions": [
+    "Registry",
+    "acquire",
+    "applyPath",
+    "archiveList",
+    "blank",
+    "categoryOf",
+    "readStore",
+    "regFile",
+    "reserve",
+    "resolve",
+    "safeDelete",
+    "where",
+    "writeStore"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 196,
+   "name": "Registry",
+   "package": "simulation",
+   "path": "+simulation/Registry.m",
+   "sha256": "46bada0f2f684e891d3776c39409cb8b94383b97143a918f897a6c4a59bcba88"
+  },
+  {
+   "bytes": 3737,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "ReviewTests"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 61,
+   "name": "ReviewTests",
+   "package": "simulation",
+   "path": "+simulation/ReviewTests.m",
+   "sha256": "a31628a73f6a7e36bef8d8b227bfaf97791f39ca77f3e92ad5c9202ba3481d1d"
+  },
+  {
+   "bytes": 6358,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunBranch",
+    "compute"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 114,
+   "name": "RunBranch",
+   "package": "simulation",
+   "path": "+simulation/RunBranch.m",
+   "sha256": "e6bf19cc984a9c4f1e87e6dad5a1e25c404bf0263564cff0797f4528185456cb"
+  },
+  {
+   "bytes": 6262,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "RunPrediction",
+    "checkPSD",
+    "initialRoot",
+    "origin",
+    "unscented"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 150,
+   "name": "RunPrediction",
+   "package": "simulation",
+   "path": "+simulation/RunPrediction.m",
+   "sha256": "bc25e00cf7c71cdb2fd0853d4126d472f946900f4222f4f2430105cc25803712"
+  },
+  {
+   "bytes": 40130,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "u.LoadButton.ButtonPushedFcn=@(~,~)safe(@loadFlight);u.Demo.ButtonPushedFcn=@(~,~)demo();",
+     "line": 18
+    },
+    {
+     "code": "u.Ref.ValueChangedFcn=@(~,~)safe(@paint);compute.ButtonPushedFcn=@(~,~)safe(@branch);",
+     "line": 20
+    },
+    {
+     "code": "u.Ref.ValueChangedFcn=@(~,~)safe(@paint);compute.ButtonPushedFcn=@(~,~)safe(@branch);",
+     "line": 20
+    },
+    {
+     "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+     "line": 41
+    },
+    {
+     "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+     "line": 41
+    },
+    {
+     "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+     "line": 41
+    },
+    {
+     "code": "app=u;app.Load=@()safe(@loadFlight);app.Play=@play;app.Pause=@freeze;app.Seek=@scrub;",
+     "line": 41
+    },
+    {
+     "code": "app.Compute=@()safe(@branch);app.Select=@(id)safe(@()choose(id));app.Current=@current;app.SceneState=@()sceneState();",
+     "line": 42
+    },
+    {
+     "code": "app.Compute=@()safe(@branch);app.Select=@(id)safe(@()choose(id));app.Current=@current;app.SceneState=@()sceneState();",
+     "line": 42
+    },
+    {
+     "code": "fig.WindowScrollWheelFcn=@scrollWheel;",
+     "line": 68
+    },
+    {
+     "code": "fig.WindowButtonDownFcn=@dragStart;",
+     "line": 69
+    },
+    {
+     "code": "fig.WindowButtonMotionFcn=@dragMove;",
+     "line": 70
+    }
+   ],
+   "functions": [
+    "RunSimulationGUI",
+    "analyze",
+    "branch",
+    "changeSource",
+    "choose",
+    "corruptChanged",
+    "corruptionRecord",
+    "current",
+    "currentExtent",
+    "defaults",
+    "demo",
+    "details",
+    "dragEnd",
+    "dragMove",
+    "dragStart",
+    "editChanged",
+    "experimentName",
+    "fail",
+    "fitMode",
+    "fitSide",
+    "frame",
+    "freeze",
+    "group",
+    "guide",
+    "hasRoom",
+    "identityText",
+    "isOver",
+    "loadFlight",
+    "markManual",
+    "markScene",
+    "nodes",
+    "openLibrary",
+    "options",
+    "pace",
+    "paint",
+    "play",
+    "readout",
+    "redraw",
+    "refresh",
+    "release",
+    "request",
+    "resetView",
+    "resize",
+    "restart",
+    "safe",
+    "scenarioName",
+    "sceneState",
+    "scrollWheel",
+    "scrub",
+    "selectNode",
+    "shortCaption",
+    "shortName",
+    "shutdown",
+    "snap",
+    "state",
+    "step",
+    "tab",
+    "tick",
+    "timing",
+    "togglePlan",
+    "toggleSettings",
+    "trimLo",
+    "unitText",
+    "updatePending",
+    "wireInteractions",
+    "zoomChart",
+    "zoomScene"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 721,
+   "name": "RunSimulationGUI",
+   "package": "simulation",
+   "path": "+simulation/RunSimulationGUI.m",
+   "sha256": "60d133c47ecf8bb6e65132926a1685f6890f8262c958710ae183fafe50223e89"
+  },
+  {
+   "bytes": 5835,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "jobs{i} = parfeval(pool,@batch,1,I,seed,edges(i)+1:edges(i+1));",
+     "line": 107
+    }
+   ],
+   "functions": [
+    "RunSimulationMonteCarlo",
+    "batch",
+    "scheduled"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 134,
+   "name": "RunSimulationMonteCarlo",
+   "package": "simulation",
+   "path": "+simulation/RunSimulationMonteCarlo.m",
+   "sha256": "914d835dec07acac85874595a50ed75d067ff60ceb253d8ba2013a3ac1bb4630"
+  },
+  {
+   "bytes": 1745,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "name=item{1};clock=tic;fn=str2func(['simulation.' name]);",
+     "line": 21
+    }
+   ],
+   "functions": [
+    "RunSimulationTests"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 27,
+   "name": "RunSimulationTests",
+   "package": "simulation",
+   "path": "+simulation/RunSimulationTests.m",
+   "sha256": "eecf249847a744242c308b29047f84dda2a8d7c67ea4b2385e783f12963db287"
+  },
+  {
+   "bytes": 2342,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SafePath"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 48,
+   "name": "SafePath",
+   "package": "simulation",
+   "path": "+simulation/SafePath.m",
+   "sha256": "270926d87ea97a2578bee93ec23b8ba7ddf887a59f05b4232546a0f8745e2dfe"
+  },
+  {
+   "bytes": 2455,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Schedule",
+    "emit"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 43,
+   "name": "Schedule",
+   "package": "simulation",
+   "path": "+simulation/Schedule.m",
+   "sha256": "8d295d5c5cdfc3edee70692a232ea729d9242c9d2733f0f7b50e5aed684d6b86"
+  },
+  {
+   "bytes": 1215,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "SourceTests"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 19,
+   "name": "SourceTests",
+   "package": "simulation",
+   "path": "+simulation/SourceTests.m",
+   "sha256": "de321a1de7b96f40b8362136c07eb2caac47d142ee47bc30f7ce2f88a916acfd"
+  },
+  {
+   "bytes": 765,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Track"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 18,
+   "name": "Track",
+   "package": "simulation",
+   "path": "+simulation/Track.m",
+   "sha256": "d1b94bbc73b67e35c74e5bedb23507b14a95e0ee58ba35b46c82eb206892b720"
+  },
+  {
+   "bytes": 1255,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "TrimInfo"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 20,
+   "name": "TrimInfo",
+   "package": "simulation",
+   "path": "+simulation/TrimInfo.m",
+   "sha256": "7da6eb27ca174ad72de2db55c495108b055effb33ed5f95285484edb9704c412"
+  },
+  {
+   "bytes": 5307,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "UsabilityTests"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 84,
+   "name": "UsabilityTests",
+   "package": "simulation",
+   "path": "+simulation/UsabilityTests.m",
+   "sha256": "a59be41c014e1970cfd329a14117ec8b8e44cd8885dd831ed2d67bffe58923c4"
+  },
+  {
+   "bytes": 5071,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "VerifiedEquivalent"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 63,
+   "name": "VerifiedEquivalent",
+   "package": "simulation",
+   "path": "+simulation/VerifiedEquivalent.m",
+   "sha256": "e52b63a88a0ac4ab74f95f923cff277f585b040914bcbe880e530ba6d8d9a065"
+  },
+  {
+   "bytes": 4205,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "VerifyExperiment"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 78,
+   "name": "VerifyExperiment",
+   "package": "simulation",
+   "path": "+simulation/VerifyExperiment.m",
+   "sha256": "befde3fbc878d40ff0136c0871e4d63b95a8696d471f14d3521915a0a6c094e1"
+  },
+  {
+   "bytes": 261,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "Workspace"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 5,
+   "name": "Workspace",
+   "package": "simulation",
+   "path": "+simulation/Workspace.m",
+   "sha256": "cd294cb2324ef77de61fecc4b6f887d8288ea5e42fa419be550c630cf2163bf9"
+  },
+  {
+   "bytes": 75350,
    "classes": [],
    "dynamic_sites": [
     {
      "code": "DefText = strjoin(arrayfun(@num2str, Default(:)', 'UniformOutput', false), ', ');",
-     "line": 1549
+     "line": 1593
     }
    ],
    "functions": [
@@ -3486,11 +4591,11 @@
    ],
    "imports": [],
    "kind": "function",
-   "lines": 1566,
+   "lines": 1610,
    "name": "RunFullPipeline",
    "package": "",
    "path": "RunFullPipeline.m",
-   "sha256": "f41d2dce1d1c3761a91d9a27e63d32d8d2c18016b83645b5cc1de0535c4154a9"
+   "sha256": "b11b76d450c5600b1aba11c7f6165920a8e8431a662a1a3439e351ca290434f6"
   },
   {
    "bytes": 7013,
@@ -3528,7 +4633,7 @@
    "sha256": "ad61b55fa774809d53c7c17e9cd1b85527aa4e93151d56bc01a3463f32da2cfd"
   },
   {
-   "bytes": 19353,
+   "bytes": 19006,
    "classes": [],
    "dynamic_sites": [],
    "functions": [
@@ -3540,11 +4645,11 @@
    ],
    "imports": [],
    "kind": "function",
-   "lines": 501,
+   "lines": 492,
    "name": "RunMonteCarlo",
    "package": "",
    "path": "ValidationLab/RunMonteCarlo.m",
-   "sha256": "ee54b29c5e459d66f6087a024f8550ecde308d0015a007f3c64ba9dbf2a6e46c"
+   "sha256": "0d603e9e908bb35941d46a584bc44907c883d07eb20640de36f98fd0cae2efc1"
   },
   {
    "bytes": 3449,
@@ -3731,14 +4836,14 @@
  ],
  "git": {
   "branch": "main",
-  "head": "93ee26948340f7ed6222303080e4662cb1a52430"
+  "head": "e6763726126bc86d637a26129e3a1234ab71bfbe"
  },
  "schema_version": 1,
  "totals": {
   "classes": 2,
-  "dependency_edges": 480,
-  "files": 185,
-  "functions": 956,
-  "lines": 64200
+  "dependency_edges": 772,
+  "files": 241,
+  "functions": 1184,
+  "lines": 69346
  }
 }

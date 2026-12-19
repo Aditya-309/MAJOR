@@ -63,7 +63,7 @@ def view_architecture(d):
     N, E = [], []
     stages = [
         ("launcher", "RunFullPipeline.m", "implemented", ["RunFullPipeline.m"],
-         ["Operations: FullPipeline / GenerateOnly / PreprocessExisting / EstimateExisting / PreprocessAndEstimate / ViewResults / BrowseRuns"],
+         ["Operations: FullPipeline / GenerateOnly / PreprocessExisting / EstimateExisting / PreprocessAndEstimate / ViewResults / BrowseRuns / resilience / ProjectInfo / LaunchSimulationGUI / BrowseSimulationExperiments / LoadSimulationExperiment"],
          "Interactive menu or programmatic Options dispatch", "Result.Status never reports failure as success"),
         ("b6", "B6 +flightscenario", "implemented", ["+flightscenario/ScenarioConfig.m"],
          ["ScenarioSelector 1..7 -> Scenario struct, control schedule, wind, timeline"],
@@ -86,6 +86,12 @@ def view_architecture(d):
         ("b10", "B10 +estimation", "implemented", ["+estimation/RunStateReconstruction.m"],
          ["preprocessed data -> 15-state EKF/UKF + smoothing + evaluation + reports"],
          "NEES/NIS/RMSE/coverage; external acceptance evidence", "L-02..L-05"),
+        ("b11", "B11 +resilience", "implemented", ["+resilience/ResilienceGUI.m"],
+         ["Matched navigation events, modes and recovery -> read-only handoff"],
+         "Navigation resilience", "Imported runs are not restart checkpoints"),
+        ("b12", "B12 +simulation", "implemented", ["+simulation/RunSimulationGUI.m", "+simulation/GetSimulationExport.m"],
+         ["Flight alternatives, EKF/UKF, forecasts and Monte Carlo -> MAJOR.Simulation/1.0"],
+         "Menu 14: lab; 15: linked Library", "T12-10 FAIL: 117.67455 m"),
     ]
     for i, (nid, label, status, paths, io, notes, lim) in enumerate(stages):
         N.append({"id": nid, "label": label, "col": i, "row": 0, "status": status,
@@ -95,7 +101,9 @@ def view_architecture(d):
                       ("b6", "b4", "timeline"), ("b7", "b4", "truth"),
                       ("b4", "b5", "errors"), ("b5", "b8", "noise"),
                       ("b4", "b8", "ideal"), ("b6", "b8", "events"),
-                      ("b8", "b9", "raw"), ("b9", "b10", "clean")]:
+                      ("b8", "b9", "raw"), ("b9", "b10", "clean"),
+                      ("launcher", "b11", "resilience"), ("launcher", "b12", "lab"),
+                      ("b10", "b11", "estimate"), ("b11", "b12", "handoff")]:
         E.append({"from": a, "to": b, "label": lbl})
     return {"name": "System architecture", "nodes": N, "edges": E}
 
@@ -125,7 +133,7 @@ def view_blocks(d):
             E.append({"from": bid, "to": pid, "label": "implements"})
     for b in blocks:
         if b["status"] == "planned":
-            for other in (10, 9):
+            for other in (11, 12):
                 E.append({"from": f"blk{other}", "to": f"blk{b['id']}", "label": "feeds"})
     return {"name": "Block hierarchy", "nodes": N, "edges": E}
 
@@ -264,7 +272,7 @@ def view_validation(d):
               "status": "limitation",
               "meta": {"paths": ["docs/knowledge/KNOWN_LIMITATIONS.md"],
                        "io": d["curated"]["limitations"], "notes": "",
-                       "limitations": "S5 attitude-NEES unresolved (L-02)"}})
+                       "limitations": "S5 attitude-NEES (L-02); T12-10 FAIL: 117.67455 m"}})
     E.append({"from": "suites", "to": "metrics", "label": "produce"})
     E.append({"from": "metrics", "to": "evidence", "label": "reported in"})
     E.append({"from": "metrics", "to": "lims", "label": "qualified by"})
@@ -273,34 +281,17 @@ def view_validation(d):
 
 def view_roadmap(d):
     N, E = [], []
-    ready = [
-        ("outage", "Outage generation + masks", "implemented"),
-        ("dr", "IMU dead reckoning + bias RW", "implemented"),
-        ("mag", "Mag attitude aiding", "implemented"),
-        ("gate", "Gating + FDIR + recovery", "implemented"),
-        ("airspeed", "Airspeed aiding", "missing"),
-        ("wind", "Wind sensitivity quantification", "experimental"),
-        ("reacq", "Reacquisition management", "partial"),
-    ]
-    for i, (nid, label, status) in enumerate(ready):
-        N.append({"id": nid, "label": label, "col": 0, "row": i, "status": status,
-                  "meta": {"paths": ["docs/knowledge/blocks/BLOCK_11_READINESS.md"],
-                           "io": [], "notes": "Block 11 starting point",
-                           "limitations": ""}})
-    for i, (bid, title) in enumerate([(11, "GPS-denied navigation"),
-                                      (12, "What-if simulation"),
-                                      (13, "Dashboard")]):
-        N.append({"id": f"b{bid}", "label": f"Block {bid}: {title}", "col": 1,
-                  "row": i * 2, "status": "planned",
-                  "meta": {"paths": ["docs/knowledge/ROADMAP.md"], "io": [],
-                           "notes": "not implemented; no algorithm selected",
-                           "limitations": ""}})
-    for nid, _, status in ready:
-        if status != "missing":
-            E.append({"from": nid, "to": "b11", "label": "supports"})
+    for i, item in enumerate(d["curated"]["roadmap"]):
+        bid = item["block"]
+        path = f"blocks/BLOCK_{bid}.md" if bid < 13 else "BLOCK13_HANDOFF.md"
+        N.append({"id": f"b{bid}", "label": f"Block {bid}: {item['title']}", "col": i,
+                  "row": 0, "status": item["status"],
+                  "meta": {"paths": ["docs/knowledge/" + path], "io": [],
+                           "notes": "Read-only consumer contract only" if bid == 13 else "Implemented",
+                           "limitations": "T12-10 FAIL: 117.67455 m" if bid == 12 else ""}})
     E.append({"from": "b11", "to": "b12", "label": ""})
     E.append({"from": "b12", "to": "b13", "label": ""})
-    return {"name": "Future development roadmap", "nodes": N, "edges": E}
+    return {"name": "Release and consumer roadmap", "nodes": N, "edges": E}
 
 
 VIEWS = [view_architecture, view_blocks, view_dependencies, view_sensors,
@@ -435,13 +426,13 @@ function dimNode(n){
  const bf=document.getElementById('blockFilter').value;
  if(bf){
   const m=(n.meta.paths||[]).some(p=>p.includes('+')&&blockOfPath(p)===bf)||
-   (n.label||'').includes('Block '+bf);
+   (n.label||'').startsWith('Block '+bf+':');
   if(!m)return true;
  }
  return false;}
 function blockOfPath(p){const map={config:'1',coordinates:'2',dynamics:'3',sensormodels:'4',
  noisemodels:'5',flightscenario:'6',groundtruthtelemetry:'7',sensorsimulation:'8',
- preprocessing:'9',estimation:'10'};
+ preprocessing:'9',estimation:'10',resilience:'11',simulation:'12'};
  for(const k in map)if(p.includes('+'+k))return map[k];return '';}
 function dimEdge(e){if(!document.getElementById('blockFilter').value)return false;
  const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
@@ -499,11 +490,11 @@ function fit(){
 
 function setView(i){
  view=DATA.views[i];nodes=view.nodes;edges=view.edges;sel=null;traverse={up:new Set(),down:new Set()};
- panel.style.display='none';layout();fit();render();
+ panel.style.display='none';layout();fit();
  const bs=[...new Set(nodes.map(n=>blockOfPath((n.meta.paths||[])[0]||'')).filter(Boolean))];
  const sel_=document.getElementById('blockFilter');
  sel_.innerHTML='<option value="">All blocks</option>'+
-  bs.map(b=>`<option value="${b}">Block ${b}</option>`).join('');}
+  bs.map(b=>`<option value="${b}">Block ${b}</option>`).join('');render();}
 
 // pan / zoom
 let drag=null;

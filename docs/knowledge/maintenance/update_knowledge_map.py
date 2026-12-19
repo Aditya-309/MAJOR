@@ -46,6 +46,7 @@ SCHEMA_VERSION = 1
 
 EXCLUDE_DIRS = {".git", "docs", "FailedRuns", "WorkingRuns", "Runs",
                 "Preprocessed", "Estimation", "Resilience", "Workspace",
+                "Simulation", "imports", "temp",
                 "node_modules", "__pycache__"}
 GENERATED_EXTS = {".mat", ".csv", ".json", ".txt", ".log", ".png", ".fig",
                   ".mp4", ".zip", ".xlsx"}
@@ -392,6 +393,7 @@ PACKAGE_DOC_MAP = {
     "groundtruthtelemetry": ["blocks/BLOCK_07.md", "DATA_FLOW.md"],
     "sensorsimulation": ["blocks/BLOCK_08.md", "SENSOR_SYSTEM.md"],
     "preprocessing": ["blocks/BLOCK_09.md", "DATA_FLOW.md", "INTERFACES.md"],
+    "simulation": ["blocks/BLOCK_12.md", "BLOCK13_HANDOFF.md", "INTERFACES.md", "MATHEMATICS.md"],
     "estimation": ["blocks/BLOCK_10.md", "STATE_ESTIMATION.md", "MATHEMATICS.md",
                    "VALIDATION.md"],
 }

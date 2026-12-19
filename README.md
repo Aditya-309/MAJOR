@@ -8,17 +8,17 @@ MATLAB/JSBSim flight-state reconstruction: generate a Cessna 172P flight with JS
 
 Reconstruct the full aircraft state (position, velocity, attitude, inertial-sensor biases) from a noisy multi-sensor stream (GNSS, IMU, magnetometer, air data), and report statistically defensible accuracy and consistency metrics.
 
-**In scope (Blocks 1-10, complete and frozen):** ground-truth generation, ideal and realistic sensor simulation, preprocessing/alignment, and 15-state EKF/UKF estimation with smoothing, evaluation and reporting.
+**Core pipeline (Blocks 1–10):** ground-truth generation, ideal and realistic sensor simulation, preprocessing/alignment, and 15-state EKF/UKF estimation with smoothing, evaluation and reporting.
 
-**Out of scope (future):** Blocks 11 and 12 (see Future development). No AI/ML component is used anywhere in the pipeline.
+**Blocks 11–12:** navigation resilience, interactive flight simulation and short-horizon prediction. Start with the [Block 12 release record](docs/knowledge/BLOCK12_CLOSURE.md) and [user manual](docs/knowledge/BLOCK12_USER_MANUAL.md). This is research software: **T12-10 remains FAIL (117.67455 m)**. The separate synchronized-event study does not replace the native test. No AI/ML or dashboard is included.
 
 ## Environment
 
 - **MATLAB R2024b** (Sensor Fusion and Tracking Toolbox trackingEKF/trackingUKF).
-- **JSBSim 1.3.1** (C:\Users\lalit\AppData\Local\JSBSim), **Cessna 172P** (c172p) model.
+- **JSBSim 1.3.1** (%LOCALAPPDATA%\JSBSim), **Cessna 172P** (c172p) model.
 - Conventions: SI units, WGS-84, NED navigation frame, quaternion [w x y z] / ZYX Euler, double precision.
 
-## Architecture - Blocks 1-10 and execution flow
+## Core architecture and execution flow
 
 ```
 Scenario (Block 1) -> JSBSim ground truth (Blocks 2-4, 7)
@@ -40,7 +40,7 @@ EKF + UKF reconstruction, smoothing, evaluation, reporting (Block 10)
 - **Block 9** - preprocessing: timestamp alignment, normalization, outlier/quality flags.
 - **Block 10** - estimation: 15-state EKF/UKF forward filter, backward smoothing, ground-truth evaluation, structured reporting.
 
-## Ten MATLAB packages
+## MATLAB packages
 
 | Package | Responsibility |
 |---|---|
@@ -54,6 +54,8 @@ EKF + UKF reconstruction, smoothing, evaluation, reporting (Block 10)
 | `+sensorsimulation` | Realistic sensor simulation and telemetry writing |
 | `+preprocessing` | Alignment, normalization, quality/outlier flags, contracts |
 | `+estimation` | EKF/UKF, state/measurement models, consider-parameter propagation, metrics, reporting |
+| `+resilience` | Block 11 matched navigation branches, outage and recovery monitoring, Monte Carlo experiments |
+| `+simulation` | Block 12 physical and navigation alternatives, combined events, prediction, saved flights and read-only export |
 
 ## Production entry point and execution
 
@@ -62,15 +64,17 @@ EKF + UKF reconstruction, smoothing, evaluation, reporting (Block 10)
 - **Interactive:** `RunFullPipeline` (no arguments) opens a Command-Window menu:
   1 generate + full pipeline · 2 generate flight + sensors only · 3 preprocess an
   existing run · 4 EKF+UKF on existing preprocessed data · 5 preprocess + estimate an
-  existing run · 6 view existing results and plots · 7 browse registered runs · 0 exit.
+  existing run · 6 view existing results and plots · 7 browse registered runs · 8–11 resilience GUI, browsing, loading and Monte Carlo ·
+  12 project information · 13 resilience archive · 14 flight lab · 15 lab with Library · 0 exit.
   Select runs by number (no manual RunID typing); the menu returns after each operation.
 
 - **Programmatic (batch/tests):** `RunFullPipeline(Options)` dispatches on
   `Options.Operation` (`FullPipeline` default, `GenerateOnly`, `PreprocessExisting`,
   `EstimateExisting`, `PreprocessAndEstimate`, `ViewResults`, `BrowseRuns`), plus
   `ScenarioSelector`, `NoiseSeed`, `Corruption`, `ExperimentLabel`, `SkipEstimation`,
-  `RunID`, `PreprocessID`, `EstimationID`. Explicit calls stay non-interactive and are
-  suitable for Block 11/12 integration.
+  `RunID`, `PreprocessID`, `EstimationID`. Explicit batch operations do not prompt; GUI operations open windows.
+  `LaunchSimulationGUI` returns `App`; `BrowseSimulationExperiments` returns `App` and its linked `Library`.
+  `LoadSimulationExperiment` takes `ExperimentID` (immutable `B12_…`), verifies ancestry and returns `Experiment` without recomputation. See [all contracts](docs/knowledge/INTERFACES.md).
 
 ```matlab
 cd('<project-root>'); addpath(pwd); addpath(fullfile(pwd,'production'));
@@ -81,8 +85,13 @@ R = RunFullPipeline(struct('Operation','EstimateExisting', ...  % EKF+UKF only
 ```
 
 The production estimator is the approved 15-state EKF/UKF only; unsupported augmented
-models are rejected clearly. `ekfukfrunss.txt` and `production/testrunscripts.txt` are
-preserved historical scripts (byte-identical).
+models are rejected clearly.
+
+### Interactive Flight Simulation Laboratory
+
+Choose a registered flight or new scenario. Set span, noise seed and sensor severities in Settings; 0% means no additional Block 8 corruption, not necessarily noise-free. Load, play and pause after initialization. Physical What-If changes a command or wind; Navigation What-If changes measurements and reconstructs the flight with EKF, UKF or both. Combined applies both. Future Prediction propagates a forward estimate and covariance; compare against paired Monte Carlo results, not a safety guarantee.
+
+Open the Library to search, filter and sort. Confirm the loaded `SIMnnn` summary, not just the pending selection. Details gives the ID, hashes and ancestry. Each computed branch has a parent, root and immutable ID; failed numbers are never reassigned. For read-only consumption use `simulation.GetSimulationExport(id)` ([schema](docs/knowledge/BLOCK13_HANDOFF.md)).
 
 ## Supported flight scenarios
 
@@ -117,6 +126,8 @@ production/
   Runs/Run_<nnn>_<YYYYMMDD_HHMMSS>/      per-run ground truth + ideal/realistic sensors
   Preprocessed/<RunID>/<PreprocessID>/   Block 9 aligned/normalized output
   Estimation/<RunID>/<EstimationID>/     EKF/UKF results, reports, figures
+  Resilience/                            Block 11 experiments and handoffs
+  Simulation/                            experiment registry, category folders and derived indexes
   WorkingRuns/                           in-progress runs (transient)
   FailedRuns/                            failed runs (transient)
   RunRegistry.json                       active run registry (metadata)
@@ -124,17 +135,12 @@ production/
 
 ## Historical archive
 
-Historical generated outputs, integration-test evidence and superseded artifacts are preserved under: `C:\Users\lalit\OneDrive\Documents\Aditya Docs\ENGINEERING\MAJOR_ARCHIVE` (see MIGRATION_MANIFEST_PHASE*.txt and PHASE3_SOURCE_REVIEW.md).
+Keep `imports/Block11/` next to the source for verified Block 11 overlays. `temp/Block12Work/` is created on demand. Production data and local imports are not distributed via Git. The sibling `MAJOR_ARCHIVE/Simulation/` contains read-only historical results; `MAJOR_ARCHIVE/B12_Close/` contains recovery, verification and migration evidence. Do not redirect runtime reads to archived scratch folders.
 
 ## ValidationLab
 
 `ValidationLab/` (BuildValidationRun, GenerateAnalyticGroundTruth, RunMonteCarlo) provides independent-seed Monte Carlo and analytic model-level validation driving the public estimation API. Dimension-agnostic (state count comes from EstimationConfig).
 
-## Future development
+## Next interface
 
-- **Block 11** - future development (not implemented).
-- **Block 12** - future development (not implemented).
-
----
-
-*ekfukfrunss.txt is a preserved historical run script and is intentionally unchanged.*
+Block 13 is a [consumer handoff only](docs/knowledge/BLOCK13_HANDOFF.md). See the [knowledge map](docs/knowledge/INDEX.md) and [interactive mind map](docs/knowledge/visual/MAJOR_MINDMAP.html).

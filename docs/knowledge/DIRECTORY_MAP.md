@@ -1,14 +1,16 @@
-# inventory
+# Source inventory
+
+[Runtime and archive directories](BLOCK12_CLOSURE.md#storage-and-reproducibility) are distinct from this generated MATLAB source inventory.
 
 <!-- BEGIN GENERATED: inventory -->
-### `(root)` (16 files, 6191 lines)
+### `(root)` (16 files, 6226 lines)
 
 | File | Kind | Lines | Functions / classes |
 |---|---|---|---|
-| `RunFullPipeline.m` | function | 1566 | `RunFullPipeline`, `askEstimatorSelection`, `askGenerationConfig`, `askInt`, `askPercent`, `askResilienceMCConfig`, `askSeedList`, `askString` (+59 more) |
+| `RunFullPipeline.m` | function | 1610 | `RunFullPipeline`, `askEstimatorSelection`, `askGenerationConfig`, `askInt`, `askPercent`, `askResilienceMCConfig`, `askSeedList`, `askString` (+59 more) |
 | `ValidationLab/BuildValidationRun.m` | function | 190 | `BuildValidationRun`, `addField`, `addGeodeticNoise`, `checkPair`, `findAirNoise`, `writeJson` |
 | `ValidationLab/GenerateAnalyticGroundTruth.m` | function | 169 | `GenerateAnalyticGroundTruth` |
-| `ValidationLab/RunMonteCarlo.m` | function | 501 | `RunMonteCarlo`, `meanOrNaN`, `numOrNaN`, `ternary`, `trialLevelCI` |
+| `ValidationLab/RunMonteCarlo.m` | function | 492 | `RunMonteCarlo`, `meanOrNaN`, `numOrNaN`, `ternary`, `trialLevelCI` |
 | `production/ApplyScenarioSensorEvents.m` | function | 87 | `ApplyScenarioSensorEvents` |
 | `production/BuildGenerationConfig.m` | function | 166 | `BuildGenerationConfig`, `revisionHashes`, `sha256File` |
 | `production/CreateProductionRun.m` | function | 223 | `CreateProductionRun` |
@@ -245,4 +247,65 @@
 | `+sensorsimulation/SimulateMagnetometer.m` | function | 185 | `SimulateMagnetometer` |
 | `+sensorsimulation/ValidateSensorSimulationInput.m` | function | 382 | `ValidateAvailability`, `ValidateMatrix3`, `ValidateRequiredFields`, `ValidateSensorSimulationInput`, `ValidateTimeAndMetadata`, `ValidateVector` |
 | `+sensorsimulation/WriteSensorTelemetry.m` | function | 188 | `WriteSensorTelemetry` |
+
+### `simulation` (56 files, 5111 lines)
+
+| File | Kind | Lines | Functions / classes |
+|---|---|---|---|
+| `+simulation/AcceptanceTests.m` | function | 186 | `AcceptanceTests`, `closeAll`, `pressOrCall` |
+| `+simulation/Channels.m` | function | 8 | `Channels` |
+| `+simulation/CheckReplay.m` | function | 14 | `CheckReplay` |
+| `+simulation/CompareTrajectories.m` | function | 18 | `CompareTrajectories` |
+| `+simulation/CoreTests.m` | function | 125 | `CoreTests`, `failedDirs`, `setupOnce`, `testBranches`, `testCoordinates`, `testFailures`, `testGUI`, `testLauncher` (+5 more) |
+| `+simulation/CreateExperiment.m` | function | 84 | `CreateExperiment`, `baseline` |
+| `+simulation/Digest.m` | function | 20 | `Digest` |
+| `+simulation/DiscoverExperiments.m` | function | 52 | `DiscoverExperiments`, `alignAppend`, `collect` |
+| `+simulation/DisplayNavigation.m` | function | 5 | `DisplayNavigation` |
+| `+simulation/Event.m` | function | 6 | `Event` |
+| `+simulation/ExperimentCatalog.m` | function | 115 | `ExperimentCatalog`, `eventText`, `forecastText`, `head`, `lookup`, `metric`, `w` |
+| `+simulation/ExperimentLibrary.m` | function | 422 | `ExperimentLibrary`, `apply`, `catalog`, `compatibilityOf`, `conventionOf`, `corruptionOf`, `details`, `displayName` (+19 more) |
+| `+simulation/ExperimentName.m` | function | 36 | `ExperimentName`, `num`, `scenarioShort` |
+| `+simulation/FileSHA256.m` | function | 15 | `FileSHA256` |
+| `+simulation/Fingerprint.m` | function | 37 | `Fingerprint` |
+| `+simulation/Flight.m` | function | 110 | `Flight`, `stringArray`, `write` |
+| `+simulation/FlightView.m` | function | 24 | `FlightView`, `plate` |
+| `+simulation/ForecastBranch.m` | function | 55 | `ForecastBranch` |
+| `+simulation/GetSimulationExport.m` | function | 12 | `GetSimulationExport` |
+| `+simulation/ImportNavigation.m` | function | 129 | `ImportNavigation`, `handoff`, `localFile`, `verifiedImport` |
+| `+simulation/IntegrationTests.m` | function | 40 | `IntegrationTests` |
+| `+simulation/LabControls.m` | function | 53 | `LabControls` |
+| `+simulation/LabLayout.m` | function | 146 | `LabLayout`, `button`, `drop`, `grid`, `label`, `number`, `put`, `row` |
+| `+simulation/LabScene.m` | function | 280 | `LabScene`, `getLock`, `layer`, `limits`, `navStatus`, `setDots`, `statusLine`, `update` |
+| `+simulation/LabTiming.m` | function | 28 | `LabTiming` |
+| `+simulation/LoadExperiment.m` | function | 39 | `LoadExperiment` |
+| `+simulation/LocalResponse.m` | function | 28 | `LocalResponse` |
+| `+simulation/NavEvents.m` | function | 61 | `NavEvents` |
+| `+simulation/NavRead.m` | function | 68 | `NavRead` |
+| `+simulation/NavTests.m` | function | 108 | `NavTests`, `reject`, `reserve` |
+| `+simulation/NavWorkspace.m` | function | 31 | `NavWorkspace` |
+| `+simulation/Navigate.m` | function | 162 | `Navigate`, `preprocess`, `stageLayout`, `stageSensors` |
+| `+simulation/PhysicalEnsemble.m` | function | 38 | `PhysicalEnsemble` |
+| `+simulation/PlotAnalysis.m` | function | 311 | `PlotAnalysis`, `degradationText`, `finish`, `maskTrack`, `suffix` |
+| `+simulation/PredMotion.m` | function | 52 | `PredMotion`, `arc` |
+| `+simulation/PredStatistics.m` | function | 74 | `PredStatistics`, `associations` |
+| `+simulation/PredTests.m` | function | 168 | `PredTests`, `ensembles`, `schedules` |
+| `+simulation/Preview.m` | function | 5 | `Preview` |
+| `+simulation/Publish.m` | function | 97 | `Publish`, `record`, `sidecars` |
+| `+simulation/RefinementTests.m` | function | 68 | `RefinementTests` |
+| `+simulation/Registry.m` | function | 196 | `Registry`, `acquire`, `applyPath`, `archiveList`, `blank`, `categoryOf`, `readStore`, `regFile` (+5 more) |
+| `+simulation/ReviewTests.m` | function | 61 | `ReviewTests` |
+| `+simulation/RunBranch.m` | function | 114 | `RunBranch`, `compute` |
+| `+simulation/RunPrediction.m` | function | 150 | `RunPrediction`, `checkPSD`, `initialRoot`, `origin`, `unscented` |
+| `+simulation/RunSimulationGUI.m` | function | 721 | `RunSimulationGUI`, `analyze`, `branch`, `changeSource`, `choose`, `corruptChanged`, `corruptionRecord`, `current` (+59 more) |
+| `+simulation/RunSimulationMonteCarlo.m` | function | 134 | `RunSimulationMonteCarlo`, `batch`, `scheduled` |
+| `+simulation/RunSimulationTests.m` | function | 27 | `RunSimulationTests` |
+| `+simulation/SafePath.m` | function | 48 | `SafePath` |
+| `+simulation/Schedule.m` | function | 43 | `Schedule`, `emit` |
+| `+simulation/SourceTests.m` | function | 19 | `SourceTests` |
+| `+simulation/Track.m` | function | 18 | `Track` |
+| `+simulation/TrimInfo.m` | function | 20 | `TrimInfo` |
+| `+simulation/UsabilityTests.m` | function | 84 | `UsabilityTests` |
+| `+simulation/VerifiedEquivalent.m` | function | 63 | `VerifiedEquivalent` |
+| `+simulation/VerifyExperiment.m` | function | 78 | `VerifyExperiment` |
+| `+simulation/Workspace.m` | function | 5 | `Workspace` |
 <!-- END GENERATED: inventory -->

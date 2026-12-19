@@ -23,7 +23,7 @@ python docs\knowledge\maintenance\validate_knowledge_map.py         :: schema/li
 - Dependency relationships (call / class-inherit / package-import edges, statically resolved).
 - Documentation freshness: changed source files map to the curated documents that describe them (impact report).
 
-Excluded from change detection and the graph: `.git`, `docs/knowledge/` outputs, generated runtime artifacts (`production/Runs|Preprocessed|Estimation|WorkingRuns|FailedRuns`, `+groundtruthtelemetry/Runs`), MAT/CSV/log/binary data, and the synthetic test fixtures under `production/Preprocessed/TestArtifacts/` (see KNOWN_LIMITATIONS L-12).
+Excluded from change detection and the graph: `.git`, `docs/knowledge/` outputs, generated runtime artifacts (`production/Runs|Preprocessed|Estimation|Resilience|Simulation|WorkingRuns|FailedRuns`, `imports`, `temp`, `+groundtruthtelemetry/Runs`), MAT/CSV/log/binary data, and the synthetic test fixtures under `production/Preprocessed/TestArtifacts/` (see KNOWN_LIMITATIONS L-12).
 
 ## Generated vs curated content
 

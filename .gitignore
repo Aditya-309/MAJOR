@@ -19,6 +19,11 @@ production/Resilience/
 /Block11_Final_Evidence.zip
 /docs.zip
 
+# Block 12: local verified inputs, immutable experiment store and scratch
+/imports/Block11/
+/production/Simulation/
+/temp/Block12Work/
+
 # Evidence, logs and packages (historical evidence preserved on disk)
 MAJOR_IntegrationTests/Evidence/
 MAJOR_IntegrationTests/*.zip

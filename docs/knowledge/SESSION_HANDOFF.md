@@ -1,4 +1,48 @@
 # SESSION_HANDOFF
+
+## Block 12 release — administrative closure
+
+User testing, GUI acceptance and independent numerical review were confirmed by the owner. [Closure record](BLOCK12_CLOSURE.md) supersedes the older gates below. Preserve **T12-10 FAIL (117.67455 m)**. Menu 14 launches the laboratory; 15 opens its linked Library. SIM001–039 include three failed records. No new experiment or dashboard was authorized. Freeze authority: verified release receipt and `baseline12.json` in `MAJOR_ARCHIVE/B12_Close`; prior baseline retained. The [consumer handoff](BLOCK13_HANDOFF.md) is read-only.
+
+## Historical notices (not current instructions)
+
+## 2026-12-16 — Comprehensive source audit + final usability correction (NOT APPROVED)
+
+Directive-driven audit cycle: every named defect confirmed in source and corrected —
+Library rebuild (single layout, orange load button, readable headers, real `app.Select`
+wiring with immutable-ID confirmation and failure rollback), archive playback-only loading
+with read-only enforcement, self-comparison honesty, shared After-trim policy in Analysis,
+verified-discontinuity-only line splits (unconditional 5 m rule removed), scientific vs
+application fingerprint separation (proven stable across a mid-computation GUI edit),
+registry atomicity/concurrency/crash recovery, non-fatal sidecars, playback-fallback span,
+store-override confinement, and Forecast validity-flag propagation. Mandatory end-to-end
+acceptance **A–K all PASS** with native `matlab.uitest` gestures (`accept_6075bf8a-…`):
+B 3.898627 m via GUI, C 0.8190686/4.671748 vs independent computation, D truth max 0,
+E MC 100/100 + validity metadata, K user experiment tolerated (38 active). Legacy
+experiments = integrity-verified, playback-only for new computation (plain-language
+refusal). Exact-7 assumption removed from acceptance. First-time user manual:
+[BLOCK12_USER_MANUAL.md](BLOCK12_USER_MANUAL.md); full record:
+[BLOCK12_USABILITY.md](BLOCK12_USABILITY.md) §10.
+- T12-10 remains FAIL (117.67455 m) and untouched. Deferred (honest omissions): autopilot
+  interventions, aircraft/configuration changes. Guard baseline intact; sole discrepancy
+  remains the user-uploaded `production/Simulation.zip`. **Not approved — awaiting
+  independent review.** No Git operations, no Block 13, no freeze.
+
+## Block 12 correction cycle — awaiting independent review
+
+Usability/storage extension (2026-12-15, also **not approved**): clean active library `production/Simulation/0N_Category/SIMnnn_*` (7 release-demonstration references reproducing 3.898627 / 0.8190686 / 4.671748 / 0 m physical separation / 0.809502 m values); 118 historical experiments archived read-only at `MAJOR_ARCHIVE/Simulation/Block12_PreRelease_20261215T172220Z` (+ retained `_RetiredActive` original); manifest `SHA256` is a documented content digest, raw-file SHA-256 now recorded separately; After-trim defaults to the verified 2 s boundary; equal-scale plan view and Detailed comparison views; Experiment Library and Index catalog. Evidence: [BLOCK12_USABILITY.md](BLOCK12_USABILITY.md) and `%LOCALAPPDATA%/B12_e8b8d04177/final_usability`.
+
+- Read [current evidence](BLOCK12_CORRECTIONS.md) and [checkpoint](BLOCK12_CHECKPOINT.md). **Status: NOT APPROVED — awaiting independent review.** Native T12-10 remains FAIL (117.67455 m at 2 s); synchronized 10/5/2.5 ms controlled comparisons pass the original magnitude thresholds. Focused suite C12-01..C12-20: 20 PASS on the completed source (`UIcurrent.txt`, `originalCurrent.txt`, `meshFinal.txt`); original matrix 24 PASS / 1 FAIL / 0 BLOCKED / 1 NOT APPLICABLE. Review the native/controlled difference before any decision on acceptance.
+- `simulation.RunSimulationGUI()` → Use demo → Load. Native slider and numeric-field callbacks snap to actual samples. GUI **requests** use a verified nominal tick (≤1e−8 s residual), avoiding a one-tick forecast/control discrepancy at 8/7.5 s. Data and causal comparator unchanged. New model geometry, camera modes, tree and analysis are local to Block 12. Follow translates a fixed-axis 3D group around the selected aircraft (visible reference at reference − selected); stored coordinates and exports are unchanged.
+- Original recovery and evidence remain unchanged. The correction runner and before snapshot are under `%LOCALAPPDATA%/B12_e8b8d04177/corr_312d4e6e`; MATLAB scratch under the same B12 root's `nav/corr_312d4e6e`. The closing `guard.py final`, `snapshot.py diff` and `check_packet.py close` outputs live there (`after-*.json`, `changes-*.diff`, `closure-*.json`, `report-*.md`). Recheck `guard.py final` from MAJOR before any staging or other changes. No Git synchronization, freeze or dashboard work authorized.
+
+## Block 12 candidate - 2026-12-15 (not approved)
+
+- [Block 12](blocks/BLOCK_12.md) and [Block 13 consumer contract](BLOCK13_HANDOFF.md). Standalone `simulation.RunSimulationGUI()` or RunFullPipeline option 14. Existing menu cases retained. No dashboard work. Blocks 1-11 remain frozen.
+- Safety and test evidence: `C:/Users/lalit/AppData/Local/B12_e8b8d04177/`. From MAJOR run `python C:/Users/lalit/AppData/Local/B12_e8b8d04177/guard.py final` before staging, committing or further engineering. Do not overwrite the baseline. New experiment folders `production/Simulation` are not source. Do not stage outputs. No cleanup authorized.
+- Actual final trials `acceptRoot2.txt` and `acceptNeutral.txt`: both native MATLAB suites 9 passed, 1 failed, 0 incomplete. T12-10 remains red: 117.675 m at native trim across step sizes vs <1 m; matched event control 0.3085 m. Do not suppress the original test. Same-grid replay exact on the registered 300 s case. Previews restricted to validated cruise aileron. Offscreen callbacks tested; visible UI acceptance pending. Navigation, prediction and integrated tests ran separately in the same suites. Check [acceptance](BLOCK12_ACCEPTANCE.md) for details and known gaps.
+- All repo changes uncommitted. Pre-existing unrelated modifications/deletions: `ValidationLab/RunMonteCarlo.m`, `ekfukfrunss.txt`, `production/testrunscripts.txt`. No remote operations.
+
 *(Future sessions: update this file at meaningful milestones only — decision, evidence path, next step. No raw conversation history.)*
 ## 2026-12-14 (early) — Final Completion Authorization round (TASK 1 F03 done, TASK 2 GUI done, TASK 3 in progress)
 
