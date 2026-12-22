@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT — startup document (read this first)
 
-**Blocks 1–12 complete.** See the [release and freeze record](BLOCK12_CLOSURE.md) and [Block 13 read-only handoff](BLOCK13_HANDOFF.md). The owner confirmed acceptance; **T12-10 FAIL — 117.67455 m** is retained. No dashboard implementation.
+**Blocks 1–12 frozen; Block 13 accepted by the owner.** Start [VYOMAYAN](BLOCK13_MANUAL.md) from MAJOR. See [closure evidence](BLOCK13_EVIDENCE.md) and the [Block 12 record](BLOCK12_CLOSURE.md). The administrative freeze is bound to `../MAJOR_ARCHIVE/B13_Close/closure.json`, not to a GUI test count. **T12-10 FAIL — 117.67455 m** is retained.
 
 **Project:** Adaptive Flight State Reconstruction and Trajectory Estimation (MATLAB R2024b + JSBSim 1.3.1, Cessna 172P `c172p`). Generate a flight with realistic multi-sensor corruption, preprocess measurements, reconstruct the aircraft state with a 15-state EKF/UKF, and report statistical accuracy/consistency. No AI/ML anywhere.
 
@@ -12,7 +12,9 @@ The core pipeline uses ten MATLAB packages: scenario (`+flightscenario`, Block 6
 
 `+resilience` (11) evaluates navigation faults and recovery. `+simulation` (12) branches physical and navigation histories, reconstructs EKF/UKF tracks and propagates short-horizon estimates with analytical and empirical uncertainty. Active records are in `production/Simulation`; verified handoff inputs remain in `imports/Block11`. Workspace strings in saved results are historical only.
 
-## Primary launcher
+## Launchers
+
+**Recommended:** `VYOMAYAN.m` and `+vyom/+ui/`. The owner moved `temp/` and `tests13/` directly into the sibling `MAJOR_ARCHIVE/`. Neither is a runtime dependency. Do not restore old work files or add archived development trees to the MATLAB path.
 
 `RunFullPipeline.m` — interactive menu (no args) or programmatic `RunFullPipeline(Options)` dispatching `Operation` = `FullPipeline` (default) / `GenerateOnly` / `PreprocessExisting` / `EstimateExisting` / `PreprocessAndEstimate` / `ViewResults` / `BrowseRuns`. Setup: `cd('<root>'); addpath(pwd); addpath(fullfile(pwd,'production'))`. Menus 8–11 manage resilience, 12–13 show project and archive information, 14 opens the flight lab and 15 its linked Library. GUI calls open windows. See [interfaces](INTERFACES.md) for ID-based loading.
 
@@ -29,7 +31,7 @@ SI units; WGS-84; local **NED** navigation frame anchored at the run origin (fla
 - Protect all twelve packages, runtime imports and existing registries. Require explicit authorization for any change.
 - `production/Runs/`, `production/Preprocessed/`, `production/Estimation/`, `RunRegistry.json` are protected outputs.
 - Historical archives (never regenerate, never edit): `MAJOR_ARCHIVE` sibling directory.
-- Git: local commits only; no remote operations. Block 13 is a contract only; hidden-state/parameter estimation stays **out of scope**.
+- Git: local commits only; no remote operations. Block 13 adds presentation and managed calls only; hidden-state/parameter estimation stays **out of scope**.
 
 ## Current phase and key limitations
 

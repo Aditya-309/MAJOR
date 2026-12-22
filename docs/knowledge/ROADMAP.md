@@ -1,6 +1,6 @@
 # ROADMAP — Blocks 11-13
 
-[Block 12](blocks/BLOCK_12.md) and Block 11 are implemented. The [release record](BLOCK12_CLOSURE.md) supersedes the milestones below. The native T12-10 failure remains; Block 13 has a [read-only handoff](BLOCK13_HANDOFF.md), not an implementation.
+The owner accepted [Block 13](BLOCK13_EVIDENCE.md) after manual testing. Launch `VYOMAYAN.m`. The [Block 12 release record](BLOCK12_CLOSURE.md) and native T12-10 failure remain applicable. Earlier milestones below are historical.
 
 ## Historical planning notes
 
@@ -23,7 +23,7 @@ Interactive scenario/parameter exploration on top of the sanctioned programmatic
 
 ## Block 13 — Final dashboard and visualization
 
-Final reporting/visualization layer over `production/Estimation/` reports and run registry. Read-only consumer of `GetEstimationReport` / `InspectRun` / `DiscoverRuns` grammars.
+[VYOMAYAN](BLOCK13_MANUAL.md) browses saved results read-only and submits separately confirmed requests through sanctioned APIs. See [architecture](BLOCK13_ARCHITECTURE.md).
 
 ## Exclusions (permanent unless re-decided)
 

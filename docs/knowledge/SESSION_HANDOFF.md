@@ -1,5 +1,11 @@
 # SESSION_HANDOFF
 
+## Block 13 — owner-approved VYOMAYAN
+
+Manual acceptance and the correction retest are complete. Launch `VYOMAYAN.m` from MAJOR. See [closure evidence](BLOCK13_EVIDENCE.md), [measured performance](BLOCK13_CORRECTIONS.md) and the [user manual](BLOCK13_MANUAL.md). The final administrative receipt is `../MAJOR_ARCHIVE/B13_Close/closure.json`; check its commit and inventory before any future maintenance. Earlier review ZIPs and the A1–A8 workbook are historical, not installation instructions.
+
+Preserve the five-document catalogue and the owner's saved records. Development folders are at `../MAJOR_ARCHIVE/temp/` and `../MAJOR_ARCHIVE/tests13/`. Do not regenerate experiments, reinitialize guards or restore `docs.zip`. **T12-10 FAIL — 117.67455 m** and S5 attitude-NEES inconsistency remain. GitHub authorization applied to this closure only. Earlier phase instructions below are historical.
+
 ## Block 12 release — administrative closure
 
 User testing, GUI acceptance and independent numerical review were confirmed by the owner. [Closure record](BLOCK12_CLOSURE.md) supersedes the older gates below. Preserve **T12-10 FAIL (117.67455 m)**. Menu 14 launches the laboratory; 15 opens its linked Library. SIM001–039 include three failed records. No new experiment or dashboard was authorized. Freeze authority: verified release receipt and `baseline12.json` in `MAJOR_ARCHIVE/B12_Close`; prior baseline retained. The [consumer handoff](BLOCK13_HANDOFF.md) is read-only.

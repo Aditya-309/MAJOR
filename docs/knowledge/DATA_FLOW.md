@@ -1,5 +1,7 @@
 # DATA_FLOW — provenance, contracts and runtime artifacts
 
+**VYOMAYAN:** preview → explicit load → verify immutable source tuple → display. A separate draft → confirmation → serialized backend request → verification selects new IDs. An earlier successful stage survives later failure. No production result is written directly by the presentation layer. See [Block 13](BLOCK13_ARCHITECTURE.md).
+
 Block 12 reads registered truth, metadata and scenario definitions; regenerates JSBSim XML in fresh local workspaces; checks replay before branching. Separate committed IDs under `production/Simulation` feed the [read-only export](BLOCK13_HANDOFF.md). No new source registrations. `imports/Block11` supplies verified MAT/report pairs for eligible handoffs. `temp/Block12Work` is allocated on demand and never used to reopen a saved ID. See the [storage audit](BLOCK12_CLOSURE.md).
 
 ## Quantity provenance (measured / simulated / derived / corrupted / truth-only)

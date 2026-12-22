@@ -1,5 +1,7 @@
 # ARCHITECTURE
 
+The [owner-approved workstation](BLOCK13_ARCHITECTURE.md) uses `VYOMAYAN.m` and `+vyom/+ui` above the frozen APIs. Do not flatten the UI package: the Block 12 science fingerprint scans first-level package files. `RunFullPipeline.m` remains a separate command and batch entry point. Archived `tests13` and `temp` are not on the runtime path.
+
 Block 12 separates the desktop lab and Library, replay and sensor branches, prediction, and storage in `+simulation`. Block 11 supplies read-only handoffs and event analysis. Registry IDs, not display labels, connect saved branches to the [read-only consumer](BLOCK13_HANDOFF.md). No changes to frozen estimators. [Architecture and boundaries](blocks/BLOCK_12.md).
 
 Block responsibilities established from **source-level evidence** (in-source `Block N` labels), not assumed. Where source and README numbering differ, source wins and the divergence is noted (see [DECISIONS.md](DECISIONS.md)).

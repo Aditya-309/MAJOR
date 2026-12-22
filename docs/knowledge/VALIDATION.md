@@ -1,5 +1,7 @@
 # VALIDATION — evidence catalogue and status
 
+**Block 13:** [Owner acceptance, MATLAB R2024b verification and protection checks](BLOCK13_EVIDENCE.md). GUI acceptance is not a new scientific validation of Blocks 1–12.
+
 **Block 12:** [release evidence](BLOCK12_CLOSURE.md) distinguishes owner acceptance and focused administrative checks from the [original results](BLOCK12_ACCEPTANCE.md). **T12-10 FAIL (117.67455 m)** is unchanged. The synchronized-event comparison uses different switch timing. The following historical catalogue was not rerun.
 
 **Policy:** historical reported results are labelled *reported*; nothing was re-run for this knowledge map (source-level investigation only). Independently verified current behaviour = static source evidence + prior executed suites whose outputs live in the evidence locations named below.

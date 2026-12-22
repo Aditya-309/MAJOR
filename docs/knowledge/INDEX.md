@@ -4,6 +4,8 @@
 
 [Block 12 - flight laboratory](blocks/BLOCK_12.md) | [Block 13 handoff](BLOCK13_HANDOFF.md). [Release record, storage audit and retained failure](BLOCK12_CLOSURE.md).
 
+**Block 13 — owner-approved VYOMAYAN**: run `VYOMAYAN.m` · [User manual](BLOCK13_MANUAL.md) · [Architecture](BLOCK13_ARCHITECTURE.md) · [Closure and protection](BLOCK13_EVIDENCE.md) · [Corrections and timing](BLOCK13_CORRECTIONS.md) · [Owner workbook](BLOCK13_OWNER_TESTS.md) · [Recovery checkpoint](BLOCK13_CHECKPOINT.md).
+
 Engineering knowledge base for **Adaptive Flight State Reconstruction and Trajectory Estimation** (MATLAB/JSBSim, Cessna 172P). Built 2026-12-12 from source-level investigation at `main @ 93ee26948340`.
 
 **Read order for a new session:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) → [SESSION_HANDOFF.md](SESSION_HANDOFF.md) → `python docs/knowledge/maintenance/update_knowledge_map.py check` → only the detailed documents relevant to your task (table below).

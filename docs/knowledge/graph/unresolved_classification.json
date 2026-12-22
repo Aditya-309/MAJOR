@@ -421,14 +421,826 @@
    "reason": "feval/str2func"
   },
   {
+   "category": "internal_unresolved",
+   "code": "if three,tools=vyom.ui.graphTools(g,ax,api,@current,@reset);",
+   "line": 79,
+   "path": "+vyom/+ui/chart.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if three,tools=vyom.ui.graphTools(g,ax,api,@current,@reset);",
+   "line": 79,
+   "path": "+vyom/+ui/chart.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "else,tools=vyom.ui.graphTools(g,ax,api,@current,@reset,@scale);end",
+   "line": 80,
+   "path": "+vyom/+ui/chart.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "else,tools=vyom.ui.graphTools(g,ax,api,@current,@reset,@scale);end",
+   "line": 80,
+   "path": "+vyom/+ui/chart.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "else,tools=vyom.ui.graphTools(g,ax,api,@current,@reset,@scale);end",
+   "line": 80,
+   "path": "+vyom/+ui/chart.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if all(arrayfun(@(q)isa(q,'matlab.graphics.chart.primitive.Line'),h))&&numel(h)==numel(D.Series),update=@replace;end",
+   "line": 84,
+   "path": "+vyom/+ui/chart.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if new,opt.Workflow.ValueChangedFcn=@toggle;toggle();end",
+   "line": 34,
+   "path": "+vyom/+ui/configure.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button('Use Defaults','Restore visible inputs; do not run.',@reset);",
+   "line": 35,
+   "path": "+vyom/+ui/configure.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "h=button('Review request  \u2192','Validate and review before publishing.',@submit);h.Layout.Column=[1 2];h.BackgroundColor=[",
+   "line": 37,
+   "path": "+vyom/+ui/configure.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "text=strjoin(cellfun(@vyom.ui.describeFields,value,'UniformOutput',false),', ');",
+   "line": 17,
+   "path": "+vyom/+ui/describeFields.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "pick=uidropdown(parent,'Items',names,'Tag','Document','ValueChangedFcn',@show);",
+   "line": 11,
+   "path": "+vyom/+ui/documents.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "view=uihtml(parent,'Tag','Document reader','HTMLEventReceivedFcn',@follow);",
+   "line": 13,
+   "path": "+vyom/+ui/documents.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "filter.ValueChangedFcn = @redraw; metric.ValueChangedFcn = @redraw; details.ValueChangedFcn = @updateTable;",
+   "line": 63,
+   "path": "+vyom/+ui/faultResults.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "filter.ValueChangedFcn = @redraw; metric.ValueChangedFcn = @redraw; details.ValueChangedFcn = @updateTable;",
+   "line": 63,
+   "path": "+vyom/+ui/faultResults.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "filter.ValueChangedFcn = @redraw; metric.ValueChangedFcn = @redraw; details.ValueChangedFcn = @updateTable;",
+   "line": 63,
+   "path": "+vyom/+ui/faultResults.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "open = ui.button(bar,'Open trial','Select a row and inspect its saved experiment here. No trial is rerun.',@openTrial);",
+   "line": 300,
+   "path": "+vyom/+ui/faultResults.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "t.Data = rows; t.CellSelectionCallback = @chooseTrial;",
+   "line": 311,
+   "path": "+vyom/+ui/faultResults.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ui.button(sub,'Back to Monte Carlo trials','Return to the trial list for this ensemble.',@back);",
+   "line": 337,
+   "path": "+vyom/+ui/faultResults.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+   "line": 5,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+   "line": 5,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+   "line": 5,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+   "line": 5,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+   "line": 7,
+   "path": "+vyom/+ui/flightCamera.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button('Explain this graph','Read the legend, units, interpretation and limitations.',@describe);",
+   "line": 9,
+   "path": "+vyom/+ui/graphTools.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button('Export','Save this plot as PNG or vector PDF outside protected data.',@savePlot);",
+   "line": 10,
+   "path": "+vyom/+ui/graphTools.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(g,'Generate laboratory flight','Open scenario, noise, corruption and label inputs.',@fresh);",
+   "line": 11,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "h=button(g,'Review registered replay','Create or reuse a baseline for the active run or imported navigation source.',@re",
+   "line": 21,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(top,'Lineage','Read exact ancestry, timing, validation and pending limitations.',@history);",
+   "line": 56,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "duration=span.Value;api.run('Registered replay',sprintf('%s\\nOverlay: %s %s\\nRequested span %.6g s',S.Run,source,br,dura",
+   "line": 72,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(side,'Fit / reset camera','Reset manual rotation and framing.',@reset);",
+   "line": 157,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(fitBar,'Fit all','Frame all enabled paths in Full flight mode.',@fitAll);",
+   "line": 159,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "focusEvent=button(fitBar,'Fit event','Follow the aircraft at the realized event time nearest the cursor.',@fitEvent);",
+   "line": 160,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(side,'Explain this graph','Explain offsets, profile, plan, layers and trim.',@describe);",
+   "line": 165,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(bar,'Play','Start from cursor or rewind at end.',@play);button(bar,'Pause','Stop the clock at the last shown samp",
+   "line": 172,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(bar,'Play','Start from cursor or rewind at end.',@play);button(bar,'Pause','Stop the clock at the last shown samp",
+   "line": 172,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(bar,'Resume','Continue from the recorded cursor.',@play);button(bar,'Restart','Rewind to the first sample and pla",
+   "line": 173,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "button(bar,'Resume','Continue from the recorded cursor.',@play);button(bar,'Restart','Rewind to the first sample and pla",
+   "line": 173,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "d=simulation.CompareTrajectories(a.Track,b.Track);ctl=vyom.ui.flightCamera(u.Axes,@symbol);",
+   "line": 176,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "setappdata(parent,'Suspend',@suspend);setappdata(parent,'Resume',@resumeView);cleanup=@stopScene;",
+   "line": 187,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "setappdata(parent,'Suspend',@suspend);setappdata(parent,'Resume',@resumeView);cleanup=@stopScene;",
+   "line": 187,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "setappdata(parent,'Suspend',@suspend);setappdata(parent,'Resume',@resumeView);cleanup=@stopScene;",
+   "line": 187,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "if isempty(clock)||~isvalid(clock),clock=timer('Name','VYOMAYAN playback','ExecutionMode','fixedSpacing','Period',.11,'T",
+   "line": 330,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "submit=button(side,'Review branch','Validate request using the frozen schedule and timing rules.',@compute);",
+   "line": 372,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "previewButton=button(fields,'Review local aileron preview','Clean S1 root, 0.01 s grid through 25 s. Uses only Preview \u0394",
+   "line": 376,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "setappdata(parent,'Resume',@resumeDraft);",
+   "line": 383,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "api.run('Local response preview',sprintf('Root %s\\nAileron \u0394 %+.7g normalized, 20\u201325 s. Other draft fields are not used.",
+   "line": 395,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api.run(u.Mode.Value,strjoin(review,newline),@publish);",
+   "line": 469,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "tools=vyom.ui.graphTools(p,ax,api,@currentExplanation,@paint,@scaleChart);caption=memo(p,{'Select a comparison.'});",
+   "line": 490,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "tools=vyom.ui.graphTools(p,ax,api,@currentExplanation,@paint,@scaleChart);caption=memo(p,{'Select a comparison.'});",
+   "line": 490,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "tools=vyom.ui.graphTools(p,ax,api,@currentExplanation,@paint,@scaleChart);caption=memo(p,{'Select a comparison.'});",
+   "line": 490,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "layers.ValueChangedFcn=@(~,~)toggleMC();setappdata(parent,'Resume',@point);",
+   "line": 492,
+   "path": "+vyom/+ui/lab.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Tag','LibrarySearch','ValueChangedFcn',@redraw);",
+   "line": 18,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "reset = uibutton(bar,'Text','Reset',style{:},'ButtonPushedFcn',@clearFilters,'Tag','LibraryReset');",
+   "line": 36,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Tag','LibraryDetails','ValueChangedFcn',@preview);",
+   "line": 46,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'BackgroundColor',accent,'FontColor',bg,'Enable','off','ButtonPushedFcn',@loadSelected,'Tag','LibraryLoad');",
+   "line": 53,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "canLoad = arrayfun(@loadable,rows);",
+   "line": 56,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "labels = arrayfun(@rowName,rows,'UniformOutput',false);",
+   "line": 57,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "h = uidropdown(bar,'Items',names,style{:},'Tag',tag,'ValueChangedFcn',@redraw);",
+   "line": 74,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'Value',0,'Tag','LibraryRecords','ValueChangedFcn',@preview);",
+   "line": 141,
+   "path": "+vyom/+ui/library.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+   "line": 4,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+   "line": 4,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+   "line": 4,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+   "line": 4,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+   "line": 5,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+   "line": 5,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+   "line": 5,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+   "line": 5,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "ui.button(head,'Add','Append a new window. Type its start and end in flight seconds.',@append);",
+   "line": 66,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "remove = ui.button(head,'Remove','Delete the selected window; at least one must remain.',@drop);",
+   "line": 67,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "t.CellSelectionCallback = @choose;",
+   "line": 70,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "fault.ValueChangedFcn = @changeType;",
+   "line": 73,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "dynamic_dispatch",
+   "code": "ui.button(right,'Use Defaults','Restore source, seed, nominal corruption and both filters. Preserve the fault windows.',",
+   "line": 156,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "feval/str2func"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if ~isempty(controls{k}), controls{k}.ValueChangedFcn = @commit; end",
+   "line": 167,
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "store.titles = cellfun(@formatName,store.ids,{rows.Name},'UniformOutput',false);",
+   "line": 62,
+   "path": "+vyom/+ui/simName.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
    "category": "matlab_builtin",
    "code": "DefText = strjoin(arrayfun(@num2str, Default(:)', 'UniformOutput', false), ', ');",
    "line": 1593,
    "path": "RunFullPipeline.m",
    "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "b(header,'\u2630','Collapse or expand vertical navigation.',@collapse);",
+   "line": 31,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "mode=uidropdown(header,'Items',{'Beginner','Research'},'ValueChangedFcn',@changeMode);",
+   "line": 34,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "b(header,'Guide / F1','Browse help for every choice on this screen, including unselected options.',@guide);",
+   "line": 36,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "b(header,'Quick start','Show a guided first flight and glossary.',@quick);",
+   "line": 37,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "b(ctx,'Clear','Detach every selection without deleting any record.',@clearAll);",
+   "line": 47,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "permanent=registry;fig.WindowKeyPressFcn=@key;",
+   "line": 52,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+   "line": 53,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+   "line": 54,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+   "line": 54,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+   "line": 54,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+   "line": 54,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+   "line": 54,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+   "line": 54,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "ids=ids(~cellfun(@isempty,ids));",
+   "line": 127,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if t==1,home();elseif ~isempty(S.Sim),dispose=vyom.ui.lab(body,root,S,'Flight View',api);else,inspect(@vyom.ui.telemetry",
+   "line": 149,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if t==1,vyom.ui.configure(body,root,S,'New flight',api);else,inspect(@vyom.ui.telemetry);end",
+   "line": 151,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "case 3,inspect(@vyom.ui.sensors);",
+   "line": 152,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if t==4,inspect(@vyom.ui.reconstruction);else,vyom.ui.configure(body,root,S,sub{m}{t},api);end",
+   "line": 154,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "if strcmp(category{1},'Simulation')&&startsWith(names{1},'B12_'),names=cellfun(@vyom.ui.simName,names,'UniformOutput',fa",
+   "line": 185,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "sensor=uidropdown(row,'Items',{'All sensors','GNSS','IMU','Magnetometer','Air data'},'ValueChangedFcn',@filter);",
+   "line": 199,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "kind=uidropdown(row,'Items',{'All analyses','Measurements','Noise / corruption','Quality'},'ValueChangedFcn',@filter);",
+   "line": 201,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "pick=uidropdown(row,'Items',d.Options,'ValueChangedFcn',@draw);",
+   "line": 204,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "cut=uicheckbox(row,'Text','After trim','ValueChangedFcn',@draw,'Enable','off');",
+   "line": 206,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "b(g,'Cancel','Return without publishing.',@cancel);highlight(b(g,'Confirm & execute','Run synchronously. Do not start an",
+   "line": 302,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "internal_unresolved",
+   "code": "b(g,'Cancel','Return without publishing.',@cancel);highlight(b(g,'Confirm & execute','Run synchronously. Do not start an",
+   "line": 302,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to repo/package symbol (resolvable: listed in dependency edges)"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "if size(registry,1)>150,registry=registry(cellfun(@isvalid,registry(:,1)),:);end",
+   "line": 363,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to MATLAB built-in"
+  },
+  {
+   "category": "matlab_builtin",
+   "code": "rows=inventory();str=string(rows(:,1));mask=~cellfun(@isempty,rows(:,2));str(mask)=\"    \u21b3 \"+string(rows(mask,2));",
+   "line": 398,
+   "path": "VYOMAYAN.m",
+   "reason": "function handle to MATLAB built-in"
   }
  ],
- "git_head": "e6763726126bc86d637a26129e3a1234ab71bfbe",
+ "git_head": "68517d798bd6d025ed77df557e0a130c1dc0dd7c",
  "method": "rule-based with textual string/comment detection and verified-name anchoring (see script header)",
  "qualified_calls": [
   {
@@ -519,10 +1331,10 @@
    "callers": [
     "+resilience/RunResilienceTests.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 2,
    "name": "A.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "MaxState = max(abs(A.State(:) - B.State(:)), [], 'omitnan');",
    "sites": 2,
    "string_sites": 0
@@ -702,14 +1514,15 @@
   },
   {
    "callers": [
-    "+sensorsimulation/WriteSensorTelemetry.m"
+    "+sensorsimulation/WriteSensorTelemetry.m",
+    "+vyom/+ui/telemetry.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 1,
+   "code_sites": 2,
    "name": "AirData.Available",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "AirData.Available(:), ...",
-   "sites": 1,
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -729,27 +1542,29 @@
   {
    "callers": [
     "+sensorsimulation/WriteSensorTelemetry.m",
+    "+vyom/+ui/telemetry.m",
     "production/WriteIdealSensorTelemetry.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "AirData.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "AirData.Time_s(:), ...",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
    "callers": [
     "+sensorsimulation/WriteSensorTelemetry.m",
+    "+vyom/+ui/telemetry.m",
     "production/WriteIdealSensorTelemetry.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "AirData.TrueAirspeed_mps",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "AirData.TrueAirspeed_mps(:), ...",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -960,10 +1775,10 @@
    "callers": [
     "+resilience/RunResilienceTests.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 2,
    "name": "B.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "MaxState = max(abs(A.State(:) - B.State(:)), [], 'omitnan');",
    "sites": 2,
    "string_sites": 0
@@ -1333,6 +2148,43 @@
   },
   {
    "callers": [
+    "+vyom/+ui/chart.m",
+    "+vyom/+ui/telemetry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "D.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isfinite(D.Events(eventIndex)),continue;end",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/telemetry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "D.Labels",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[D.Events,order] = sort(D.Events); D.Labels = D.Labels(order);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "D.Series",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "r=D.Series(k);if isempty(r.X)||isempty(r.Y)||~any(isfinite(r.Y)),continue;end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+resilience/RunResilienceTests.m"
    ],
    "category": "parser_limitation",
@@ -1516,10 +2368,10 @@
    "callers": [
     "+simulation/NavTests.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 2,
    "name": "EKF.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "assert(any(pre) && isequaln(B.EKF.State(pre,:),clean.EKF.State(pre,:)) && ...",
    "sites": 2,
    "string_sites": 0
@@ -1702,10 +2554,10 @@
    "callers": [
     "+estimation/CalculateEstimationMetrics.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 10,
    "name": "Estimate.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "PosErr = Estimate.State(:, Idx.pN:Idx.pD) - Truth.PositionNED_m;",
    "sites": 10,
    "string_sites": 0
@@ -2033,14 +2885,15 @@
   },
   {
    "callers": [
-    "+resilience/RunResilienceTests.m"
+    "+resilience/RunResilienceTests.m",
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "F.CovDiag",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "SigPre = sqrt(sum(F.CovDiag(iPre, 1:3)));",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -2057,13 +2910,38 @@
   },
   {
    "callers": [
-    "+simulation/PredTests.m"
+    "+vyom/+ui/reconstruction.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 2,
+   "name": "F.State",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "y = eulerDifference(root,S,t,F.State(:,6+c),c);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/PredTests.m",
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 1,
+   "code_sites": 2,
    "name": "F.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "T.assertEqual(F.Time_s([1 end]),[1;4.05]);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/reconstruction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "F.Valid",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "t = F.Time_s(:); valid = F.Valid(:)==1;",
    "sites": 1,
    "string_sites": 0
   },
@@ -2146,10 +3024,10 @@
    "callers": [
     "+estimation/RunFilter.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 2,
    "name": "Filter.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "pitch_deg = rad2deg(Filter.State(Definition.Index.pitch));",
    "sites": 2,
    "string_sites": 0
@@ -2204,6 +3082,18 @@
   },
   {
    "callers": [
+    "+vyom/+ui/sensors.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Flags.PhysicalOutlier",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if i==5, y = v.Flags.PhysicalOutlier(:) | v.Flags.StatisticalOutlier(:); end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+preprocessing/RunPreprocessingTests.m"
    ],
    "category": "parser_limitation",
@@ -2216,14 +3106,15 @@
   },
   {
    "callers": [
-    "+preprocessing/RunPreprocessingTests.m"
+    "+preprocessing/RunPreprocessingTests.m",
+    "+vyom/+ui/sensors.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 1,
+   "code_sites": 2,
    "name": "Flags.StatisticalOutlier",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "if ~Proc.Flags.StatisticalOutlier(1)",
-   "sites": 1,
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -2269,10 +3160,10 @@
    "callers": [
     "+estimation/RunSmoothing.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 1,
    "name": "Forward.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "Smoothing.State(1, :) = Forward.State(1, :);",
    "sites": 1,
    "string_sites": 0
@@ -2307,10 +3198,10 @@
    "callers": [
     "+estimation/DetectModelMismatch.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 1,
    "name": "ForwardEKF.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "Delta = ForwardEKF.State(Ia, NavSpan) - ...",
    "sites": 1,
    "string_sites": 0
@@ -2343,10 +3234,10 @@
    "callers": [
     "+estimation/DetectModelMismatch.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 1,
    "name": "ForwardUKF.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "ForwardUKF.State(Ib, NavSpan);",
    "sites": 1,
    "string_sites": 0
@@ -2367,10 +3258,10 @@
    "callers": [
     "RunFullPipeline.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 1,
    "name": "Fwd.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "FiniteOK = RowsOK && all(isfinite(Fwd.State(:)));",
    "sites": 1,
    "string_sites": 0
@@ -3299,6 +4190,18 @@
   },
   {
    "callers": [
+    "+vyom/+ui/faultResults.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "Modes.Transitions",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "r = x.Modes.Transitions(j);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "production/BuildGenerationConfig.m"
    ],
    "category": "parser_limitation",
@@ -3583,11 +4486,11 @@
     "+resilience/GetResilienceExport.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 8,
+   "code_sites": 11,
    "name": "Position.Altitude_m",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "GT.Position.Altitude_m(:), InitInfo.Anchor);",
-   "sites": 8,
+   "sites": 11,
    "string_sites": 0
   },
   {
@@ -3749,6 +4652,20 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "B = R.BranchSummaries(k);",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/reconstruction.m",
+    "+vyom/+ui/sensors.m",
+    "+vyom/+ui/telemetry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "R.Runs",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "row = R.Runs(strcmp({R.Runs.RunID},id));",
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -4168,10 +5085,10 @@
     "+simulation/PredTests.m",
     "+simulation/RunPrediction.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 3,
    "name": "S.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "S.State(1,4) = -1;",
    "sites": 3,
    "string_sites": 0
@@ -4485,10 +5402,10 @@
    "callers": [
     "+estimation/RunSmoothing.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 3,
    "name": "Smoothing.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "Smoothing.State(1, :) = Forward.State(1, :);",
    "sites": 3,
    "string_sites": 0
@@ -4807,14 +5724,15 @@
   {
    "callers": [
     "+simulation/RunSimulationGUI.m",
-    "+simulation/Track.m"
+    "+simulation/Track.m",
+    "+vyom/+ui/telemetry.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "T.Euler",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "T=b.Track;v=T.V(row,:);angles=rad2deg(T.Euler(row,:));up=-T.P(row,3);navTxt='';",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -4876,11 +5794,11 @@
     "+simulation/Track.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 3,
+   "code_sites": 8,
    "name": "T.V",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "norm(diff(T.V(i:i+1,:))),2*acos(min(1,abs(T.Q(i,:)*T.Q(i+1,:)'))));",
-   "sites": 3,
+   "sites": 8,
    "string_sites": 0
   },
   {
@@ -4941,6 +5859,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "App.DiagnosticsControls.Text.Value(:)', 'UniformOutput', 0), ...",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "Threading.Mutex",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "mutex=System.Threading.Mutex(false,'Local\\MAJOR_VYOMAYAN_PUBLISH');",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -5102,27 +6032,29 @@
   {
    "callers": [
     "+estimation/ExportEstimationResults.m",
-    "+estimation/RunFilter.m"
+    "+estimation/RunFilter.m",
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "U.Innovation",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "fprintf(fid, ',%.12g', U.Innovation(Row, :));",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
    "callers": [
     "+estimation/ExportEstimationResults.m",
-    "+estimation/RunFilter.m"
+    "+estimation/RunFilter.m",
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "U.NIS",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "fprintf(fid, ',%.12g', U.NIS(Row));",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -5139,14 +6071,15 @@
   },
   {
    "callers": [
-    "+estimation/RunFilter.m"
+    "+estimation/RunFilter.m",
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 1,
+   "code_sites": 2,
    "name": "U.Outcome",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "OutcomeAll = U.Outcome(1:UpdateCount);",
-   "sites": 1,
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -5228,14 +6161,14 @@
    "callers": [
     "+estimation/ExportEstimationResults.m",
     "+estimation/RunFilter.m",
-    "RunFullPipeline.m"
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 3,
+   "code_sites": 4,
    "name": "U.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Filters{f}, U.Time_s(Row), U.Type(Row), ...",
-   "sites": 3,
+   "sites": 4,
    "string_sites": 0
   },
   {
@@ -5254,14 +6187,15 @@
   {
    "callers": [
     "+estimation/ExportEstimationResults.m",
-    "+estimation/RunFilter.m"
+    "+estimation/RunFilter.m",
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 2,
+   "code_sites": 3,
    "name": "U.Type",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "Filters{f}, U.Time_s(Row), U.Type(Row), ...",
-   "sites": 2,
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -5508,6 +6442,18 @@
   },
   {
    "callers": [
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "View.Layers",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "for k=1:6,u.Layers(k).Value=available(k)&&S.View.Layers(k);end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+dynamics/TrimState.m"
    ],
    "category": "parser_limitation",
@@ -5666,10 +6612,10 @@
    "callers": [
     "+simulation/PredTests.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 1,
    "name": "Z.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "Z = S; Z.State(3:end,:) = NaN; Z.CovFull(3:end,:) = Inf;",
    "sites": 1,
    "string_sites": 0
@@ -5695,6 +6641,18 @@
    "name": "a.Airspeed",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "d.Airspeed=b.Airspeed(j)-a.Airspeed(i);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/telemetry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "a.Available",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "k = find(a.Available(:)==1 & isfinite(a.TrueAirspeed_mps(:)) & a.Time_s(:)<=t(end),1,'last');",
    "sites": 1,
    "string_sites": 0
   },
@@ -5792,10 +6750,22 @@
     "+simulation/SourceTests.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 3,
+   "code_sites": 5,
    "name": "a.Time_s",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "assert(any(i) && isequal(a.Time_s(i),b.Time_s(j)),'Simulation:Replay:Time','Prefix clocks disagree.');",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/telemetry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "a.TrueAirspeed_mps",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "k = find(a.Available(:)==1 & isfinite(a.TrueAirspeed_mps(:)) & a.Time_s(:)<=t(end),1,'last');",
    "sites": 3,
    "string_sites": 0
   },
@@ -5815,6 +6785,82 @@
   },
   {
    "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "actual.toString",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "ok = strcmpi(char(actual.toString()),char(f.getPath()));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/configure.m",
+    "+vyom/+ui/faultResults.m",
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 5,
+   "name": "api.go",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "button('Cancel','Discard this draft without publishing.',@()api.go('Home','Command centre'));",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/library.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "api.load",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "api.load(rows(n));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/configure.m",
+    "+vyom/+ui/lab.m",
+    "+vyom/+ui/resiliencePanel.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 5,
+   "name": "api.run",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "api.run(req.Stage,summary,@()vyom.ui.pipeline(root,req,api.progress));",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "archive.getPath",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "list = dir(char(archive.getPath()));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "archive.lastModified",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "modified = archive.lastModified();",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/Flight.m",
     "+simulation/ImportNavigation.m",
     "+simulation/NavTests.m"
@@ -5824,6 +6870,31 @@
    "name": "attr.HasFlag",
    "reason": "verified by targeted source grep",
    "sample": "assert(~attr.HasFlag(System.IO.FileAttributes.ReparsePoint),'Simulation:Flight:Link','Unsafe model link.');",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "ax.DataAspectRatio",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "ax=u.Axes;ratio=ax.DataAspectRatio(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/flightCamera.m",
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "missing",
+   "code_sites": 5,
+   "name": "ax.InnerPosition",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "unit=2*norm(ray)*tand(ax.CameraViewAngle/2)/max(1,ax.InnerPosition(4));",
    "sites": 5,
    "string_sites": 0
   },
@@ -5894,11 +6965,11 @@
     "+simulation/Publish.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 18,
+   "code_sites": 19,
    "name": "b.Events",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "est=u.Estimator.Value;events=b.Events([]);analysis=struct();",
-   "sites": 18,
+   "sites": 19,
    "string_sites": 0
   },
   {
@@ -5959,11 +7030,11 @@
     "+simulation/Publish.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 9,
+   "code_sites": 13,
    "name": "b.Realized",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "[~,j]=min(abs(t-b.Realized(k)));",
-   "sites": 9,
+   "sites": 13,
    "string_sites": 0
   },
   {
@@ -5990,6 +7061,30 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "x=[a.P(i,:),a.V(i,:),a.Euler(i,:)]; y=[b.P(j,:),b.V(j,:),b.Euler(j,:)];",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/resiliencePanel.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 5,
+   "name": "c.Events",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "c.Events(j) = makeEvent(catalog(rows{j,1}),rows(j,:),j);",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/documents.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "c.sendEventToMATLAB",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "\"b.onclick=()=>c.sendEventToMATLAB('OpenDocument',Number(b.dataset.doc));});}</script></head>\"",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -6082,6 +7177,18 @@
   },
   {
    "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "d.Help",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "pick.Items=d.Options(mask);help(pick,'Choose the recorded quantity. F1 explains each option.',d.Help(mask));dr",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/CoreTests.m",
     "+simulation/RunSimulationGUI.m"
    ],
@@ -6091,6 +7198,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "tc.verifyEqual(d.Final,13,'AbsTol',1e-10);tc.verifyEqual(d.Horizontal(1),5);tc.verifyEqual(d.Altitude(1),12);",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "d.Options",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "pick.Items=d.Options(mask);help(pick,'Choose the recorded quantity. F1 explains each option.',d.Help(mask));dr",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -6105,6 +7224,19 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "[d.Maximum,k]=max(d.Separation);d.PeakTime=t(k);d.Final=d.Separation(end);d.EndTime=t(end);",
    "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/faultResults.m",
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "d.Series",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "d.Series(end+1) = struct('Name',name,'X',time(:),'Y',double(y(:)),'Z',[]);",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -6133,6 +7265,90 @@
   },
   {
    "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "data.Altitude",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "values={sprintf('MSL   %.2f m',data.Altitude(idx)),sprintf('Ground   %.2f m/s',hypot(vel(1),vel(2))),sprintf('",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "data.Euler",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "sprintf('Roll / pitch / yaw (\u00b0)\\n%.1f   %.1f   %.1f',data.Euler(idx,:)),'TAS   unavailable'};",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "data.Position",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[~,idx]=min(abs(data.Time-x));t=data.Time(idx);pos=data.Position(idx,:);vel=data.Velocity(idx,:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 5,
+   "name": "data.Series",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "keep=data.Series(z).X>data.BreakTime;",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 5,
+   "name": "data.Time",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "clock=uislider(panel,'Limits',[data.Time(1) data.Time(end)],'Value',data.Time(end),'MajorTicks',[],'MinorTicks",
+   "sites": 5,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "data.Velocity",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "[~,idx]=min(abs(data.Time-x));t=data.Time(idx);pos=data.Position(idx,:);vel=data.Velocity(idx,:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/documents.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "document.querySelectorAll",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "\"</style><script>function setup(c){window.scrollTo(0,0);document.querySelectorAll('button[data-doc]').forEach(",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/NavEvents.m"
    ],
    "category": "parser_limitation",
@@ -6141,6 +7357,19 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "params = struct('DeniedChannels',e.Kind(5:end-4));",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/faultResults.m",
+    "+vyom/+ui/resiliencePanel.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "event.Indices",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "id = rows{event.Indices(1),2};",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -6170,14 +7399,15 @@
   },
   {
    "callers": [
-    "+simulation/ForecastBranch.m"
+    "+simulation/ForecastBranch.m",
+    "+vyom/+ui/lab.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 1,
+   "code_sites": 2,
    "name": "f.Error_m",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "f.EndpointError_m=f.Error_m(end); b.Forecast=f;",
-   "sites": 1,
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -6208,6 +7438,54 @@
   },
   {
    "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 2,
+   "name": "f.getPath",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "data = jsondecode(fileread(char(f.getPath())));",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "f.lastModified",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "stamp = [f.lastModified() f.length()];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "f.length",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "stamp = [f.lastModified() f.length()];",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/simName.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "f.toPath",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "actual = f.toPath().toRealPath(javaArray('java.nio.file.LinkOption',0));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/ExperimentLibrary.m",
     "+simulation/RunSimulationGUI.m"
    ],
@@ -6229,6 +7507,32 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "if fig.Position(3)<1340,u.Viewport.ColumnWidth={1340};end",
    "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/reconstruction.m",
+    "+vyom/+ui/sensors.m"
+   ],
+   "category": "missing",
+   "code_sites": 4,
+   "name": "file.lastModified",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "key = {f,file.length(),file.lastModified(),S.PP};",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/reconstruction.m",
+    "+vyom/+ui/sensors.m"
+   ],
+   "category": "missing",
+   "code_sites": 4,
+   "name": "file.length",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "key = {f,file.length(),file.lastModified(),S.PP};",
+   "sites": 4,
    "string_sites": 0
   },
   {
@@ -6255,6 +7559,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "avail = struct('Time_s',gps.Time_s(:),'Available',logical(gps.Available(:)));",
    "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "group.Matrix",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if nargin==0||~freshPose,point=group.Matrix(1:3,4);end",
+   "sites": 1,
    "string_sites": 0
   },
   {
@@ -6300,11 +7616,11 @@
     "+simulation/CreateExperiment.m"
    ],
    "category": "external",
-   "code_sites": 31,
+   "code_sites": 41,
    "name": "io.File",
    "reason": "verified by targeted source grep",
    "sample": "java.io.File(ParentDirectory).toPath(), ...",
-   "sites": 31,
+   "sites": 41,
    "string_sites": 0
   },
   {
@@ -6489,14 +7805,27 @@
   },
   {
    "callers": [
-    "+simulation/ImportNavigation.m"
+    "+vyom/+ui/reconstruction.m"
    ],
    "category": "parser_limitation",
    "code_sites": 1,
+   "name": "m.AttitudeAngularError_rad",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "case 3, y = rad2deg(m.AttitudeAngularError_rad(:));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/ImportNavigation.m",
+    "+vyom/+ui/faultResults.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
    "name": "m.Branches",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "b = m.Branches(strcmp({m.Branches.BranchID},branch));",
-   "sites": 1,
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -6598,6 +7927,18 @@
   },
   {
    "callers": [
+    "+vyom/+ui/reconstruction.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.NEES",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "y = m.NEES(:); y(~valid) = NaN;",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/LocalResponse.m"
    ],
    "category": "parser_limitation",
@@ -6671,6 +8012,18 @@
   },
   {
    "callers": [
+    "+vyom/+ui/faultResults.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "m.Trials",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "r = m.Trials(i); rows(i,:) = {sprintf('%d',r.Seed),r.ExperimentID,r.Status,r.ErrorMessage};",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/PlotAnalysis.m"
    ],
    "category": "parser_limitation",
@@ -6732,6 +8085,30 @@
   },
   {
    "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "mutex.ReleaseMutex",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "lock=onCleanup(@()mutex.ReleaseMutex());",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "mutex.WaitOne",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "assert(mutex.WaitOne(int32(0)),'Another workstation is publishing. Try again later.');",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/RefinementTests.m"
    ],
    "category": "parser_limitation",
@@ -6740,6 +8117,18 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "report.NativePass=report.native.Results(1,2,1)<1;",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "next.Series",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "x=next.Series(j).X(:);y=next.Series(j).Y(:);",
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -6873,6 +8262,18 @@
    "sample": "",
    "sites": 1,
    "string_sites": 1
+  },
+  {
+   "callers": [
+    "VYOMAYAN.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 1,
+   "name": "page.Close",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "if ~isempty(page.Close),page.Close();end",
+   "sites": 1,
+   "string_sites": 0
   },
   {
    "callers": [
@@ -7104,6 +8505,18 @@
   },
   {
    "callers": [
+    "+vyom/+ui/library.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "r.ID",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "id = r.ID(1:12); % Legacy UUID, not an inferred SIM number.",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/PhysicalEnsemble.m"
    ],
    "category": "parser_limitation",
@@ -7141,6 +8554,30 @@
   },
   {
    "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "r.X",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "xValues=r.X(:);yValues=r.Y(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "r.Y",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "xValues=r.X(:);yValues=r.Y(:);",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/CreateExperiment.m"
    ],
    "category": "parser_limitation",
@@ -7160,6 +8597,18 @@
    "name": "registry.Runs",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "source = registry.Runs(strcmp({registry.Runs.RunID},run) & strcmp({registry.Runs.Status},'REGISTERED'));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/catalog.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "resolved.toString",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "if ~strcmpi(char(resolved.toString()),path), return; end",
    "sites": 1,
    "string_sites": 0
   },
@@ -7232,10 +8681,10 @@
     "+simulation/LabScene.m",
     "+simulation/PlotAnalysis.m"
    ],
-   "category": "parser_limitation",
+   "category": "dynamic_dispatch",
    "code_sites": 4,
    "name": "s.State",
-   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "x=struct('Time_s',s.Time_s(1:i),'State',s.State(1:i,:), ...",
    "sites": 4,
    "string_sites": 0
@@ -7266,14 +8715,27 @@
   },
   {
    "callers": [
-    "+simulation/RunSimulationGUI.m"
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "scene.Planes",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "for mesh=scene.Planes(isgraphics(scene.Planes))",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+simulation/RunSimulationGUI.m",
+    "+vyom/+ui/lab.m"
    ],
    "category": "dynamic_dispatch",
-   "code_sites": 1,
+   "code_sites": 2,
    "name": "scene.Update",
    "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
    "sample": "if page==1,scene.Update(row);end",
-   "sites": 1,
+   "sites": 2,
    "string_sites": 0
   },
   {
@@ -7484,6 +8946,66 @@
   },
   {
    "callers": [
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "tr.Euler",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "sprintf('Ground %.3f m/s',hypot(tr.V(row,1),tr.V(row,2))),sprintf('Roll / pitch / yaw (\u00b0)\\n%.1f   %.1f   %.1f'",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "tr.P",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "tr=b.Track;instrument.Value={sprintf('%.3f / %.3f s',times(row),times(end)),sprintf('MSL %.3f m',tr.Anchor.Alt",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/lab.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "tr.V",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "sprintf('Ground %.3f m/s',hypot(tr.V(row,1),tr.V(row,2))),sprintf('Roll / pitch / yaw (\u00b0)\\n%.1f   %.1f   %.1f'",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "trace.XData",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "xy=[trace.XData(:) trace.YData(:)];xy=xy(all(isfinite(xy),2),:);if isempty(xy),continue;end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 1,
+   "name": "trace.YData",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "xy=[trace.XData(:) trace.YData(:)];xy=xy(all(isfinite(xy),2),:);if isempty(xy),continue;end",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/LabScene.m"
    ],
    "category": "parser_limitation",
@@ -7492,6 +9014,19 @@
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "rot=coordinates.Quaternion2DCM(track.Q(row,:));",
    "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/reconstruction.m",
+    "+vyom/+ui/sensors.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 3,
+   "name": "truth.Series",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "u = truth.Series(c).X; a = deg2rad(truth.Series(c).Y);",
+   "sites": 3,
    "string_sites": 0
   },
   {
@@ -7539,11 +9074,11 @@
     "+simulation/LabScene.m"
    ],
    "category": "parser_limitation",
-   "code_sites": 23,
+   "code_sites": 30,
    "name": "u.Layers",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "assert(u.Layers(6).Value,'After trim must default on for a verified reset.');",
-   "sites": 23,
+   "sites": 30,
    "string_sites": 0
   },
   {
@@ -7670,6 +9205,19 @@
   },
   {
    "callers": [
+    "+vyom/+ui/faultResults.m",
+    "+vyom/+ui/resiliencePanel.m"
+   ],
+   "category": "dynamic_dispatch",
+   "code_sites": 3,
+   "name": "ui.table",
+   "reason": "struct field holds a function handle (`X.f = @...`); invocation target resolved at run time",
+   "sample": "t = ui.table(g,{'Chain'},{'auto'},'Read-only evidence for the selected view. Times are flight seconds. Scroll ",
+   "sites": 3,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/AcceptanceTests.m"
    ],
    "category": "parser_limitation",
@@ -7694,6 +9242,43 @@
   },
   {
    "callers": [
+    "+vyom/+ui/sensors.m",
+    "+vyom/+ui/telemetry.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "v.Available",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "v = realistic.(name); t = v.Time_s(:); ok = v.Available(:)==1;",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/sensors.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "v.MeasurementValid",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "v = P.(name); t = v.Time_s(:); y = v.MeasurementValid(:);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "missing",
+   "code_sites": 2,
+   "name": "v.OK",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "if ~isempty(j)&&v.OK(j)==1&&isfinite(v.Value(j)),values{5}=sprintf('TAS %.2f m/s @ %.3f s',v.Value(j),v.Time(j",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/CoreTests.m"
    ],
    "category": "parser_limitation",
@@ -7701,6 +9286,66 @@
    "name": "v.P",
    "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
    "sample": "err=norm(a.P(end,:)-u.P(end,:)-b.P(end,:)+v.P(end,:));",
+   "sites": 1,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "v.Time",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isempty(j)&&v.OK(j)==1&&isfinite(v.Value(j)),values{5}=sprintf('TAS %.2f m/s @ %.3f s',v.Value(j),v.Time(j",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/sensors.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "v.Time_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "v = realistic.(name); t = v.Time_s(:); ok = v.Available(:)==1;",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/chart.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "v.Value",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if ~isempty(j)&&v.OK(j)==1&&isfinite(v.Value(j)),values{5}=sprintf('TAS %.2f m/s @ %.3f s',v.Value(j),v.Time(j",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/faultResults.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "w.RealizedWindow_s",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "mark(w.RealizedWindow_s(1),[kind ' realized first']);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/documents.m"
+   ],
+   "category": "missing",
+   "code_sites": 1,
+   "name": "window.scrollTo",
+   "reason": "no repo, MATLAB or verified-external match \u2014 review",
+   "sample": "\"</style><script>function setup(c){window.scrollTo(0,0);document.querySelectorAll('button[data-doc]').forEach(",
    "sites": 1,
    "string_sites": 0
   },
@@ -7778,6 +9423,30 @@
   },
   {
    "callers": [
+    "+vyom/+ui/faultResults.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 4,
+   "name": "x.Recovery",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "if j<=numel(x.Recovery) && strcmp(x.Recovery(j).Label,w.Label)",
+   "sites": 4,
+   "string_sites": 0
+  },
+  {
+   "callers": [
+    "+vyom/+ui/faultResults.m"
+   ],
+   "category": "parser_limitation",
+   "code_sites": 2,
+   "name": "x.Windows",
+   "reason": "struct-field indexing `S.Field(...)` captured by the call regex (field name proven non-call usage elsewhere)",
+   "sample": "w = x.Windows(j);",
+   "sites": 2,
+   "string_sites": 0
+  },
+  {
+   "callers": [
     "+simulation/CoreTests.m"
    ],
    "category": "parser_limitation",
@@ -7792,26 +9461,28 @@
  "schema_version": 2,
  "summary": {
   "call_kinds": {
-   "dynamic_dispatch": 26,
+   "dynamic_dispatch": 46,
    "external": 37,
    "matlab_builtin": 17,
-   "parser_limitation": 516
+   "missing": 18,
+   "parser_limitation": 547
   },
   "call_sites": {
-   "dynamic_dispatch": 68,
-   "external": 108,
+   "dynamic_dispatch": 120,
+   "external": 118,
    "matlab_builtin": 97,
-   "parser_limitation": 1156
+   "missing": 30,
+   "parser_limitation": 1244
   },
   "dynamic_sites": {
-   "dynamic_dispatch": 5,
-   "internal_unresolved": 39,
-   "matlab_builtin": 17
+   "dynamic_dispatch": 10,
+   "internal_unresolved": 146,
+   "matlab_builtin": 21
   },
   "totals": {
-   "call_kinds": 596,
-   "call_sites": 1429,
-   "dynamic_sites": 61
+   "call_kinds": 665,
+   "call_sites": 1609,
+   "dynamic_sites": 177
   }
  }
 }

@@ -4512,6 +4512,847 @@
    "sha256": "cd294cb2324ef77de61fecc4b6f887d8288ea5e42fa419be550c630cf2163bf9"
   },
   {
+   "bytes": 16152,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "catalog",
+    "declared",
+    "detail",
+    "displayOf",
+    "eventText",
+    "experiments",
+    "getv",
+    "metadata",
+    "production",
+    "record",
+    "revision",
+    "seedText",
+    "severity",
+    "simulations",
+    "textof"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 353,
+   "name": "catalog",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/catalog.m",
+   "sha256": "0b9a9c7a8a04ffbadfce432fd317121ef1164f8decbe8b085a2e9d34d9506513"
+  },
+  {
+   "bytes": 9591,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "if three,tools=vyom.ui.graphTools(g,ax,api,@current,@reset);",
+     "line": 79
+    },
+    {
+     "code": "if three,tools=vyom.ui.graphTools(g,ax,api,@current,@reset);",
+     "line": 79
+    },
+    {
+     "code": "else,tools=vyom.ui.graphTools(g,ax,api,@current,@reset,@scale);end",
+     "line": 80
+    },
+    {
+     "code": "else,tools=vyom.ui.graphTools(g,ax,api,@current,@reset,@scale);end",
+     "line": 80
+    },
+    {
+     "code": "else,tools=vyom.ui.graphTools(g,ax,api,@current,@reset,@scale);end",
+     "line": 80
+    },
+    {
+     "code": "if all(arrayfun(@(q)isa(q,'matlab.graphics.chart.primitive.Line'),h))&&numel(h)==numel(D.Series),update=@replace;end",
+     "line": 84
+    }
+   ],
+   "functions": [
+    "chart",
+    "current",
+    "describe",
+    "fitVisible",
+    "pad3D",
+    "readAt",
+    "replace",
+    "reset",
+    "scale",
+    "toggle"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 156,
+   "name": "chart",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/chart.m",
+   "sha256": "18604c6b1209bbb38a01dea106ba64d804489a13cf5bf7953e5f40dfa0192746"
+  },
+  {
+   "bytes": 6977,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "if new,opt.Workflow.ValueChangedFcn=@toggle;toggle();end",
+     "line": 34
+    },
+    {
+     "code": "button('Use Defaults','Restore visible inputs; do not run.',@reset);",
+     "line": 35
+    },
+    {
+     "code": "h=button('Review request  \u2192','Validate and review before publishing.',@submit);h.Layout.Column=[1 2];h.BackgroundColor=[",
+     "line": 37
+    }
+   ],
+   "functions": [
+    "button",
+    "configure",
+    "field",
+    "reset",
+    "submit",
+    "toggle"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 92,
+   "name": "button",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/configure.m",
+   "sha256": "ee3b26ef4401bf769652abece9c9b3cd37c3d8bbc372a029ce9163b687cb2b5a"
+  },
+  {
+   "bytes": 752,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "text=strjoin(cellfun(@vyom.ui.describeFields,value,'UniformOutput',false),', ');",
+     "line": 17
+    }
+   ],
+   "functions": [
+    "describeFields"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 21,
+   "name": "describeFields",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/describeFields.m",
+   "sha256": "57b79daf6b7127c920be41ef39cdea35b8706ed75ab1825d7ab8989ce2976134"
+  },
+  {
+   "bytes": 7499,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "pick=uidropdown(parent,'Items',names,'Tag','Document','ValueChangedFcn',@show);",
+     "line": 11
+    },
+    {
+     "code": "view=uihtml(parent,'Tag','Document reader','HTMLEventReceivedFcn',@follow);",
+     "line": 13
+    }
+   ],
+   "functions": [
+    "documents",
+    "escape",
+    "follow",
+    "inlineText",
+    "page",
+    "render",
+    "row",
+    "show"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 151,
+   "name": "documents",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/documents.m",
+   "sha256": "a112fddcee6efe51042c751e12fd4acc7252ae252e6a4f5eed28f81196133481"
+  },
+  {
+   "bytes": 3778,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "add",
+    "faultCatalog",
+    "meaning"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 74,
+   "name": "add",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/faultCatalog.m",
+   "sha256": "60018e52522209d46795fc594d34e3c3bb25a1a6fce8afb90df9da5e14962aed"
+  },
+  {
+   "bytes": 17868,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "filter.ValueChangedFcn = @redraw; metric.ValueChangedFcn = @redraw; details.ValueChangedFcn = @updateTable;",
+     "line": 63
+    },
+    {
+     "code": "filter.ValueChangedFcn = @redraw; metric.ValueChangedFcn = @redraw; details.ValueChangedFcn = @updateTable;",
+     "line": 63
+    },
+    {
+     "code": "filter.ValueChangedFcn = @redraw; metric.ValueChangedFcn = @redraw; details.ValueChangedFcn = @updateTable;",
+     "line": 63
+    },
+    {
+     "code": "open = ui.button(bar,'Open trial','Select a row and inspect its saved experiment here. No trial is rerun.',@openTrial);",
+     "line": 300
+    },
+    {
+     "code": "t.Data = rows; t.CellSelectionCallback = @chooseTrial;",
+     "line": 311
+    },
+    {
+     "code": "ui.button(sub,'Back to Monte Carlo trials','Return to the trial list for this ensemble.',@back);",
+     "line": 337
+    }
+   ],
+   "functions": [
+    "add",
+    "back",
+    "branchName",
+    "chartData",
+    "chooseTrial",
+    "emptyView",
+    "ensemble",
+    "evidence",
+    "experiment",
+    "faultResults",
+    "mark",
+    "num",
+    "openTrial",
+    "outcome",
+    "readBranches",
+    "redraw",
+    "subset",
+    "updateTable",
+    "window"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 344,
+   "name": "add",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/faultResults.m",
+   "sha256": "1926a6ca1cdf5c7ac326453b312c5488f232b5f9b3b775ac0df1b6f345af83a8"
+  },
+  {
+   "bytes": 2766,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+     "line": 5
+    },
+    {
+     "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+     "line": 5
+    },
+    {
+     "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+     "line": 5
+    },
+    {
+     "code": "prior=get(fig,props);callbacks={@wheel,@down,@move,@up};",
+     "line": 5
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    },
+    {
+     "code": "ctl=struct('release',@release,'attach',@attach,'magnify',@magnify,'orbit',@orbit,'shift',@shift,'capture',@capture,'rest",
+     "line": 7
+    }
+   ],
+   "functions": [
+    "attach",
+    "capture",
+    "down",
+    "flightCamera",
+    "magnify",
+    "move",
+    "orbit",
+    "over",
+    "release",
+    "restore",
+    "shift",
+    "up",
+    "wheel"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 57,
+   "name": "attach",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/flightCamera.m",
+   "sha256": "1c9ec702b88c4785dd94acc7f4602e1b8de2170bcd274a75e911f8bd88c845f4"
+  },
+  {
+   "bytes": 1942,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "button('Explain this graph','Read the legend, units, interpretation and limitations.',@describe);",
+     "line": 9
+    },
+    {
+     "code": "button('Export','Save this plot as PNG or vector PDF outside protected data.',@savePlot);",
+     "line": 10
+    }
+   ],
+   "functions": [
+    "button",
+    "call",
+    "describe",
+    "graphTools",
+    "savePlot"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 33,
+   "name": "button",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/graphTools.m",
+   "sha256": "21452917dd433f66c4da32b9b0009010efa9b318587d6eac9717901a10bb4acb"
+  },
+  {
+   "bytes": 45375,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "button(g,'Generate laboratory flight','Open scenario, noise, corruption and label inputs.',@fresh);",
+     "line": 11
+    },
+    {
+     "code": "h=button(g,'Review registered replay','Create or reuse a baseline for the active run or imported navigation source.',@re",
+     "line": 21
+    },
+    {
+     "code": "button(top,'Lineage','Read exact ancestry, timing, validation and pending limitations.',@history);",
+     "line": 56
+    },
+    {
+     "code": "duration=span.Value;api.run('Registered replay',sprintf('%s\\nOverlay: %s %s\\nRequested span %.6g s',S.Run,source,br,dura",
+     "line": 72
+    },
+    {
+     "code": "button(side,'Fit / reset camera','Reset manual rotation and framing.',@reset);",
+     "line": 157
+    },
+    {
+     "code": "button(fitBar,'Fit all','Frame all enabled paths in Full flight mode.',@fitAll);",
+     "line": 159
+    },
+    {
+     "code": "focusEvent=button(fitBar,'Fit event','Follow the aircraft at the realized event time nearest the cursor.',@fitEvent);",
+     "line": 160
+    },
+    {
+     "code": "button(side,'Explain this graph','Explain offsets, profile, plan, layers and trim.',@describe);",
+     "line": 165
+    },
+    {
+     "code": "button(bar,'Play','Start from cursor or rewind at end.',@play);button(bar,'Pause','Stop the clock at the last shown samp",
+     "line": 172
+    },
+    {
+     "code": "button(bar,'Play','Start from cursor or rewind at end.',@play);button(bar,'Pause','Stop the clock at the last shown samp",
+     "line": 172
+    },
+    {
+     "code": "button(bar,'Resume','Continue from the recorded cursor.',@play);button(bar,'Restart','Rewind to the first sample and pla",
+     "line": 173
+    },
+    {
+     "code": "button(bar,'Resume','Continue from the recorded cursor.',@play);button(bar,'Restart','Rewind to the first sample and pla",
+     "line": 173
+    },
+    {
+     "code": "d=simulation.CompareTrajectories(a.Track,b.Track);ctl=vyom.ui.flightCamera(u.Axes,@symbol);",
+     "line": 176
+    },
+    {
+     "code": "setappdata(parent,'Suspend',@suspend);setappdata(parent,'Resume',@resumeView);cleanup=@stopScene;",
+     "line": 187
+    },
+    {
+     "code": "setappdata(parent,'Suspend',@suspend);setappdata(parent,'Resume',@resumeView);cleanup=@stopScene;",
+     "line": 187
+    },
+    {
+     "code": "setappdata(parent,'Suspend',@suspend);setappdata(parent,'Resume',@resumeView);cleanup=@stopScene;",
+     "line": 187
+    },
+    {
+     "code": "if isempty(clock)||~isvalid(clock),clock=timer('Name','VYOMAYAN playback','ExecutionMode','fixedSpacing','Period',.11,'T",
+     "line": 330
+    },
+    {
+     "code": "submit=button(side,'Review branch','Validate request using the frozen schedule and timing rules.',@compute);",
+     "line": 372
+    },
+    {
+     "code": "previewButton=button(fields,'Review local aileron preview','Clean S1 root, 0.01 s grid through 25 s. Uses only Preview \u0394",
+     "line": 376
+    },
+    {
+     "code": "setappdata(parent,'Resume',@resumeDraft);",
+     "line": 383
+    },
+    {
+     "code": "api.run('Local response preview',sprintf('Root %s\\nAileron \u0394 %+.7g normalized, 20\u201325 s. Other draft fields are not used.",
+     "line": 395
+    },
+    {
+     "code": "api.run(u.Mode.Value,strjoin(review,newline),@publish);",
+     "line": 469
+    },
+    {
+     "code": "tools=vyom.ui.graphTools(p,ax,api,@currentExplanation,@paint,@scaleChart);caption=memo(p,{'Select a comparison.'});",
+     "line": 490
+    },
+    {
+     "code": "tools=vyom.ui.graphTools(p,ax,api,@currentExplanation,@paint,@scaleChart);caption=memo(p,{'Select a comparison.'});",
+     "line": 490
+    },
+    {
+     "code": "tools=vyom.ui.graphTools(p,ax,api,@currentExplanation,@paint,@scaleChart);caption=memo(p,{'Select a comparison.'});",
+     "line": 490
+    },
+    {
+     "code": "layers.ValueChangedFcn=@(~,~)toggleMC();setappdata(parent,'Resume',@point);",
+     "line": 492
+    }
+   ],
+   "functions": [
+    "adjust",
+    "analysis",
+    "arrange",
+    "axesFor",
+    "breakReset",
+    "button",
+    "changeRef",
+    "compute",
+    "create",
+    "currentExplanation",
+    "defaults",
+    "describe",
+    "details",
+    "draft",
+    "drop",
+    "exportView",
+    "firstRow",
+    "fitAll",
+    "fitBox",
+    "fitEvent",
+    "fitResponse",
+    "flight",
+    "freeze",
+    "fresh",
+    "history",
+    "interactions",
+    "lab",
+    "label",
+    "layout",
+    "memo",
+    "num",
+    "paint",
+    "play",
+    "point",
+    "publish",
+    "render",
+    "replay",
+    "reset",
+    "restart",
+    "resumeDraft",
+    "resumeView",
+    "reviewPreview",
+    "safe",
+    "scaleChart",
+    "seek",
+    "show",
+    "sourceChanged",
+    "stepBy",
+    "stopScene",
+    "suspend",
+    "symbol",
+    "tick",
+    "toggle",
+    "toggleMC",
+    "update",
+    "wide"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 581,
+   "name": "adjust",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/lab.m",
+   "sha256": "714ef3d088032efbcc5fad12d744a3747bff06e470f86401716eea27703b2b9f"
+  },
+  {
+   "bytes": 13656,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "'Tag','LibrarySearch','ValueChangedFcn',@redraw);",
+     "line": 18
+    },
+    {
+     "code": "reset = uibutton(bar,'Text','Reset',style{:},'ButtonPushedFcn',@clearFilters,'Tag','LibraryReset');",
+     "line": 36
+    },
+    {
+     "code": "'Tag','LibraryDetails','ValueChangedFcn',@preview);",
+     "line": 46
+    },
+    {
+     "code": "'BackgroundColor',accent,'FontColor',bg,'Enable','off','ButtonPushedFcn',@loadSelected,'Tag','LibraryLoad');",
+     "line": 53
+    },
+    {
+     "code": "canLoad = arrayfun(@loadable,rows);",
+     "line": 56
+    },
+    {
+     "code": "labels = arrayfun(@rowName,rows,'UniformOutput',false);",
+     "line": 57
+    },
+    {
+     "code": "h = uidropdown(bar,'Items',names,style{:},'Tag',tag,'ValueChangedFcn',@redraw);",
+     "line": 74
+    },
+    {
+     "code": "'Value',0,'Tag','LibraryRecords','ValueChangedFcn',@preview);",
+     "line": 141
+    }
+   ],
+   "functions": [
+    "clearFilters",
+    "current",
+    "grid",
+    "label",
+    "library",
+    "loadSelected",
+    "loadable",
+    "preview",
+    "redraw",
+    "rowName",
+    "selector"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 249,
+   "name": "clearFilters",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/library.m",
+   "sha256": "4b24326ec9aa961c30c4417566c1281e6578730c866ccae8467ea8f5b140a35c"
+  },
+  {
+   "bytes": 8478,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "grid",
+    "label",
+    "limitationsPage",
+    "show"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 102,
+   "name": "grid",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/limitationsPage.m",
+   "sha256": "ad341c45c71a7559d50cd99666d8561402b7863f4fc49444d6d867b0058b8890"
+  },
+  {
+   "bytes": 1663,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "limits"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 11,
+   "name": "limits",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/limits.m",
+   "sha256": "77060712920f28cdc80c32848124daa23e487eb74e0bae7f669bd576d7a2cd3b"
+  },
+  {
+   "bytes": 4000,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "metrics"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 41,
+   "name": "metrics",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/metrics.m",
+   "sha256": "f2983c3ad4550c3a3a43eb29a4d40ba9cc632ea88d8070dded3468b316d6c3e4"
+  },
+  {
+   "bytes": 2810,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "pipeline"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 34,
+   "name": "pipeline",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/pipeline.m",
+   "sha256": "f30b53afd78bbbbcd0ba772e1432e8b89af9ac73ae197ebf32796ba81c899b23"
+  },
+  {
+   "bytes": 1024,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "readiness"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 15,
+   "name": "readiness",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/readiness.m",
+   "sha256": "7755a4b1393aff6c1f6c43f991a6812a80f66378c8bbb17d03eed4cd800ee463"
+  },
+  {
+   "bytes": 14431,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "checked",
+    "eulerDifference",
+    "evaluated",
+    "evaluationMask",
+    "linesFor",
+    "observed",
+    "reconstruction",
+    "registered",
+    "results",
+    "revision",
+    "savedError",
+    "skipped",
+    "stateValues",
+    "updates",
+    "verifyPP"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 329,
+   "name": "checked",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/reconstruction.m",
+   "sha256": "86cfd58a26cb25cb675391d930ab41850df5402721d7de6294f272ac50e81a52"
+  },
+  {
+   "bytes": 19951,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+     "line": 4
+    },
+    {
+     "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+     "line": 4
+    },
+    {
+     "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+     "line": 4
+    },
+    {
+     "code": "ui = struct('grid',@layout,'label',@label,'button',@button,'select',@select,",
+     "line": 4
+    },
+    {
+     "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+     "line": 5
+    },
+    {
+     "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+     "line": 5
+    },
+    {
+     "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+     "line": 5
+    },
+    {
+     "code": "'edit',@edit,'check',@check,'table',@dataTable,'note',@note);",
+     "line": 5
+    },
+    {
+     "code": "ui.button(head,'Add','Append a new window. Type its start and end in flight seconds.',@append);",
+     "line": 66
+    },
+    {
+     "code": "remove = ui.button(head,'Remove','Delete the selected window; at least one must remain.',@drop);",
+     "line": 67
+    },
+    {
+     "code": "t.CellSelectionCallback = @choose;",
+     "line": 70
+    },
+    {
+     "code": "fault.ValueChangedFcn = @changeType;",
+     "line": 73
+    },
+    {
+     "code": "ui.button(right,'Use Defaults','Restore source, seed, nominal corruption and both filters. Preserve the fault windows.',",
+     "line": 156
+    },
+    {
+     "code": "if ~isempty(controls{k}), controls{k}.ValueChangedFcn = @commit; end",
+     "line": 167
+    }
+   ],
+   "functions": [
+    "append",
+    "button",
+    "changeType",
+    "check",
+    "choose",
+    "commit",
+    "configure",
+    "dataTable",
+    "defaults",
+    "drop",
+    "edit",
+    "label",
+    "layout",
+    "makeEvent",
+    "note",
+    "numbers",
+    "optional",
+    "positive",
+    "publish",
+    "refresh",
+    "resiliencePanel",
+    "scalar",
+    "select",
+    "submit"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 347,
+   "name": "append",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/resiliencePanel.m",
+   "sha256": "871b47763669c603f8baa359746fdda8dda2fcb299e813016c041ffbaea3889d"
+  },
+  {
+   "bytes": 11385,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "cached",
+    "channel",
+    "checked",
+    "linesFor",
+    "number",
+    "raw",
+    "registered",
+    "revision",
+    "sensors",
+    "summaryFor",
+    "verifyPP"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 242,
+   "name": "cached",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/sensors.m",
+   "sha256": "f1302e7a82d4d58b25193fc327521e86fe0af9dc9b0e8fa40185771401572594"
+  },
+  {
+   "bytes": 3788,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "store.titles = cellfun(@formatName,store.ids,{rows.Name},'UniformOutput',false);",
+     "line": 62
+    }
+   ],
+   "functions": [
+    "formatName",
+    "localPath",
+    "lookup",
+    "registry",
+    "simName"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 106,
+   "name": "formatName",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/simName.m",
+   "sha256": "e2954583951890cdc929af8fe30354202b978e95dad334020b8b850345840d47"
+  },
+  {
+   "bytes": 9502,
+   "classes": [],
+   "dynamic_sites": [],
+   "functions": [
+    "checked",
+    "linesFor",
+    "registered",
+    "stream",
+    "telemetry",
+    "truth"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 185,
+   "name": "checked",
+   "package": "vyom.ui",
+   "path": "+vyom/+ui/telemetry.m",
+   "sha256": "bfa87e886b59ad008a49985446aed7badd33b39e29e6f32033c8ea9569750f12"
+  },
+  {
    "bytes": 75350,
    "classes": [],
    "dynamic_sites": [
@@ -4598,6 +5439,207 @@
    "sha256": "b11b76d450c5600b1aba11c7f6165920a8e8431a662a1a3439e351ca290434f6"
   },
   {
+   "bytes": 30646,
+   "classes": [],
+   "dynamic_sites": [
+    {
+     "code": "b(header,'\u2630','Collapse or expand vertical navigation.',@collapse);",
+     "line": 31
+    },
+    {
+     "code": "mode=uidropdown(header,'Items',{'Beginner','Research'},'ValueChangedFcn',@changeMode);",
+     "line": 34
+    },
+    {
+     "code": "b(header,'Guide / F1','Browse help for every choice on this screen, including unselected options.',@guide);",
+     "line": 36
+    },
+    {
+     "code": "b(header,'Quick start','Show a guided first flight and glossary.',@quick);",
+     "line": 37
+    },
+    {
+     "code": "b(ctx,'Clear','Detach every selection without deleting any record.',@clearAll);",
+     "line": 47
+    },
+    {
+     "code": "permanent=registry;fig.WindowKeyPressFcn=@key;",
+     "line": 52
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "api=struct('go',@navigate,'run',@request,'help',@help,'chart',@chart,'load',@loadEntry,'say',@say,'remember',@remember,'",
+     "line": 53
+    },
+    {
+     "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+     "line": 54
+    },
+    {
+     "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+     "line": 54
+    },
+    {
+     "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+     "line": 54
+    },
+    {
+     "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+     "line": 54
+    },
+    {
+     "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+     "line": 54
+    },
+    {
+     "code": "app=struct('Figure',fig,'State',@state,'Navigate',@navigate,'Help',@inventory,'Busy',@isBusy,'History',@logbook,'Select'",
+     "line": 54
+    },
+    {
+     "code": "ids=ids(~cellfun(@isempty,ids));",
+     "line": 127
+    },
+    {
+     "code": "if t==1,home();elseif ~isempty(S.Sim),dispose=vyom.ui.lab(body,root,S,'Flight View',api);else,inspect(@vyom.ui.telemetry",
+     "line": 149
+    },
+    {
+     "code": "if t==1,vyom.ui.configure(body,root,S,'New flight',api);else,inspect(@vyom.ui.telemetry);end",
+     "line": 151
+    },
+    {
+     "code": "case 3,inspect(@vyom.ui.sensors);",
+     "line": 152
+    },
+    {
+     "code": "if t==4,inspect(@vyom.ui.reconstruction);else,vyom.ui.configure(body,root,S,sub{m}{t},api);end",
+     "line": 154
+    },
+    {
+     "code": "if strcmp(category{1},'Simulation')&&startsWith(names{1},'B12_'),names=cellfun(@vyom.ui.simName,names,'UniformOutput',fa",
+     "line": 185
+    },
+    {
+     "code": "sensor=uidropdown(row,'Items',{'All sensors','GNSS','IMU','Magnetometer','Air data'},'ValueChangedFcn',@filter);",
+     "line": 199
+    },
+    {
+     "code": "kind=uidropdown(row,'Items',{'All analyses','Measurements','Noise / corruption','Quality'},'ValueChangedFcn',@filter);",
+     "line": 201
+    },
+    {
+     "code": "pick=uidropdown(row,'Items',d.Options,'ValueChangedFcn',@draw);",
+     "line": 204
+    },
+    {
+     "code": "cut=uicheckbox(row,'Text','After trim','ValueChangedFcn',@draw,'Enable','off');",
+     "line": 206
+    },
+    {
+     "code": "b(g,'Cancel','Return without publishing.',@cancel);highlight(b(g,'Confirm & execute','Run synchronously. Do not start an",
+     "line": 302
+    },
+    {
+     "code": "b(g,'Cancel','Return without publishing.',@cancel);highlight(b(g,'Confirm & execute','Run synchronously. Do not start an",
+     "line": 302
+    },
+    {
+     "code": "if size(registry,1)>150,registry=registry(cellfun(@isvalid,registry(:,1)),:);end",
+     "line": 363
+    },
+    {
+     "code": "rows=inventory();str=string(rows(:,1));mask=~cellfun(@isempty,rows(:,2));str(mask)=\"    \u21b3 \"+string(rows(mask,2));",
+     "line": 398
+    }
+   ],
+   "functions": [
+    "VYOMAYAN",
+    "b",
+    "cancel",
+    "changeMode",
+    "chart",
+    "clearAll",
+    "collapse",
+    "disposeApp",
+    "draw",
+    "enter",
+    "execute",
+    "filter",
+    "grid",
+    "guide",
+    "help",
+    "highlight",
+    "home",
+    "inspect",
+    "inventory",
+    "isBusy",
+    "key",
+    "label",
+    "loadEntry",
+    "logbook",
+    "memo",
+    "navigate",
+    "notice",
+    "progress",
+    "quick",
+    "release",
+    "remember",
+    "request",
+    "research",
+    "resize",
+    "safe",
+    "say",
+    "selectID",
+    "shutdown",
+    "span",
+    "state",
+    "systemPage",
+    "unlock"
+   ],
+   "imports": [],
+   "kind": "function",
+   "lines": 431,
+   "name": "VYOMAYAN",
+   "package": "",
+   "path": "VYOMAYAN.m",
+   "sha256": "70aeb85b294f58c9a21b97a74571f398220bef176c919b50fb170c5435990c73"
+  },
+  {
    "bytes": 7013,
    "classes": [],
    "dynamic_sites": [],
@@ -4633,7 +5675,7 @@
    "sha256": "ad61b55fa774809d53c7c17e9cd1b85527aa4e93151d56bc01a3463f32da2cfd"
   },
   {
-   "bytes": 19006,
+   "bytes": 19353,
    "classes": [],
    "dynamic_sites": [],
    "functions": [
@@ -4645,11 +5687,11 @@
    ],
    "imports": [],
    "kind": "function",
-   "lines": 492,
+   "lines": 501,
    "name": "RunMonteCarlo",
    "package": "",
    "path": "ValidationLab/RunMonteCarlo.m",
-   "sha256": "0d603e9e908bb35941d46a584bc44907c883d07eb20640de36f98fd0cae2efc1"
+   "sha256": "ee54b29c5e459d66f6087a024f8550ecde308d0015a007f3c64ba9dbf2a6e46c"
   },
   {
    "bytes": 3449,
@@ -4836,14 +5878,14 @@
  ],
  "git": {
   "branch": "main",
-  "head": "e6763726126bc86d637a26129e3a1234ab71bfbe"
+  "head": "68517d798bd6d025ed77df557e0a130c1dc0dd7c"
  },
  "schema_version": 1,
  "totals": {
   "classes": 2,
-  "dependency_edges": 772,
-  "files": 241,
-  "functions": 1184,
-  "lines": 69346
+  "dependency_edges": 1140,
+  "files": 263,
+  "functions": 1442,
+  "lines": 73309
  }
 }

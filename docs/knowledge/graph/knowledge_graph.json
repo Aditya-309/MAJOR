@@ -256,27 +256,91 @@
  },
  "schema_version": 1,
  "structural": {
-  "dynamic_dispatch_sites": 61,
+  "dynamic_dispatch_sites": 177,
   "entry_points": [
+   {
+    "incoming_refs": 415,
+    "path": "+vyom/+ui/resiliencePanel.m"
+   },
    {
     "incoming_refs": 407,
     "path": "+preprocessing/RunPreprocessingStressTests.m"
    },
    {
-    "incoming_refs": 139,
+    "incoming_refs": 338,
+    "path": "VYOMAYAN.m"
+   },
+   {
+    "incoming_refs": 318,
+    "path": "+vyom/+ui/lab.m"
+   },
+   {
+    "incoming_refs": 230,
+    "path": "+simulation/LabLayout.m"
+   },
+   {
+    "incoming_refs": 202,
+    "path": "+vyom/+ui/limitationsPage.m"
+   },
+   {
+    "incoming_refs": 200,
+    "path": "+vyom/+ui/library.m"
+   },
+   {
+    "incoming_refs": 175,
+    "path": "+simulation/RunSimulationGUI.m"
+   },
+   {
+    "incoming_refs": 140,
     "path": "+preprocessing/PreprocessingConfig.m"
    },
    {
-    "incoming_refs": 102,
-    "path": "+simulation/RunSimulationGUI.m"
+    "incoming_refs": 84,
+    "path": "+vyom/+ui/configure.m"
+   },
+   {
+    "incoming_refs": 72,
+    "path": "+vyom/+ui/sensors.m"
+   },
+   {
+    "incoming_refs": 62,
+    "path": "+vyom/+ui/faultResults.m"
+   },
+   {
+    "incoming_refs": 61,
+    "path": "+vyom/+ui/reconstruction.m"
+   },
+   {
+    "incoming_refs": 61,
+    "path": "+vyom/+ui/graphTools.m"
+   },
+   {
+    "incoming_refs": 54,
+    "path": "+vyom/+ui/telemetry.m"
+   },
+   {
+    "incoming_refs": 53,
+    "path": "+simulation/ExperimentLibrary.m"
    },
    {
     "incoming_refs": 49,
     "path": "+preprocessing/RunPreprocessingTests.m"
    },
    {
-    "incoming_refs": 47,
+    "incoming_refs": 48,
     "path": "+preprocessing/PreprocessRun.m"
+   },
+   {
+    "incoming_refs": 47,
+    "path": "+vyom/+ui/catalog.m"
+   },
+   {
+    "incoming_refs": 46,
+    "path": "+simulation/SafePath.m"
+   },
+   {
+    "incoming_refs": 46,
+    "path": "+simulation/ExperimentName.m"
    },
    {
     "incoming_refs": 45,
@@ -284,7 +348,7 @@
    },
    {
     "incoming_refs": 43,
-    "path": "+simulation/SafePath.m"
+    "path": "+vyom/+ui/documents.m"
    },
    {
     "incoming_refs": 42,
@@ -293,79 +357,15 @@
    {
     "incoming_refs": 41,
     "path": "+preprocessing/ProjectPaths.m"
-   },
-   {
-    "incoming_refs": 41,
-    "path": "+preprocessing/SensorDataContracts.m"
-   },
-   {
-    "incoming_refs": 38,
-    "path": "+preprocessing/ProcessSensorTimestamps.m"
-   },
-   {
-    "incoming_refs": 38,
-    "path": "+resilience/RunExperiment.m"
-   },
-   {
-    "incoming_refs": 33,
-    "path": "+simulation/Channels.m"
-   },
-   {
-    "incoming_refs": 33,
-    "path": "+preprocessing/ExportPreprocessedData.m"
-   },
-   {
-    "incoming_refs": 31,
-    "path": "+preprocessing/BuildPreprocessingReport.m"
-   },
-   {
-    "incoming_refs": 30,
-    "path": "+preprocessing/InspectRun.m"
-   },
-   {
-    "incoming_refs": 26,
-    "path": "+resilience/ExperimentDiagnosticsView.m"
-   },
-   {
-    "incoming_refs": 26,
-    "path": "+simulation/RunPrediction.m"
-   },
-   {
-    "incoming_refs": 26,
-    "path": "+simulation/ExperimentLibrary.m"
-   },
-   {
-    "incoming_refs": 26,
-    "path": "+resilience/ValidateExperimentConfig.m"
-   },
-   {
-    "incoming_refs": 23,
-    "path": "+sensorsimulation/ValidateSensorSimulationInput.m"
-   },
-   {
-    "incoming_refs": 23,
-    "path": "+preprocessing/ValidatePreprocessingConfig.m"
-   },
-   {
-    "incoming_refs": 22,
-    "path": "+resilience/RunResilienceTests.m"
-   },
-   {
-    "incoming_refs": 21,
-    "path": "+resilience/ResilienceConfig.m"
-   },
-   {
-    "incoming_refs": 20,
-    "path": "+simulation/LoadExperiment.m"
    }
   ],
-  "git_head": "e6763726126bc86d637a26129e3a1234ab71bfbe",
+  "git_head": "68517d798bd6d025ed77df557e0a130c1dc0dd7c",
   "packages": [
    {
     "classes": 0,
-    "files": 16,
-    "functions": 93,
-    "lines": 6226,
+    "files": 17,
+    "functions": 135,
+    "lines": 6666,
     "name": "(root)"
    },
    {
@@ -451,6 +451,13 @@
     "functions": 228,
     "lines": 5111,
     "name": "simulation"
+   },
+   {
+    "classes": 0,
+    "files": 21,
+    "functions": 216,
+    "lines": 3523,
+    "name": "vyom.ui"
    }
   ]
  }

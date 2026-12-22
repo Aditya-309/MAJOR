@@ -3,60 +3,74 @@
 The [runtime input audit](BLOCK12_CLOSURE.md#storage-and-reproducibility) covers data and scratch dependencies not represented by static call edges.
 
 <!-- BEGIN GENERATED: dependency-graph -->
-Total dependency edges: **772** (call / inherit / import).
+Total dependency edges: **1140** (call / inherit / import).
 
 ## Highest fan-in (most referenced units)
 
 | Referenced unit | Incoming refs |
 |---|---|
+| `+vyom/+ui/resiliencePanel.m` | 415 |
 | `+preprocessing/RunPreprocessingStressTests.m` | 407 |
-| `+preprocessing/PreprocessingConfig.m` | 139 |
-| `+simulation/RunSimulationGUI.m` | 102 |
+| `VYOMAYAN.m` | 338 |
+| `+vyom/+ui/lab.m` | 318 |
+| `+simulation/LabLayout.m` | 230 |
+| `+vyom/+ui/limitationsPage.m` | 202 |
+| `+vyom/+ui/library.m` | 200 |
+| `+simulation/RunSimulationGUI.m` | 175 |
+| `+preprocessing/PreprocessingConfig.m` | 140 |
+| `+vyom/+ui/configure.m` | 84 |
+| `+vyom/+ui/sensors.m` | 72 |
+| `+vyom/+ui/faultResults.m` | 62 |
+| `+vyom/+ui/reconstruction.m` | 61 |
+| `+vyom/+ui/graphTools.m` | 61 |
+| `+vyom/+ui/telemetry.m` | 54 |
+| `+simulation/ExperimentLibrary.m` | 53 |
 | `+preprocessing/RunPreprocessingTests.m` | 49 |
-| `+preprocessing/PreprocessRun.m` | 47 |
+| `+preprocessing/PreprocessRun.m` | 48 |
+| `+vyom/+ui/catalog.m` | 47 |
+| `+simulation/SafePath.m` | 46 |
+| `+simulation/ExperimentName.m` | 46 |
 | `+preprocessing/BuildAlignedSensorData.m` | 45 |
-| `+simulation/SafePath.m` | 43 |
+| `+vyom/+ui/documents.m` | 43 |
 | `+preprocessing/LoadSensorData.m` | 42 |
 | `+preprocessing/ProjectPaths.m` | 41 |
 | `+preprocessing/SensorDataContracts.m` | 41 |
+| `+resilience/RunExperiment.m` | 39 |
 | `+preprocessing/ProcessSensorTimestamps.m` | 38 |
-| `+resilience/RunExperiment.m` | 38 |
-| `+simulation/Channels.m` | 33 |
+| `+simulation/Channels.m` | 36 |
 | `+preprocessing/ExportPreprocessedData.m` | 33 |
-| `+preprocessing/BuildPreprocessingReport.m` | 31 |
-| `+preprocessing/InspectRun.m` | 30 |
-| `+resilience/ExperimentDiagnosticsView.m` | 26 |
-| `+simulation/RunPrediction.m` | 26 |
-| `+simulation/ExperimentLibrary.m` | 26 |
-| `+resilience/ValidateExperimentConfig.m` | 26 |
-| `+sensorsimulation/ValidateSensorSimulationInput.m` | 23 |
-| `+preprocessing/ValidatePreprocessingConfig.m` | 23 |
-| `+resilience/RunResilienceTests.m` | 22 |
-| `+resilience/ResilienceConfig.m` | 21 |
-| `+simulation/LoadExperiment.m` | 20 |
-| `+preprocessing/InspectSensorQuality.m` | 19 |
-| `+resilience/ExperimentResultsView.m` | 19 |
-| `+dynamics/AerodynamicMoments.m` | 18 |
-| `+estimation/BuildMeasurementTimeline.m` | 18 |
-| `+simulation/Registry.m` | 18 |
 
 ## All dependency edges
 
 | From | To | Type | Call sites |
 |---|---|---|---|
+| `+coordinates/DCM2Euler.m` | `VYOMAYAN.m` | call | 1 |
+| `+coordinates/DCM2Quaternion.m` | `VYOMAYAN.m` | call | 1 |
 | `+coordinates/ECEF2LLA.m` | `+coordinates/WGS84.m` | call | 1 |
+| `+coordinates/ECEF2LLA.m` | `VYOMAYAN.m` | call | 1 |
+| `+coordinates/Euler2DCM.m` | `VYOMAYAN.m` | call | 1 |
+| `+coordinates/Euler2Quaternion.m` | `VYOMAYAN.m` | call | 1 |
 | `+coordinates/LLA2ECEF.m` | `+coordinates/WGS84.m` | call | 1 |
+| `+coordinates/NED2ECEF.m` | `+vyom/+ui/flightCamera.m` | call | 1 |
+| `+coordinates/NormalizeQuaternion.m` | `VYOMAYAN.m` | call | 1 |
 | `+coordinates/PropagateQuaternion.m` | `+coordinates/NormalizeQuaternion.m` | call | 2 |
+| `+coordinates/PropagateQuaternion.m` | `VYOMAYAN.m` | call | 1 |
+| `+coordinates/Quaternion2DCM.m` | `VYOMAYAN.m` | call | 1 |
+| `+coordinates/Quaternion2Euler.m` | `VYOMAYAN.m` | call | 1 |
 | `+coordinates/QuaternionDerivative.m` | `+coordinates/SkewSymmetric.m` | call | 1 |
+| `+coordinates/QuaternionDerivative.m` | `VYOMAYAN.m` | call | 1 |
+| `+coordinates/SkewSymmetric.m` | `VYOMAYAN.m` | call | 1 |
 | `+dynamics/AerodynamicForces.m` | `+config/AircraftConfig.m` | call | 3 |
 | `+dynamics/AerodynamicForces.m` | `+dynamics/AerodynamicMoments.m` | call | 15 |
 | `+dynamics/AerodynamicForces.m` | `+dynamics/PropulsionModel.m` | call | 2 |
 | `+dynamics/AerodynamicForces.m` | `+resilience/RunResilienceTests.m` | call | 2 |
+| `+dynamics/AerodynamicForces.m` | `+vyom/+ui/configure.m` | call | 1 |
 | `+dynamics/AerodynamicMoments.m` | `+config/AircraftConfig.m` | call | 4 |
 | `+dynamics/AerodynamicMoments.m` | `+dynamics/AerodynamicForces.m` | call | 10 |
 | `+dynamics/AerodynamicMoments.m` | `+dynamics/PropulsionModel.m` | call | 2 |
 | `+dynamics/AerodynamicMoments.m` | `+resilience/RunResilienceTests.m` | call | 2 |
 | `+dynamics/AircraftDynamics6DOF.m` | `+dynamics/StateDerivatives.m` | call | 1 |
+| `+dynamics/AtmosphereModel.m` | `VYOMAYAN.m` | call | 1 |
 | `+dynamics/ForcesAndMoments.m` | `+coordinates/DCM2Quaternion.m` | call | 1 |
 | `+dynamics/ForcesAndMoments.m` | `+coordinates/Euler2DCM.m` | call | 1 |
 | `+dynamics/ForcesAndMoments.m` | `+dynamics/AerodynamicForces.m` | call | 1 |
@@ -67,6 +81,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+dynamics/GravityModel.m` | `+coordinates/NormalizeQuaternion.m` | call | 1 |
 | `+dynamics/GravityModel.m` | `+coordinates/Quaternion2DCM.m` | call | 1 |
 | `+dynamics/GravityModel.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
+| `+dynamics/GravityModel.m` | `VYOMAYAN.m` | call | 1 |
 | `+dynamics/PropulsionModel.m` | `+dynamics/AerodynamicForces.m` | call | 2 |
 | `+dynamics/PropulsionModel.m` | `+dynamics/AerodynamicMoments.m` | call | 2 |
 | `+dynamics/RotationalDynamics.m` | `+dynamics/ForcesAndMoments.m` | call | 1 |
@@ -91,7 +106,13 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/BuildEstimationReport.m` | `+simulation/LabScene.m` | call | 1 |
 | `+estimation/BuildEstimationReport.m` | `+simulation/Publish.m` | call | 1 |
 | `+estimation/BuildEstimationReport.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
+| `+estimation/BuildEstimationReport.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+estimation/BuildEstimationReport.m` | `+vyom/+ui/documents.m` | call | 1 |
+| `+estimation/BuildEstimationReport.m` | `+vyom/+ui/lab.m` | call | 2 |
+| `+estimation/BuildEstimationReport.m` | `VYOMAYAN.m` | call | 1 |
 | `+estimation/BuildInvestigationEvents.m` | `+estimation/ChiSquareQuantile.m` | call | 1 |
+| `+estimation/BuildInvestigationEvents.m` | `+vyom/+ui/chart.m` | call | 1 |
+| `+estimation/BuildInvestigationEvents.m` | `+vyom/+ui/resiliencePanel.m` | call | 12 |
 | `+estimation/BuildMeasurementTimeline.m` | `+resilience/ExperimentDiagnosticsView.m` | call | 5 |
 | `+estimation/BuildMeasurementTimeline.m` | `+resilience/RunResilienceTests.m` | call | 1 |
 | `+estimation/BuildNoiseModels.m` | `+estimation/AttitudeKinematics.m` | call | 1 |
@@ -101,6 +122,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/CalculateEstimationMetrics.m` | `+estimation/ChiSquareQuantile.m` | call | 1 |
 | `+estimation/CalculateEstimationMetrics.m` | `+estimation/RunSmoothing.m` | call | 5 |
 | `+estimation/CalculateEstimationMetrics.m` | `+estimation/StateDefinition.m` | call | 1 |
+| `+estimation/CalculateEstimationMetrics.m` | `VYOMAYAN.m` | call | 16 |
 | `+estimation/CalculateIntegrityIndex.m` | `+estimation/ChiSquareQuantile.m` | call | 2 |
 | `+estimation/CalculateNISPerType.m` | `+estimation/CalculateSensorContribution.m` | call | 2 |
 | `+estimation/CalculateNISPerType.m` | `+estimation/ChiSquareQuantile.m` | call | 2 |
@@ -108,13 +130,19 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/CalculateSensorContribution.m` | `+estimation/CalculateNISPerType.m` | call | 2 |
 | `+estimation/CalculateSensorContribution.m` | `+estimation/ChiSquareQuantile.m` | call | 1 |
 | `+estimation/CalculateSensorContribution.m` | `+simulation/LabScene.m` | call | 1 |
+| `+estimation/CalculateSensorContribution.m` | `+vyom/+ui/limits.m` | call | 1 |
+| `+estimation/CalculateSensorContribution.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+estimation/CalculateSensorContribution.m` | `ValidationLab/RunMonteCarlo.m` | call | 2 |
+| `+estimation/CompareEstimators.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `+estimation/ConsiderInitCrossCovariance.m` | `+estimation/InitializeState.m` | call | 1 |
+| `+estimation/ConsiderInitCrossCovariance.m` | `VYOMAYAN.m` | call | 2 |
 | `+estimation/ConsiderMeasurementUpdate.m` | `+simulation/LabScene.m` | call | 1 |
+| `+estimation/ConsiderMeasurementUpdate.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+estimation/ConsiderPredict.m` | `+coordinates/Euler2DCM.m` | call | 1 |
 | `+estimation/ConsiderPredict.m` | `+estimation/StateTransitionModel.m` | call | 1 |
 | `+estimation/ConvertLLA2NED.m` | `+coordinates/WGS84.m` | call | 1 |
 | `+estimation/ConvertLLA2NED.m` | `+estimation/ConvertNED2LLA.m` | call | 2 |
+| `+estimation/ConvertLLA2NED.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+estimation/ConvertNED2LLA.m` | `+coordinates/WGS84.m` | call | 1 |
 | `+estimation/ConvertNED2LLA.m` | `+estimation/ConvertLLA2NED.m` | call | 3 |
 | `+estimation/CreateEKF.m` | `+estimation/MeasurementJacobian.m` | call | 1 |
@@ -126,16 +154,23 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/CreateUKF.m` | `+estimation/StateDefinition.m` | call | 1 |
 | `+estimation/CreateUKF.m` | `+estimation/StateTransitionModel.m` | call | 1 |
 | `+estimation/DetectModelMismatch.m` | `+estimation/StateDefinition.m` | call | 1 |
+| `+estimation/DetectModelMismatch.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `+estimation/DiscoverRuns.m` | `+estimation/ProjectPaths.m` | call | 2 |
 | `+estimation/DiscoverRuns.m` | `+preprocessing/DiscoverRuns.m` | call | 1 |
+| `+estimation/DiscoverRuns.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+estimation/EstimationConfig.m` | `+resilience/GetResilienceExport.m` | call | 1 |
+| `+estimation/EstimationConfig.m` | `+vyom/+ui/sensors.m` | call | 1 |
 | `+estimation/EvaluateAgainstGroundTruth.m` | `+coordinates/Euler2DCM.m` | call | 1 |
 | `+estimation/EvaluateAgainstGroundTruth.m` | `+coordinates/Euler2Quaternion.m` | call | 1 |
 | `+estimation/EvaluateAgainstGroundTruth.m` | `+estimation/CalculateEstimationMetrics.m` | call | 1 |
 | `+estimation/EvaluateAgainstGroundTruth.m` | `+estimation/ConvertLLA2NED.m` | call | 1 |
 | `+estimation/EvaluateAgainstGroundTruth.m` | `+estimation/SlerpQuaternions.m` | call | 1 |
+| `+estimation/EvaluateAgainstGroundTruth.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+estimation/ExportEstimationResults.m` | `+estimation/StateDefinition.m` | call | 1 |
+| `+estimation/ExportEstimationResults.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `+estimation/ExportEstimationResults.m` | `+vyom/+ui/resiliencePanel.m` | call | 1 |
 | `+estimation/GetEstimationReport.m` | `+estimation/ProjectPaths.m` | call | 1 |
+| `+estimation/GetEstimationReport.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+estimation/InitializeConsider.m` | `+estimation/ConsiderInitCrossCovariance.m` | call | 1 |
 | `+estimation/InitializeState.m` | `+dynamics/GravityModel.m` | call | 1 |
 | `+estimation/InitializeState.m` | `+estimation/ConvertLLA2NED.m` | call | 1 |
@@ -144,6 +179,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/InitializeState.m` | `+estimation/WrapAngle.m` | call | 1 |
 | `+estimation/InitializeState.m` | `+simulation/RunPrediction.m` | call | 1 |
 | `+estimation/InitializeState.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
+| `+estimation/InitializeState.m` | `+vyom/+ui/faultResults.m` | call | 3 |
 | `+estimation/InspectRun.m` | `+estimation/BuildMeasurementTimeline.m` | call | 1 |
 | `+estimation/InspectRun.m` | `+estimation/LoadPreprocessedRun.m` | call | 1 |
 | `+estimation/InspectRun.m` | `+estimation/ProjectPaths.m` | call | 2 |
@@ -161,8 +197,10 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/MeasurementModel.m` | `+estimation/StateDefinition.m` | call | 1 |
 | `+estimation/MeasurementModel.m` | `+simulation/RunPrediction.m` | call | 1 |
 | `+estimation/MeasurementModel.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
+| `+estimation/MeasurementModel.m` | `VYOMAYAN.m` | call | 1 |
 | `+estimation/MonitorUpdate.m` | `+simulation/ExperimentLibrary.m` | call | 1 |
 | `+estimation/ProjectPaths.m` | `+preprocessing/ProjectPaths.m` | call | 1 |
+| `+estimation/ProtectVerticalConsiderCovariance.m` | `VYOMAYAN.m` | call | 1 |
 | `+estimation/RunFilter.m` | `+estimation/ChiSquareQuantile.m` | call | 1 |
 | `+estimation/RunFilter.m` | `+estimation/ConsiderInitCrossCovariance.m` | call | 1 |
 | `+estimation/RunFilter.m` | `+estimation/ConsiderMeasurementUpdate.m` | call | 1 |
@@ -183,8 +221,16 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/RunFilter.m` | `+simulation/LabScene.m` | call | 1 |
 | `+estimation/RunFilter.m` | `+simulation/Publish.m` | call | 1 |
 | `+estimation/RunFilter.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
+| `+estimation/RunFilter.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+estimation/RunFilter.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `+estimation/RunFilter.m` | `+vyom/+ui/reconstruction.m` | call | 1 |
+| `+estimation/RunFilter.m` | `VYOMAYAN.m` | call | 1 |
 | `+estimation/RunSmoothing.m` | `+estimation/CalculateEstimationMetrics.m` | call | 3 |
 | `+estimation/RunSmoothing.m` | `+estimation/StateDefinition.m` | call | 1 |
+| `+estimation/RunSmoothing.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+estimation/RunSmoothing.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `+estimation/RunSmoothing.m` | `+vyom/+ui/reconstruction.m` | call | 1 |
+| `+estimation/RunSmoothing.m` | `+vyom/+ui/sensors.m` | call | 1 |
 | `+estimation/RunStateReconstruction.m` | `+estimation/BuildDiagnostics.m` | call | 1 |
 | `+estimation/RunStateReconstruction.m` | `+estimation/BuildEstimationReport.m` | call | 1 |
 | `+estimation/RunStateReconstruction.m` | `+estimation/BuildInputProvenance.m` | call | 1 |
@@ -205,6 +251,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/RunStateReconstruction.m` | `+estimation/StateTransitionModel.m` | call | 1 |
 | `+estimation/RunStateReconstruction.m` | `+estimation/ValidateEstimationConfig.m` | call | 1 |
 | `+estimation/RunStateReconstruction.m` | `+estimation/ValidatePreprocessedRun.m` | call | 1 |
+| `+estimation/RunStateReconstruction.m` | `+vyom/+ui/graphTools.m` | call | 1 |
 | `+estimation/SensorHealthMonitor.m` | `+estimation/EstimationConfig.m` | call | 1 |
 | `+estimation/StateDefinition.m` | `+simulation/RunPrediction.m` | call | 1 |
 | `+estimation/StateTransitionJacobian.m` | `+estimation/AttitudeKinematics.m` | call | 1 |
@@ -212,6 +259,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+estimation/StateTransitionModel.m` | `+coordinates/Euler2DCM.m` | call | 1 |
 | `+estimation/StateTransitionModel.m` | `+dynamics/GravityModel.m` | call | 2 |
 | `+estimation/StateTransitionModel.m` | `+estimation/StateDefinition.m` | call | 1 |
+| `+estimation/StateTransitionModel.m` | `VYOMAYAN.m` | call | 1 |
 | `+flightscenario/BuildScenarioTimeline.m` | `+flightscenario/ScenarioConfig.m` | call | 1 |
 | `+flightscenario/BuildScenarioTimeline.m` | `+flightscenario/ValidateScenario.m` | call | 2 |
 | `+flightscenario/BuildScenarioTimeline.m` | `+flightscenario/WindProfile.m` | call | 2 |
@@ -231,6 +279,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+groundtruthtelemetry/BuildGroundTruthTelemetry.m` | `+groundtruthtelemetry/ValidateGroundTruthTelemetry.m` | call | 1 |
 | `+groundtruthtelemetry/BuildJSBSimScript.m` | `+flightscenario/BuildControlSchedule.m` | call | 1 |
 | `+groundtruthtelemetry/BuildJSBSimScript.m` | `+simulation/Schedule.m` | call | 1 |
+| `+groundtruthtelemetry/DetectTermination.m` | `+vyom/+ui/resiliencePanel.m` | call | 2 |
 | `+groundtruthtelemetry/GenerateGroundTruth.m` | `+groundtruthtelemetry/BuildJSBSimInitialization.m` | call | 1 |
 | `+groundtruthtelemetry/GenerateGroundTruth.m` | `+groundtruthtelemetry/BuildJSBSimOutput.m` | call | 1 |
 | `+groundtruthtelemetry/GenerateGroundTruth.m` | `+groundtruthtelemetry/BuildJSBSimRun.m` | call | 1 |
@@ -240,7 +289,11 @@ Total dependency edges: **772** (call / inherit / import).
 | `+noisemodels/AirspeedNoiseModel.m` | `+noisemodels/DeriveStreamSeed.m` | call | 1 |
 | `+noisemodels/BuildSensorNoiseModels.m` | `+noisemodels/SensorNoiseConfig.m` | call | 1 |
 | `+noisemodels/BuildSensorNoiseModels.m` | `+noisemodels/ValidateSensorNoiseConfig.m` | call | 1 |
+| `+noisemodels/DeriveStreamSeed.m` | `+vyom/+ui/resiliencePanel.m` | call | 1 |
+| `+noisemodels/DeriveStreamSeed.m` | `+vyom/+ui/sensors.m` | call | 1 |
+| `+noisemodels/DeriveStreamSeed.m` | `VYOMAYAN.m` | call | 1 |
 | `+noisemodels/GNSSBiasModel.m` | `+noisemodels/MakeAxisStreams.m` | call | 1 |
+| `+noisemodels/GNSSBiasModel.m` | `VYOMAYAN.m` | call | 2 |
 | `+noisemodels/GNSSNoiseModel.m` | `+noisemodels/MakeAxisStreams.m` | call | 2 |
 | `+noisemodels/GNSSNoiseModel.m` | `+noisemodels/RandnAxes.m` | call | 1 |
 | `+noisemodels/GenerateSensorNoise.m` | `+noisemodels/AirspeedNoiseModel.m` | call | 1 |
@@ -253,6 +306,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+noisemodels/GenerateSensorNoise.m` | `+noisemodels/SensorNoiseConfig.m` | call | 1 |
 | `+noisemodels/IMUBiasModel.m` | `+noisemodels/MakeAxisStreams.m` | call | 4 |
 | `+noisemodels/IMUBiasModel.m` | `+noisemodels/RandnAxes.m` | call | 4 |
+| `+noisemodels/IMUBiasModel.m` | `VYOMAYAN.m` | call | 2 |
 | `+noisemodels/IMUNoiseModel.m` | `+noisemodels/MakeAxisStreams.m` | call | 2 |
 | `+noisemodels/IMUNoiseModel.m` | `+noisemodels/RandnAxes.m` | call | 2 |
 | `+noisemodels/IMUScaleFactorModel.m` | `+noisemodels/MakeAxisStreams.m` | call | 2 |
@@ -261,28 +315,37 @@ Total dependency edges: **772** (call / inherit / import).
 | `+noisemodels/MagnetometerNoiseModel.m` | `+noisemodels/MakeAxisStreams.m` | call | 1 |
 | `+noisemodels/MagnetometerNoiseModel.m` | `+noisemodels/RandnAxes.m` | call | 1 |
 | `+noisemodels/MakeAxisStreams.m` | `+noisemodels/DeriveStreamSeed.m` | call | 2 |
+| `+noisemodels/RandnAxes.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+noisemodels/ValidateSensorNoiseConfig.m` | `+sensormodels/ValidateSensorConfig.m` | call | 7 |
 | `+noisemodels/ValidateSensorNoiseConfig.m` | `+sensorsimulation/ValidateSensorSimulationInput.m` | call | 7 |
 | `+preprocessing/BuildAlignedSensorData.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/BuildAlignedSensorData.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/BuildAlignedSensorData.m` | `+simulation/Channels.m` | call | 2 |
+| `+preprocessing/BuildAlignedSensorData.m` | `+vyom/+ui/configure.m` | call | 1 |
 | `+preprocessing/BuildPreprocessingReport.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/BuildPreprocessingReport.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
+| `+preprocessing/BuildPreprocessingReport.m` | `+vyom/+ui/flightCamera.m` | call | 1 |
+| `+preprocessing/BuildPreprocessingReport.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `+preprocessing/BuildPreprocessingReport.m` | `+vyom/+ui/resiliencePanel.m` | call | 1 |
 | `+preprocessing/DetectSensorOutliers.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/DetectSensorOutliers.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/DetectSensorOutliers.m` | `+resilience/RunResilienceTests.m` | call | 2 |
 | `+preprocessing/DetectSensorOutliers.m` | `+simulation/Channels.m` | call | 1 |
+| `+preprocessing/DetectSensorOutliers.m` | `+vyom/+ui/resiliencePanel.m` | call | 1 |
+| `+preprocessing/DetectSensorOutliers.m` | `+vyom/+ui/sensors.m` | call | 1 |
 | `+preprocessing/DiscoverRuns.m` | `+estimation/DiscoverRuns.m` | call | 1 |
 | `+preprocessing/DiscoverRuns.m` | `+preprocessing/InspectRun.m` | call | 9 |
 | `+preprocessing/DiscoverRuns.m` | `+preprocessing/PreprocessingConfig.m` | call | 1 |
 | `+preprocessing/DiscoverRuns.m` | `+preprocessing/ProjectPaths.m` | call | 1 |
 | `+preprocessing/DiscoverRuns.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/DiscoverRuns.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
+| `+preprocessing/DiscoverRuns.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+preprocessing/ExportPreprocessedData.m` | `+preprocessing/SensorDataContracts.m` | call | 5 |
 | `+preprocessing/ExportPreprocessedData.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/ExportPreprocessedData.m` | `+simulation/Channels.m` | call | 2 |
 | `+preprocessing/ExportPreprocessedData.m` | `+simulation/Registry.m` | call | 5 |
 | `+preprocessing/GetPreprocessingReport.m` | `+preprocessing/ProjectPaths.m` | call | 1 |
+| `+preprocessing/GetPreprocessingReport.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+preprocessing/InspectRun.m` | `+estimation/InspectRun.m` | call | 1 |
 | `+preprocessing/InspectRun.m` | `+preprocessing/DiscoverRuns.m` | call | 3 |
 | `+preprocessing/InspectRun.m` | `+preprocessing/LoadSensorData.m` | call | 8 |
@@ -290,6 +353,10 @@ Total dependency edges: **772** (call / inherit / import).
 | `+preprocessing/InspectRun.m` | `+preprocessing/ProjectPaths.m` | call | 1 |
 | `+preprocessing/InspectRun.m` | `+preprocessing/SensorDataContracts.m` | call | 4 |
 | `+preprocessing/InspectRun.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
+| `+preprocessing/InspectRun.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `+preprocessing/InspectRun.m` | `+vyom/+ui/reconstruction.m` | call | 2 |
+| `+preprocessing/InspectRun.m` | `+vyom/+ui/sensors.m` | call | 2 |
+| `+preprocessing/InspectRun.m` | `+vyom/+ui/telemetry.m` | call | 2 |
 | `+preprocessing/InspectSensorQuality.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/InspectSensorQuality.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/InspectSensorQuality.m` | `+simulation/Channels.m` | call | 1 |
@@ -300,8 +367,10 @@ Total dependency edges: **772** (call / inherit / import).
 | `+preprocessing/LoadSensorData.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/LoadSensorData.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/LoadSensorData.m` | `+simulation/Channels.m` | call | 1 |
+| `+preprocessing/LoadSensorData.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+preprocessing/NormalizeSensorSchema.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/NormalizeSensorSchema.m` | `+simulation/Channels.m` | call | 3 |
+| `+preprocessing/NormalizeSensorSchema.m` | `+vyom/+ui/configure.m` | call | 2 |
 | `+preprocessing/NormalizeSensorUnits.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/NormalizeSensorUnits.m` | `+simulation/Channels.m` | call | 1 |
 | `+preprocessing/PreprocessRun.m` | `+estimation/InspectRun.m` | call | 1 |
@@ -317,12 +386,14 @@ Total dependency edges: **772** (call / inherit / import).
 | `+preprocessing/PreprocessRun.m` | `+preprocessing/ProjectPaths.m` | call | 1 |
 | `+preprocessing/PreprocessRun.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/PreprocessRun.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
+| `+preprocessing/PreprocessRun.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+preprocessing/PreprocessingConfig.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/ProcessSensorTimestamps.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
 | `+preprocessing/ProcessSensorTimestamps.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 1 |
 | `+preprocessing/ProcessSensorTimestamps.m` | `+resilience/RunResilienceTests.m` | call | 2 |
 | `+preprocessing/ProjectPaths.m` | `+estimation/ProjectPaths.m` | call | 1 |
 | `+preprocessing/QualityFlags.m` | `+resilience/RunResilienceTests.m` | call | 1 |
+| `+preprocessing/QualityFlags.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `+preprocessing/RunPreprocessingStressTests.m` | `+preprocessing/BuildAlignedSensorData.m` | call | 12 |
 | `+preprocessing/RunPreprocessingStressTests.m` | `+preprocessing/BuildPreprocessingReport.m` | call | 6 |
 | `+preprocessing/RunPreprocessingStressTests.m` | `+preprocessing/DetectSensorOutliers.m` | call | 5 |
@@ -341,6 +412,11 @@ Total dependency edges: **772** (call / inherit / import).
 | `+preprocessing/RunPreprocessingStressTests.m` | `+preprocessing/SensorDataContracts.m` | call | 8 |
 | `+preprocessing/RunPreprocessingStressTests.m` | `+preprocessing/ValidatePreprocessingConfig.m` | call | 3 |
 | `+preprocessing/RunPreprocessingStressTests.m` | `+simulation/Channels.m` | call | 6 |
+| `+preprocessing/RunPreprocessingStressTests.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+preprocessing/RunPreprocessingStressTests.m` | `+vyom/+ui/reconstruction.m` | call | 1 |
+| `+preprocessing/RunPreprocessingStressTests.m` | `+vyom/+ui/sensors.m` | call | 1 |
+| `+preprocessing/RunPreprocessingStressTests.m` | `+vyom/+ui/simName.m` | call | 1 |
+| `+preprocessing/RunPreprocessingStressTests.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+preprocessing/RunPreprocessingTests.m` | `+config/AircraftConfig.m` | call | 1 |
 | `+preprocessing/RunPreprocessingTests.m` | `+preprocessing/BuildAlignedSensorData.m` | call | 31 |
 | `+preprocessing/RunPreprocessingTests.m` | `+preprocessing/BuildPreprocessingReport.m` | call | 23 |
@@ -364,14 +440,24 @@ Total dependency edges: **772** (call / inherit / import).
 | `+preprocessing/RunPreprocessingTests.m` | `+simulation/Channels.m` | call | 7 |
 | `+preprocessing/RunPreprocessingTests.m` | `+simulation/ExperimentLibrary.m` | call | 1 |
 | `+preprocessing/RunPreprocessingTests.m` | `+simulation/LabLayout.m` | call | 4 |
+| `+preprocessing/RunPreprocessingTests.m` | `+vyom/+ui/documents.m` | call | 4 |
+| `+preprocessing/RunPreprocessingTests.m` | `+vyom/+ui/faultResults.m` | call | 1 |
+| `+preprocessing/RunPreprocessingTests.m` | `+vyom/+ui/lab.m` | call | 2 |
+| `+preprocessing/RunPreprocessingTests.m` | `+vyom/+ui/telemetry.m` | call | 2 |
+| `+preprocessing/RunPreprocessingTests.m` | `VYOMAYAN.m` | call | 1 |
 | `+preprocessing/ValidatePreprocessingConfig.m` | `+preprocessing/SensorDataContracts.m` | call | 1 |
+| `+preprocessing/ValidatePreprocessingConfig.m` | `+vyom/+ui/configure.m` | call | 1 |
 | `+resilience/AnalyzeBranch.m` | `+estimation/BuildMeasurementTimeline.m` | call | 1 |
 | `+resilience/AnalyzeBranch.m` | `+estimation/CalculateNISPerType.m` | call | 1 |
 | `+resilience/AnalyzeBranch.m` | `+resilience/AnalyzeRecovery.m` | call | 1 |
 | `+resilience/AnalyzeBranch.m` | `+resilience/MonitorNavigationModes.m` | call | 1 |
 | `+resilience/AnalyzeBranch.m` | `+resilience/RunExperiment.m` | call | 31 |
 | `+resilience/AnalyzeBranch.m` | `+simulation/RunSimulationGUI.m` | call | 2 |
+| `+resilience/AnalyzeBranch.m` | `+vyom/+ui/metrics.m` | call | 1 |
 | `+resilience/AnalyzeRecovery.m` | `+resilience/MonitorNavigationModes.m` | call | 1 |
+| `+resilience/AnalyzeRecovery.m` | `+vyom/+ui/faultResults.m` | call | 1 |
+| `+resilience/AnalyzeRecovery.m` | `+vyom/+ui/sensors.m` | call | 1 |
+| `+resilience/AnalyzeRecovery.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+resilience/CompareBranches.m` | `+resilience/RunResilienceTests.m` | call | 1 |
 | `+resilience/ExperimentDiagnosticsView.m` | `+estimation/BuildMeasurementTimeline.m` | call | 10 |
 | `+resilience/ExperimentDiagnosticsView.m` | `+resilience/ExperimentResultsView.m` | call | 12 |
@@ -381,12 +467,17 @@ Total dependency edges: **772** (call / inherit / import).
 | `+resilience/ExportBlock12Handoff.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
 | `+resilience/ExportBlock12Handoff.m` | `ValidationLab/BuildValidationRun.m` | call | 3 |
 | `+resilience/GetResilienceExport.m` | `+resilience/LoadExperiment.m` | call | 1 |
+| `+resilience/GetResilienceExport.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `+resilience/LoadExperiment.m` | `+simulation/LoadExperiment.m` | call | 1 |
 | `+resilience/MonitorNavigationModes.m` | `+estimation/BuildMeasurementTimeline.m` | call | 1 |
+| `+resilience/MonitorNavigationModes.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+resilience/PrepareBranchSource.m` | `+resilience/normalizeSensorFaultKind.m` | call | 2 |
 | `+resilience/PrepareBranchSource.m` | `+simulation/LabScene.m` | call | 1 |
+| `+resilience/PrepareBranchSource.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `+resilience/PrepareBranchSource.m` | `+vyom/+ui/sensors.m` | call | 1 |
 | `+resilience/ResilienceConfig.m` | `+noisemodels/SensorNoiseConfig.m` | call | 1 |
 | `+resilience/ResilienceConfig.m` | `+simulation/ExperimentLibrary.m` | call | 2 |
+| `+resilience/ResilienceConfig.m` | `+vyom/+ui/catalog.m` | call | 2 |
 | `+resilience/ResilienceGUI.m` | `+resilience/ExperimentDiagnosticsView.m` | call | 2 |
 | `+resilience/ResilienceGUI.m` | `+resilience/ExperimentResultsView.m` | call | 2 |
 | `+resilience/ResilienceGUI.m` | `+resilience/LoadExperiment.m` | call | 1 |
@@ -395,7 +486,11 @@ Total dependency edges: **772** (call / inherit / import).
 | `+resilience/ResilienceGUI.m` | `+resilience/RunExperiment.m` | call | 1 |
 | `+resilience/ResilienceGUI.m` | `+resilience/RunResilienceMonteCarlo.m` | call | 1 |
 | `+resilience/ResilienceGUI.m` | `+resilience/ValidateExperimentConfig.m` | call | 2 |
+| `+resilience/ResilienceGUI.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `+resilience/ResiliencePlots.m` | `+simulation/LabLayout.m` | call | 5 |
+| `+resilience/ResiliencePlots.m` | `+vyom/+ui/library.m` | call | 5 |
+| `+resilience/ResiliencePlots.m` | `+vyom/+ui/limitationsPage.m` | call | 5 |
+| `+resilience/ResiliencePlots.m` | `VYOMAYAN.m` | call | 5 |
 | `+resilience/ResolveSourceBounds.m` | `+preprocessing/InspectRun.m` | call | 1 |
 | `+resilience/RunExperiment.m` | `+estimation/BuildMeasurementTimeline.m` | call | 1 |
 | `+resilience/RunExperiment.m` | `+estimation/EstimationConfig.m` | call | 1 |
@@ -415,12 +510,19 @@ Total dependency edges: **772** (call / inherit / import).
 | `+resilience/RunExperiment.m` | `+resilience/SaveExperiment.m` | call | 5 |
 | `+resilience/RunExperiment.m` | `+resilience/ValidateExperimentConfig.m` | call | 2 |
 | `+resilience/RunExperiment.m` | `+simulation/RunSimulationGUI.m` | call | 3 |
+| `+resilience/RunExperiment.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+resilience/RunExperiment.m` | `+vyom/+ui/faultResults.m` | call | 1 |
+| `+resilience/RunExperiment.m` | `+vyom/+ui/lab.m` | call | 2 |
+| `+resilience/RunExperiment.m` | `+vyom/+ui/pipeline.m` | call | 1 |
+| `+resilience/RunExperiment.m` | `+vyom/+ui/reconstruction.m` | call | 1 |
+| `+resilience/RunExperiment.m` | `+vyom/+ui/sensors.m` | call | 1 |
 | `+resilience/RunExperiment.m` | `RunFullPipeline.m` | call | 1 |
 | `+resilience/RunNavigationResilience.m` | `+resilience/LoadExperiment.m` | call | 1 |
 | `+resilience/RunNavigationResilience.m` | `+resilience/ResilienceConfig.m` | call | 1 |
 | `+resilience/RunNavigationResilience.m` | `+resilience/ResilienceGUI.m` | call | 2 |
 | `+resilience/RunNavigationResilience.m` | `+resilience/RunExperiment.m` | call | 1 |
 | `+resilience/RunNavigationResilience.m` | `+resilience/RunResilienceMonteCarlo.m` | call | 1 |
+| `+resilience/RunNavigationResilience.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `+resilience/RunResilienceMonteCarlo.m` | `+flightscenario/ScenarioConfig.m` | call | 1 |
 | `+resilience/RunResilienceMonteCarlo.m` | `+preprocessing/InspectRun.m` | call | 1 |
 | `+resilience/RunResilienceMonteCarlo.m` | `+resilience/LoadExperiment.m` | call | 2 |
@@ -429,6 +531,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+resilience/RunResilienceMonteCarlo.m` | `+resilience/RunResilienceTests.m` | call | 1 |
 | `+resilience/RunResilienceMonteCarlo.m` | `+resilience/SaveExperiment.m` | call | 1 |
 | `+resilience/RunResilienceMonteCarlo.m` | `+resilience/ValidateExperimentConfig.m` | call | 1 |
+| `+resilience/RunResilienceMonteCarlo.m` | `+vyom/+ui/pipeline.m` | call | 1 |
 | `+resilience/RunResilienceTests.m` | `+estimation/BuildMeasurementTimeline.m` | call | 1 |
 | `+resilience/RunResilienceTests.m` | `+estimation/EstimationConfig.m` | call | 2 |
 | `+resilience/RunResilienceTests.m` | `+estimation/GetEstimationReport.m` | call | 1 |
@@ -456,7 +559,12 @@ Total dependency edges: **772** (call / inherit / import).
 | `+resilience/RunResilienceTests.m` | `+resilience/normalizeSensorFaultKind.m` | call | 3 |
 | `+resilience/RunResilienceTests.m` | `+simulation/LabScene.m` | call | 1 |
 | `+resilience/RunResilienceTests.m` | `+simulation/RunSimulationGUI.m` | call | 4 |
+| `+resilience/RunResilienceTests.m` | `+vyom/+ui/faultResults.m` | call | 1 |
+| `+resilience/RunResilienceTests.m` | `+vyom/+ui/lab.m` | call | 4 |
+| `+resilience/RunResilienceTests.m` | `+vyom/+ui/resiliencePanel.m` | call | 142 |
 | `+resilience/RunResilienceTests.m` | `RunFullPipeline.m` | call | 4 |
+| `+resilience/RunResilienceTests.m` | `VYOMAYAN.m` | call | 2 |
+| `+resilience/SaveExperiment.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `+resilience/ValidateExperimentConfig.m` | `+resilience/ResilienceConfig.m` | call | 1 |
 | `+resilience/ValidateExperimentConfig.m` | `+resilience/RunResilienceTests.m` | call | 1 |
 | `+resilience/ValidateExperimentConfig.m` | `+resilience/normalizeSensorFaultKind.m` | call | 1 |
@@ -467,6 +575,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+sensormodels/BuildIdealSensorTelemetry.m` | `+sensormodels/GenerateIdealIMU.m` | call | 1 |
 | `+sensormodels/BuildIdealSensorTelemetry.m` | `+sensormodels/GenerateIdealMagnetometer.m` | call | 1 |
 | `+sensormodels/BuildIdealSensorTelemetry.m` | `+sensormodels/ValidateSensorConfig.m` | call | 1 |
+| `+sensormodels/BuildIdealSensorTelemetry.m` | `+vyom/+ui/configure.m` | call | 1 |
 | `+sensormodels/GenerateIdealAirData.m` | `+coordinates/Euler2Quaternion.m` | call | 1 |
 | `+sensormodels/GenerateIdealAirData.m` | `+coordinates/Quaternion2DCM.m` | call | 1 |
 | `+sensormodels/GenerateIdealAirData.m` | `+flightscenario/WindProfile.m` | call | 1 |
@@ -474,11 +583,14 @@ Total dependency edges: **772** (call / inherit / import).
 | `+sensormodels/GenerateIdealGNSS.m` | `+coordinates/Quaternion2DCM.m` | call | 1 |
 | `+sensormodels/GenerateIdealIMU.m` | `+coordinates/Euler2Quaternion.m` | call | 1 |
 | `+sensormodels/GenerateIdealIMU.m` | `+dynamics/GravityModel.m` | call | 1 |
+| `+sensormodels/GenerateIdealIMU.m` | `+vyom/+ui/configure.m` | call | 2 |
 | `+sensormodels/GenerateIdealMagnetometer.m` | `+coordinates/Euler2Quaternion.m` | call | 1 |
 | `+sensormodels/GenerateIdealMagnetometer.m` | `+coordinates/Quaternion2DCM.m` | call | 1 |
 | `+sensormodels/ValidateIdealSensorTelemetry.m` | `+sensorsimulation/ValidateSensorSimulationInput.m` | call | 5 |
+| `+sensormodels/ValidateIdealSensorTelemetry.m` | `+vyom/+ui/configure.m` | call | 2 |
 | `+sensormodels/ValidateSensorConfig.m` | `+noisemodels/ValidateSensorNoiseConfig.m` | call | 9 |
 | `+sensormodels/ValidateSensorConfig.m` | `+sensorsimulation/ValidateSensorSimulationInput.m` | call | 9 |
+| `+sensormodels/ValidateSensorConfig.m` | `+vyom/+ui/configure.m` | call | 1 |
 | `+sensorsimulation/ApplySensorSimulation.m` | `+sensorsimulation/SimulateAirspeed.m` | call | 1 |
 | `+sensorsimulation/ApplySensorSimulation.m` | `+sensorsimulation/SimulateGNSS.m` | call | 1 |
 | `+sensorsimulation/ApplySensorSimulation.m` | `+sensorsimulation/SimulateIMU.m` | call | 1 |
@@ -501,6 +613,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/AcceptanceTests.m` | `+simulation/RunSimulationGUI.m` | call | 27 |
 | `+simulation/AcceptanceTests.m` | `+simulation/SafePath.m` | call | 1 |
 | `+simulation/AcceptanceTests.m` | `+simulation/UsabilityTests.m` | call | 1 |
+| `+simulation/AcceptanceTests.m` | `+vyom/+ui/resiliencePanel.m` | call | 25 |
 | `+simulation/CoreTests.m` | `+flightscenario/BuildScenarioTimeline.m` | call | 1 |
 | `+simulation/CoreTests.m` | `+flightscenario/ScenarioConfig.m` | call | 1 |
 | `+simulation/CoreTests.m` | `+simulation/CheckReplay.m` | call | 1 |
@@ -529,6 +642,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/CreateExperiment.m` | `+simulation/SafePath.m` | call | 5 |
 | `+simulation/CreateExperiment.m` | `+simulation/Track.m` | call | 2 |
 | `+simulation/Digest.m` | `+simulation/LabScene.m` | call | 3 |
+| `+simulation/Digest.m` | `+vyom/+ui/lab.m` | call | 3 |
 | `+simulation/DiscoverExperiments.m` | `+simulation/Registry.m` | call | 1 |
 | `+simulation/DiscoverExperiments.m` | `+simulation/SafePath.m` | call | 3 |
 | `+simulation/DisplayNavigation.m` | `+estimation/ConvertLLA2NED.m` | call | 1 |
@@ -537,13 +651,25 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/ExperimentCatalog.m` | `+simulation/ExperimentLibrary.m` | call | 4 |
 | `+simulation/ExperimentCatalog.m` | `+simulation/Registry.m` | call | 1 |
 | `+simulation/ExperimentCatalog.m` | `+simulation/SafePath.m` | call | 1 |
+| `+simulation/ExperimentCatalog.m` | `+vyom/+ui/catalog.m` | call | 2 |
+| `+simulation/ExperimentCatalog.m` | `+vyom/+ui/simName.m` | call | 3 |
 | `+simulation/ExperimentLibrary.m` | `+simulation/DiscoverExperiments.m` | call | 1 |
 | `+simulation/ExperimentLibrary.m` | `+simulation/ExperimentCatalog.m` | call | 6 |
 | `+simulation/ExperimentLibrary.m` | `+simulation/Fingerprint.m` | call | 1 |
 | `+simulation/ExperimentLibrary.m` | `+simulation/LabLayout.m` | call | 1 |
 | `+simulation/ExperimentLibrary.m` | `+simulation/RunSimulationGUI.m` | call | 8 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/catalog.m` | call | 5 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/chart.m` | call | 1 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/documents.m` | call | 1 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/faultResults.m` | call | 1 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/lab.m` | call | 4 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/library.m` | call | 3 |
+| `+simulation/ExperimentLibrary.m` | `+vyom/+ui/resiliencePanel.m` | call | 4 |
 | `+simulation/ExperimentLibrary.m` | `RunFullPipeline.m` | call | 2 |
+| `+simulation/ExperimentName.m` | `+vyom/+ui/faultResults.m` | call | 6 |
+| `+simulation/ExperimentName.m` | `+vyom/+ui/lab.m` | call | 6 |
 | `+simulation/FileSHA256.m` | `+simulation/LabScene.m` | call | 1 |
+| `+simulation/FileSHA256.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+simulation/Fingerprint.m` | `+simulation/Digest.m` | call | 1 |
 | `+simulation/Fingerprint.m` | `+simulation/SafePath.m` | call | 4 |
 | `+simulation/Flight.m` | `+flightscenario/BuildScenarioTimeline.m` | call | 1 |
@@ -586,12 +712,29 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/LabControls.m` | `+simulation/NavEvents.m` | call | 1 |
 | `+simulation/LabControls.m` | `+simulation/Schedule.m` | call | 1 |
 | `+simulation/LabLayout.m` | `+simulation/Channels.m` | call | 2 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/chart.m` | call | 1 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/configure.m` | call | 16 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/documents.m` | call | 11 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/graphTools.m` | call | 15 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/lab.m` | call | 60 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/library.m` | call | 47 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/limitationsPage.m` | call | 47 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/resiliencePanel.m` | call | 59 |
+| `+simulation/LabLayout.m` | `+vyom/+ui/sensors.m` | call | 12 |
+| `+simulation/LabLayout.m` | `VYOMAYAN.m` | call | 47 |
 | `+simulation/LabScene.m` | `+coordinates/Quaternion2DCM.m` | call | 1 |
 | `+simulation/LabScene.m` | `+simulation/DisplayNavigation.m` | call | 3 |
 | `+simulation/LabScene.m` | `+simulation/FlightView.m` | call | 1 |
 | `+simulation/LabScene.m` | `+simulation/LabLayout.m` | call | 1 |
 | `+simulation/LabScene.m` | `+simulation/RunPrediction.m` | call | 2 |
 | `+simulation/LabScene.m` | `+simulation/TrimInfo.m` | call | 1 |
+| `+simulation/LabScene.m` | `+vyom/+ui/documents.m` | call | 10 |
+| `+simulation/LabScene.m` | `+vyom/+ui/lab.m` | call | 15 |
+| `+simulation/LabScene.m` | `+vyom/+ui/library.m` | call | 1 |
+| `+simulation/LabScene.m` | `+vyom/+ui/limitationsPage.m` | call | 11 |
+| `+simulation/LabScene.m` | `+vyom/+ui/limits.m` | call | 2 |
+| `+simulation/LabScene.m` | `+vyom/+ui/telemetry.m` | call | 1 |
+| `+simulation/LabScene.m` | `VYOMAYAN.m` | call | 1 |
 | `+simulation/LoadExperiment.m` | `+resilience/LoadExperiment.m` | call | 1 |
 | `+simulation/LoadExperiment.m` | `+simulation/Digest.m` | call | 1 |
 | `+simulation/LoadExperiment.m` | `+simulation/FileSHA256.m` | call | 1 |
@@ -600,6 +743,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/LocalResponse.m` | `+simulation/Event.m` | call | 2 |
 | `+simulation/LocalResponse.m` | `+simulation/Flight.m` | call | 2 |
 | `+simulation/LocalResponse.m` | `+simulation/LoadExperiment.m` | call | 1 |
+| `+simulation/LocalResponse.m` | `+vyom/+ui/chart.m` | call | 1 |
 | `+simulation/NavEvents.m` | `+resilience/ResilienceConfig.m` | call | 1 |
 | `+simulation/NavEvents.m` | `+resilience/ValidateExperimentConfig.m` | call | 1 |
 | `+simulation/NavRead.m` | `+estimation/GetEstimationReport.m` | call | 1 |
@@ -609,6 +753,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/NavTests.m` | `+simulation/Navigate.m` | call | 1 |
 | `+simulation/NavTests.m` | `+simulation/Registry.m` | call | 4 |
 | `+simulation/NavTests.m` | `+simulation/Workspace.m` | call | 1 |
+| `+simulation/NavTests.m` | `+vyom/+ui/graphTools.m` | call | 1 |
 | `+simulation/Navigate.m` | `+estimation/BuildMeasurementTimeline.m` | call | 1 |
 | `+simulation/Navigate.m` | `+estimation/EstimationConfig.m` | call | 1 |
 | `+simulation/Navigate.m` | `+estimation/LoadPreprocessedRun.m` | call | 1 |
@@ -648,6 +793,10 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/PlotAnalysis.m` | `+simulation/DisplayNavigation.m` | call | 2 |
 | `+simulation/PlotAnalysis.m` | `+simulation/LabLayout.m` | call | 1 |
 | `+simulation/PlotAnalysis.m` | `+simulation/TrimInfo.m` | call | 2 |
+| `+simulation/PlotAnalysis.m` | `+vyom/+ui/lab.m` | call | 6 |
+| `+simulation/PlotAnalysis.m` | `+vyom/+ui/library.m` | call | 1 |
+| `+simulation/PlotAnalysis.m` | `+vyom/+ui/limitationsPage.m` | call | 1 |
+| `+simulation/PlotAnalysis.m` | `VYOMAYAN.m` | call | 5 |
 | `+simulation/PredTests.m` | `+simulation/PredMotion.m` | call | 3 |
 | `+simulation/PredTests.m` | `+simulation/RunPrediction.m` | call | 13 |
 | `+simulation/Publish.m` | `+simulation/Digest.m` | call | 1 |
@@ -656,10 +805,13 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/Publish.m` | `+simulation/Registry.m` | call | 1 |
 | `+simulation/Publish.m` | `+simulation/RunBranch.m` | call | 1 |
 | `+simulation/Publish.m` | `+simulation/SafePath.m` | call | 1 |
+| `+simulation/Publish.m` | `+vyom/+ui/catalog.m` | call | 4 |
+| `+simulation/Publish.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+simulation/RefinementTests.m` | `+simulation/CheckReplay.m` | call | 1 |
 | `+simulation/RefinementTests.m` | `+simulation/CompareTrajectories.m` | call | 1 |
 | `+simulation/RefinementTests.m` | `+simulation/Event.m` | call | 1 |
 | `+simulation/RefinementTests.m` | `+simulation/Flight.m` | call | 1 |
+| `+simulation/RefinementTests.m` | `+vyom/+ui/reconstruction.m` | call | 8 |
 | `+simulation/Registry.m` | `+preprocessing/ExportPreprocessedData.m` | call | 3 |
 | `+simulation/Registry.m` | `+simulation/ExperimentName.m` | call | 1 |
 | `+simulation/Registry.m` | `+simulation/NavTests.m` | call | 3 |
@@ -686,6 +838,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/RunBranch.m` | `+simulation/Schedule.m` | call | 1 |
 | `+simulation/RunBranch.m` | `+simulation/VerifiedEquivalent.m` | call | 1 |
 | `+simulation/RunBranch.m` | `+simulation/Workspace.m` | call | 1 |
+| `+simulation/RunBranch.m` | `+vyom/+ui/lab.m` | call | 2 |
 | `+simulation/RunPrediction.m` | `+simulation/PredMotion.m` | call | 3 |
 | `+simulation/RunSimulationGUI.m` | `+resilience/RunResilienceTests.m` | call | 1 |
 | `+simulation/RunSimulationGUI.m` | `+resilience/ValidateExperimentConfig.m` | call | 3 |
@@ -706,10 +859,21 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/RunSimulationGUI.m` | `+simulation/SafePath.m` | call | 4 |
 | `+simulation/RunSimulationGUI.m` | `+simulation/TrimInfo.m` | call | 1 |
 | `+simulation/RunSimulationGUI.m` | `+simulation/VerifyExperiment.m` | call | 1 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/catalog.m` | call | 7 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/chart.m` | call | 3 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/faultResults.m` | call | 9 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/flightCamera.m` | call | 2 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/lab.m` | call | 35 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/library.m` | call | 9 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/limits.m` | call | 1 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/resiliencePanel.m` | call | 12 |
+| `+simulation/RunSimulationGUI.m` | `+vyom/+ui/sensors.m` | call | 1 |
 | `+simulation/RunSimulationGUI.m` | `RunFullPipeline.m` | call | 3 |
+| `+simulation/RunSimulationGUI.m` | `VYOMAYAN.m` | call | 40 |
 | `+simulation/RunSimulationMonteCarlo.m` | `+simulation/PredMotion.m` | call | 2 |
 | `+simulation/RunSimulationMonteCarlo.m` | `+simulation/PredStatistics.m` | call | 1 |
 | `+simulation/Schedule.m` | `+simulation/Channels.m` | call | 1 |
+| `+simulation/Schedule.m` | `+vyom/+ui/chart.m` | call | 2 |
 | `+simulation/SourceTests.m` | `+simulation/CheckReplay.m` | call | 1 |
 | `+simulation/SourceTests.m` | `+simulation/CreateExperiment.m` | call | 1 |
 | `+simulation/SourceTests.m` | `+simulation/SafePath.m` | call | 2 |
@@ -729,14 +893,177 @@ Total dependency edges: **772** (call / inherit / import).
 | `+simulation/UsabilityTests.m` | `+simulation/PlotAnalysis.m` | call | 1 |
 | `+simulation/UsabilityTests.m` | `+simulation/Registry.m` | call | 2 |
 | `+simulation/UsabilityTests.m` | `+simulation/TrimInfo.m` | call | 1 |
+| `+simulation/UsabilityTests.m` | `+vyom/+ui/documents.m` | call | 1 |
+| `+simulation/UsabilityTests.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `+simulation/VerifiedEquivalent.m` | `+sensorsimulation/SensorSimulationConfig.m` | call | 1 |
 | `+simulation/VerifiedEquivalent.m` | `+simulation/Publish.m` | call | 1 |
+| `+simulation/VerifiedEquivalent.m` | `+vyom/+ui/catalog.m` | call | 1 |
 | `+simulation/VerifyExperiment.m` | `+simulation/Digest.m` | call | 1 |
 | `+simulation/VerifyExperiment.m` | `+simulation/FileSHA256.m` | call | 1 |
 | `+simulation/VerifyExperiment.m` | `+simulation/Fingerprint.m` | call | 1 |
 | `+simulation/VerifyExperiment.m` | `+simulation/Registry.m` | call | 1 |
 | `+simulation/VerifyExperiment.m` | `+simulation/VerifiedEquivalent.m` | call | 1 |
 | `+simulation/Workspace.m` | `+simulation/SafePath.m` | call | 1 |
+| `+vyom/+ui/catalog.m` | `+simulation/ExperimentCatalog.m` | call | 3 |
+| `+vyom/+ui/catalog.m` | `+simulation/ExperimentLibrary.m` | call | 4 |
+| `+vyom/+ui/catalog.m` | `+simulation/Publish.m` | call | 9 |
+| `+vyom/+ui/catalog.m` | `+simulation/RunSimulationGUI.m` | call | 2 |
+| `+vyom/+ui/catalog.m` | `+vyom/+ui/reconstruction.m` | call | 4 |
+| `+vyom/+ui/catalog.m` | `+vyom/+ui/sensors.m` | call | 4 |
+| `+vyom/+ui/catalog.m` | `+vyom/+ui/simName.m` | call | 1 |
+| `+vyom/+ui/catalog.m` | `+vyom/+ui/telemetry.m` | call | 1 |
+| `+vyom/+ui/chart.m` | `+simulation/LabLayout.m` | call | 1 |
+| `+vyom/+ui/chart.m` | `+simulation/RunSimulationGUI.m` | call | 1 |
+| `+vyom/+ui/chart.m` | `+vyom/+ui/configure.m` | call | 3 |
+| `+vyom/+ui/chart.m` | `+vyom/+ui/graphTools.m` | call | 5 |
+| `+vyom/+ui/chart.m` | `+vyom/+ui/lab.m` | call | 6 |
+| `+vyom/+ui/chart.m` | `+vyom/+ui/library.m` | call | 2 |
+| `+vyom/+ui/chart.m` | `+vyom/+ui/limitationsPage.m` | call | 1 |
+| `+vyom/+ui/chart.m` | `VYOMAYAN.m` | call | 6 |
+| `+vyom/+ui/configure.m` | `+flightscenario/ScenarioConfig.m` | call | 1 |
+| `+vyom/+ui/configure.m` | `+noisemodels/SensorNoiseConfig.m` | call | 1 |
+| `+vyom/+ui/configure.m` | `+simulation/LabLayout.m` | call | 4 |
+| `+vyom/+ui/configure.m` | `+simulation/LabScene.m` | call | 1 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/chart.m` | call | 4 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/graphTools.m` | call | 4 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/lab.m` | call | 8 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/limits.m` | call | 1 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/pipeline.m` | call | 1 |
+| `+vyom/+ui/configure.m` | `+vyom/+ui/resiliencePanel.m` | call | 6 |
+| `+vyom/+ui/configure.m` | `VYOMAYAN.m` | call | 5 |
+| `+vyom/+ui/documents.m` | `+dynamics/AerodynamicForces.m` | call | 1 |
+| `+vyom/+ui/documents.m` | `+dynamics/AerodynamicMoments.m` | call | 1 |
+| `+vyom/+ui/documents.m` | `+simulation/LabLayout.m` | call | 3 |
+| `+vyom/+ui/documents.m` | `+vyom/+ui/chart.m` | call | 1 |
+| `+vyom/+ui/documents.m` | `+vyom/+ui/lab.m` | call | 5 |
+| `+vyom/+ui/documents.m` | `+vyom/+ui/limitationsPage.m` | call | 3 |
+| `+vyom/+ui/documents.m` | `VYOMAYAN.m` | call | 3 |
+| `+vyom/+ui/faultCatalog.m` | `+vyom/+ui/faultResults.m` | call | 10 |
+| `+vyom/+ui/faultResults.m` | `+resilience/LoadExperiment.m` | call | 1 |
+| `+vyom/+ui/faultResults.m` | `+simulation/ExperimentName.m` | call | 32 |
+| `+vyom/+ui/faultResults.m` | `+simulation/LabLayout.m` | call | 18 |
+| `+vyom/+ui/faultResults.m` | `+simulation/RunSimulationGUI.m` | call | 4 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/chart.m` | call | 1 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/configure.m` | call | 3 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/faultCatalog.m` | call | 9 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/graphTools.m` | call | 3 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/lab.m` | call | 42 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/library.m` | call | 17 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/limitationsPage.m` | call | 15 |
+| `+vyom/+ui/faultResults.m` | `+vyom/+ui/resiliencePanel.m` | call | 15 |
+| `+vyom/+ui/faultResults.m` | `VYOMAYAN.m` | call | 18 |
+| `+vyom/+ui/flightCamera.m` | `+simulation/ExperimentLibrary.m` | call | 3 |
+| `+vyom/+ui/flightCamera.m` | `+simulation/RunSimulationGUI.m` | call | 4 |
+| `+vyom/+ui/flightCamera.m` | `+vyom/+ui/resiliencePanel.m` | call | 3 |
+| `+vyom/+ui/flightCamera.m` | `VYOMAYAN.m` | call | 1 |
+| `+vyom/+ui/graphTools.m` | `+simulation/LabLayout.m` | call | 7 |
+| `+vyom/+ui/graphTools.m` | `+simulation/SafePath.m` | call | 1 |
+| `+vyom/+ui/graphTools.m` | `+vyom/+ui/chart.m` | call | 3 |
+| `+vyom/+ui/graphTools.m` | `+vyom/+ui/configure.m` | call | 7 |
+| `+vyom/+ui/graphTools.m` | `+vyom/+ui/lab.m` | call | 8 |
+| `+vyom/+ui/graphTools.m` | `+vyom/+ui/resiliencePanel.m` | call | 7 |
+| `+vyom/+ui/graphTools.m` | `VYOMAYAN.m` | call | 3 |
+| `+vyom/+ui/lab.m` | `+simulation/Channels.m` | call | 3 |
+| `+vyom/+ui/lab.m` | `+simulation/CompareTrajectories.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/CreateExperiment.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/DiscoverExperiments.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/ExperimentLibrary.m` | call | 7 |
+| `+vyom/+ui/lab.m` | `+simulation/ExperimentName.m` | call | 12 |
+| `+vyom/+ui/lab.m` | `+simulation/ImportNavigation.m` | call | 2 |
+| `+vyom/+ui/lab.m` | `+simulation/LabControls.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/LabLayout.m` | call | 64 |
+| `+vyom/+ui/lab.m` | `+simulation/LabScene.m` | call | 6 |
+| `+vyom/+ui/lab.m` | `+simulation/LabTiming.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/LoadExperiment.m` | call | 3 |
+| `+vyom/+ui/lab.m` | `+simulation/LocalResponse.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/PlotAnalysis.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/Preview.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/RunBranch.m` | call | 2 |
+| `+vyom/+ui/lab.m` | `+simulation/RunSimulationGUI.m` | call | 28 |
+| `+vyom/+ui/lab.m` | `+simulation/SafePath.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/TrimInfo.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+simulation/VerifyExperiment.m` | call | 2 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/catalog.m` | call | 4 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/chart.m` | call | 7 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/configure.m` | call | 31 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/describeFields.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/documents.m` | call | 11 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/faultResults.m` | call | 12 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/flightCamera.m` | call | 12 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/graphTools.m` | call | 26 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/library.m` | call | 23 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/limitationsPage.m` | call | 28 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/metrics.m` | call | 1 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/resiliencePanel.m` | call | 88 |
+| `+vyom/+ui/lab.m` | `+vyom/+ui/simName.m` | call | 5 |
+| `+vyom/+ui/lab.m` | `VYOMAYAN.m` | call | 62 |
+| `+vyom/+ui/library.m` | `+simulation/ExperimentLibrary.m` | call | 2 |
+| `+vyom/+ui/library.m` | `+simulation/LabLayout.m` | call | 16 |
+| `+vyom/+ui/library.m` | `+simulation/RunSimulationGUI.m` | call | 6 |
+| `+vyom/+ui/library.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `+vyom/+ui/library.m` | `+vyom/+ui/chart.m` | call | 3 |
+| `+vyom/+ui/library.m` | `+vyom/+ui/faultResults.m` | call | 4 |
+| `+vyom/+ui/library.m` | `+vyom/+ui/lab.m` | call | 9 |
+| `+vyom/+ui/library.m` | `+vyom/+ui/limitationsPage.m` | call | 16 |
+| `+vyom/+ui/library.m` | `+vyom/+ui/resiliencePanel.m` | call | 9 |
+| `+vyom/+ui/library.m` | `VYOMAYAN.m` | call | 24 |
+| `+vyom/+ui/limitationsPage.m` | `+simulation/LabLayout.m` | call | 17 |
+| `+vyom/+ui/limitationsPage.m` | `+simulation/LabScene.m` | call | 1 |
+| `+vyom/+ui/limitationsPage.m` | `+vyom/+ui/documents.m` | call | 3 |
+| `+vyom/+ui/limitationsPage.m` | `+vyom/+ui/flightCamera.m` | call | 1 |
+| `+vyom/+ui/limitationsPage.m` | `+vyom/+ui/lab.m` | call | 13 |
+| `+vyom/+ui/limitationsPage.m` | `+vyom/+ui/library.m` | call | 17 |
+| `+vyom/+ui/limitationsPage.m` | `+vyom/+ui/limits.m` | call | 1 |
+| `+vyom/+ui/limitationsPage.m` | `+vyom/+ui/resiliencePanel.m` | call | 10 |
+| `+vyom/+ui/limitationsPage.m` | `VYOMAYAN.m` | call | 19 |
+| `+vyom/+ui/limits.m` | `+simulation/LabScene.m` | call | 1 |
+| `+vyom/+ui/metrics.m` | `+vyom/+ui/lab.m` | call | 3 |
+| `+vyom/+ui/metrics.m` | `+vyom/+ui/telemetry.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+estimation/EstimationConfig.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+estimation/GetEstimationReport.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+estimation/RunStateReconstruction.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+preprocessing/GetPreprocessingReport.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+preprocessing/PreprocessRun.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+preprocessing/PreprocessingConfig.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `+simulation/CreateExperiment.m` | call | 1 |
+| `+vyom/+ui/pipeline.m` | `VYOMAYAN.m` | call | 4 |
+| `+vyom/+ui/pipeline.m` | `production/GenerateProductionRun.m` | call | 1 |
+| `+vyom/+ui/reconstruction.m` | `+vyom/+ui/catalog.m` | call | 2 |
+| `+vyom/+ui/reconstruction.m` | `+vyom/+ui/sensors.m` | call | 21 |
+| `+vyom/+ui/reconstruction.m` | `+vyom/+ui/telemetry.m` | call | 18 |
+| `+vyom/+ui/resiliencePanel.m` | `+estimation/BuildInvestigationEvents.m` | call | 2 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/LoadExperiment.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/ResilienceConfig.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/ResolveSourceBounds.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/RunExperiment.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/RunResilienceMonteCarlo.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/RunResilienceTests.m` | call | 8 |
+| `+vyom/+ui/resiliencePanel.m` | `+resilience/ValidateExperimentConfig.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+simulation/ExperimentLibrary.m` | call | 10 |
+| `+vyom/+ui/resiliencePanel.m` | `+simulation/LabLayout.m` | call | 49 |
+| `+vyom/+ui/resiliencePanel.m` | `+simulation/RunSimulationGUI.m` | call | 8 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/catalog.m` | call | 5 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/configure.m` | call | 11 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/describeFields.m` | call | 4 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/faultCatalog.m` | call | 1 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/faultResults.m` | call | 2 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/graphTools.m` | call | 6 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/lab.m` | call | 37 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/library.m` | call | 42 |
+| `+vyom/+ui/resiliencePanel.m` | `+vyom/+ui/limitationsPage.m` | call | 42 |
+| `+vyom/+ui/resiliencePanel.m` | `VYOMAYAN.m` | call | 50 |
+| `+vyom/+ui/sensors.m` | `+sensormodels/BuildSensorTimeline.m` | call | 1 |
+| `+vyom/+ui/sensors.m` | `+simulation/LabLayout.m` | call | 5 |
+| `+vyom/+ui/sensors.m` | `+vyom/+ui/catalog.m` | call | 2 |
+| `+vyom/+ui/sensors.m` | `+vyom/+ui/reconstruction.m` | call | 19 |
+| `+vyom/+ui/sensors.m` | `+vyom/+ui/telemetry.m` | call | 15 |
+| `+vyom/+ui/simName.m` | `+simulation/ExperimentCatalog.m` | call | 3 |
+| `+vyom/+ui/telemetry.m` | `+simulation/ExperimentCatalog.m` | call | 5 |
+| `+vyom/+ui/telemetry.m` | `+simulation/Track.m` | call | 1 |
+| `+vyom/+ui/telemetry.m` | `+simulation/TrimInfo.m` | call | 1 |
+| `+vyom/+ui/telemetry.m` | `+vyom/+ui/reconstruction.m` | call | 21 |
+| `+vyom/+ui/telemetry.m` | `+vyom/+ui/sensors.m` | call | 21 |
 | `RunFullPipeline.m` | `+estimation/EstimationConfig.m` | call | 1 |
 | `RunFullPipeline.m` | `+estimation/RunStateReconstruction.m` | call | 1 |
 | `RunFullPipeline.m` | `+preprocessing/DiscoverRuns.m` | call | 3 |
@@ -755,7 +1082,35 @@ Total dependency edges: **772** (call / inherit / import).
 | `RunFullPipeline.m` | `+simulation/LoadExperiment.m` | call | 1 |
 | `RunFullPipeline.m` | `+simulation/RunPrediction.m` | call | 3 |
 | `RunFullPipeline.m` | `+simulation/RunSimulationGUI.m` | call | 5 |
+| `RunFullPipeline.m` | `+vyom/+ui/catalog.m` | call | 3 |
+| `RunFullPipeline.m` | `+vyom/+ui/faultResults.m` | call | 4 |
+| `RunFullPipeline.m` | `+vyom/+ui/reconstruction.m` | call | 1 |
 | `RunFullPipeline.m` | `production/GenerateProductionRun.m` | call | 1 |
+| `VYOMAYAN.m` | `+estimation/GetEstimationReport.m` | call | 1 |
+| `VYOMAYAN.m` | `+preprocessing/GetPreprocessingReport.m` | call | 1 |
+| `VYOMAYAN.m` | `+resilience/LoadExperiment.m` | call | 1 |
+| `VYOMAYAN.m` | `+simulation/DiscoverExperiments.m` | call | 1 |
+| `VYOMAYAN.m` | `+simulation/ExperimentCatalog.m` | call | 1 |
+| `VYOMAYAN.m` | `+simulation/ExperimentLibrary.m` | call | 1 |
+| `VYOMAYAN.m` | `+simulation/GetSimulationExport.m` | call | 2 |
+| `VYOMAYAN.m` | `+simulation/LabLayout.m` | call | 31 |
+| `VYOMAYAN.m` | `+simulation/RunSimulationGUI.m` | call | 20 |
+| `VYOMAYAN.m` | `+simulation/SafePath.m` | call | 1 |
+| `VYOMAYAN.m` | `+simulation/VerifyExperiment.m` | call | 1 |
+| `VYOMAYAN.m` | `+vyom/+ui/catalog.m` | call | 1 |
+| `VYOMAYAN.m` | `+vyom/+ui/chart.m` | call | 4 |
+| `VYOMAYAN.m` | `+vyom/+ui/configure.m` | call | 2 |
+| `VYOMAYAN.m` | `+vyom/+ui/documents.m` | call | 1 |
+| `VYOMAYAN.m` | `+vyom/+ui/flightCamera.m` | call | 9 |
+| `VYOMAYAN.m` | `+vyom/+ui/lab.m` | call | 28 |
+| `VYOMAYAN.m` | `+vyom/+ui/library.m` | call | 32 |
+| `VYOMAYAN.m` | `+vyom/+ui/limitationsPage.m` | call | 32 |
+| `VYOMAYAN.m` | `+vyom/+ui/readiness.m` | call | 2 |
+| `VYOMAYAN.m` | `+vyom/+ui/reconstruction.m` | call | 2 |
+| `VYOMAYAN.m` | `+vyom/+ui/resiliencePanel.m` | call | 16 |
+| `VYOMAYAN.m` | `+vyom/+ui/sensors.m` | call | 2 |
+| `VYOMAYAN.m` | `+vyom/+ui/simName.m` | call | 8 |
+| `VYOMAYAN.m` | `+vyom/+ui/telemetry.m` | call | 2 |
 | `ValidationLab/BuildValidationRun.m` | `+noisemodels/GenerateSensorNoise.m` | call | 1 |
 | `ValidationLab/BuildValidationRun.m` | `+noisemodels/SensorNoiseConfig.m` | call | 1 |
 | `ValidationLab/BuildValidationRun.m` | `+resilience/ExportBlock12Handoff.m` | call | 2 |
@@ -765,6 +1120,8 @@ Total dependency edges: **772** (call / inherit / import).
 | `ValidationLab/BuildValidationRun.m` | `+sensormodels/GenerateIdealIMU.m` | call | 1 |
 | `ValidationLab/BuildValidationRun.m` | `+sensormodels/GenerateIdealMagnetometer.m` | call | 1 |
 | `ValidationLab/BuildValidationRun.m` | `+sensorsimulation/WriteSensorTelemetry.m` | call | 1 |
+| `ValidationLab/BuildValidationRun.m` | `+vyom/+ui/sensors.m` | call | 1 |
+| `ValidationLab/BuildValidationRun.m` | `+vyom/+ui/telemetry.m` | call | 2 |
 | `ValidationLab/BuildValidationRun.m` | `ValidationLab/GenerateAnalyticGroundTruth.m` | call | 1 |
 | `ValidationLab/GenerateAnalyticGroundTruth.m` | `+coordinates/Euler2DCM.m` | call | 1 |
 | `ValidationLab/GenerateAnalyticGroundTruth.m` | `+estimation/ConvertNED2LLA.m` | call | 1 |
@@ -777,8 +1134,12 @@ Total dependency edges: **772** (call / inherit / import).
 | `ValidationLab/RunMonteCarlo.m` | `+estimation/StateDefinition.m` | call | 1 |
 | `ValidationLab/RunMonteCarlo.m` | `+preprocessing/PreprocessRun.m` | call | 1 |
 | `ValidationLab/RunMonteCarlo.m` | `+preprocessing/PreprocessingConfig.m` | call | 1 |
+| `ValidationLab/RunMonteCarlo.m` | `+vyom/+ui/metrics.m` | call | 1 |
+| `ValidationLab/RunMonteCarlo.m` | `+vyom/+ui/telemetry.m` | call | 1 |
 | `ValidationLab/RunMonteCarlo.m` | `ValidationLab/BuildValidationRun.m` | call | 1 |
+| `production/ApplyScenarioSensorEvents.m` | `+vyom/+ui/faultResults.m` | call | 1 |
 | `production/BuildGenerationConfig.m` | `+simulation/LabScene.m` | call | 1 |
+| `production/BuildGenerationConfig.m` | `+vyom/+ui/lab.m` | call | 1 |
 | `production/BuildGenerationConfig.m` | `production/GenerateProductionRun.m` | call | 1 |
 | `production/ExecuteProductionRun.m` | `+flightscenario/BuildScenarioTimeline.m` | call | 1 |
 | `production/ExecuteProductionRun.m` | `+flightscenario/ScenarioConfig.m` | call | 1 |
@@ -804,6 +1165,12 @@ Total dependency edges: **772** (call / inherit / import).
 | `production/GenerateProductionRun.m` | `+sensorsimulation/SensorSimulationConfig.m` | call | 1 |
 | `production/GenerateProductionRun.m` | `+sensorsimulation/WriteSensorTelemetry.m` | call | 1 |
 | `production/GenerateProductionRun.m` | `+simulation/LabLayout.m` | call | 1 |
+| `production/GenerateProductionRun.m` | `+vyom/+ui/lab.m` | call | 1 |
+| `production/GenerateProductionRun.m` | `+vyom/+ui/library.m` | call | 1 |
+| `production/GenerateProductionRun.m` | `+vyom/+ui/limitationsPage.m` | call | 1 |
+| `production/GenerateProductionRun.m` | `+vyom/+ui/resiliencePanel.m` | call | 1 |
+| `production/GenerateProductionRun.m` | `+vyom/+ui/telemetry.m` | call | 1 |
+| `production/GenerateProductionRun.m` | `VYOMAYAN.m` | call | 1 |
 | `production/GenerateProductionRun.m` | `production/ApplyScenarioSensorEvents.m` | call | 1 |
 | `production/GenerateProductionRun.m` | `production/BuildGenerationConfig.m` | call | 1 |
 | `production/GenerateProductionRun.m` | `production/CreateProductionRun.m` | call | 1 |
@@ -816,6 +1183,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `production/GenerateProductionRun.m` | `production/WriteRunMetadata.m` | call | 1 |
 | `production/ProductionRunConfig.m` | `+flightscenario/ScenarioConfig.m` | call | 1 |
 | `production/WriteRunMetadata.m` | `+simulation/Publish.m` | call | 2 |
+| `production/WriteRunMetadata.m` | `+vyom/+ui/catalog.m` | call | 2 |
 
 ## Unresolved qualified calls (possible dynamic dispatch or external API)
 
@@ -843,10 +1211,10 @@ Total dependency edges: **772** (call / inherit / import).
 | `Air.SourceTime_s` | 2 | `+preprocessing/RunPreprocessingStressTests.m` |
 | `Air.TrueAirspeed_mps` | 1 | `+preprocessing/RunPreprocessingTests.m` |
 | `Air.WithinCoverage` | 3 | `+preprocessing/RunPreprocessingStressTests.m`, `+preprocessing/RunPreprocessingTests.m` |
-| `AirData.Available` | 1 | `+sensorsimulation/WriteSensorTelemetry.m` |
+| `AirData.Available` | 2 | `+sensorsimulation/WriteSensorTelemetry.m`, `+vyom/+ui/telemetry.m` |
 | `AirData.DynamicPressure_Pa` | 3 | `+noisemodels/ApplySensorNoise.m`, `+sensorsimulation/WriteSensorTelemetry.m`, `production/WriteIdealSensorTelemetry.m` |
-| `AirData.Time_s` | 2 | `+sensorsimulation/WriteSensorTelemetry.m`, `production/WriteIdealSensorTelemetry.m` |
-| `AirData.TrueAirspeed_mps` | 2 | `+sensorsimulation/WriteSensorTelemetry.m`, `production/WriteIdealSensorTelemetry.m` |
+| `AirData.Time_s` | 3 | `+sensorsimulation/WriteSensorTelemetry.m`, `+vyom/+ui/telemetry.m`, `production/WriteIdealSensorTelemetry.m` |
+| `AirData.TrueAirspeed_mps` | 3 | `+sensorsimulation/WriteSensorTelemetry.m`, `+vyom/+ui/telemetry.m`, `production/WriteIdealSensorTelemetry.m` |
 | `AirRaw.Available` | 1 | `+preprocessing/RunPreprocessingTests.m` |
 | `Aligned.Time_s` | 2 | `+preprocessing/RunPreprocessingStressTests.m` |
 | `Analysis.Windows` | 2 | `+resilience/CompareBranches.m` |
@@ -895,6 +1263,9 @@ Total dependency edges: **772** (call / inherit / import).
 | `Covariance.CovDiagPeak` | 1 | `+resilience/ExperimentDiagnosticsView.m` |
 | `CurrentCodeDefaults.Description` | 1 | `+preprocessing/RunPreprocessingTests.m` |
 | `D.Cov` | 1 | `+simulation/PredTests.m` |
+| `D.Events` | 4 | `+vyom/+ui/chart.m`, `+vyom/+ui/telemetry.m` |
+| `D.Labels` | 1 | `+vyom/+ui/telemetry.m` |
+| `D.Series` | 1 | `+vyom/+ui/chart.m` |
 | `DataD.ReportText` | 1 | `+resilience/RunResilienceTests.m` |
 | `DataF.ReportText` | 1 | `+resilience/RunResilienceTests.m` |
 | `Debug.TraceFile` | 1 | `+estimation/RunFilter.m` |
@@ -952,9 +1323,11 @@ Total dependency edges: **772** (call / inherit / import).
 | `Execution.ValueChangedFcn` | 1 | `+resilience/RunResilienceTests.m` |
 | `Extra.B_NED_T` | 1 | `+estimation/MeasurementModel.m` |
 | `F.Cov` | 1 | `+simulation/PredTests.m` |
-| `F.CovDiag` | 2 | `+resilience/RunResilienceTests.m` |
+| `F.CovDiag` | 3 | `+resilience/RunResilienceTests.m`, `+vyom/+ui/reconstruction.m` |
 | `F.P` | 1 | `+simulation/PredTests.m` |
-| `F.Time_s` | 1 | `+simulation/PredTests.m` |
+| `F.State` | 2 | `+vyom/+ui/reconstruction.m` |
+| `F.Time_s` | 2 | `+simulation/PredTests.m`, `+vyom/+ui/reconstruction.m` |
+| `F.Valid` | 1 | `+vyom/+ui/reconstruction.m` |
 | `FigGrid.Children` | 1 | `+resilience/RunResilienceTests.m` |
 | `Figure.Children` | 1 | `+resilience/RunResilienceTests.m` |
 | `File.GetAttributes` | 5 | `+simulation/Flight.m`, `+simulation/ImportNavigation.m`, `+simulation/NavTests.m` |
@@ -966,8 +1339,9 @@ Total dependency edges: **772** (call / inherit / import).
 | `First.SourceRowIdx` | 1 | `+preprocessing/RunPreprocessingStressTests.m` |
 | `Flags.BackwardTimestamp` | 2 | `+preprocessing/ProcessSensorTimestamps.m` |
 | `Flags.NonFiniteTimestamp` | 3 | `+preprocessing/ProcessSensorTimestamps.m` |
+| `Flags.PhysicalOutlier` | 1 | `+vyom/+ui/sensors.m` |
 | `Flags.StartupTransient` | 1 | `+preprocessing/RunPreprocessingTests.m` |
-| `Flags.StatisticalOutlier` | 1 | `+preprocessing/RunPreprocessingTests.m` |
+| `Flags.StatisticalOutlier` | 2 | `+preprocessing/RunPreprocessingTests.m`, `+vyom/+ui/sensors.m` |
 | `Flags.UnexpectedGap` | 2 | `+preprocessing/ProcessSensorTimestamps.m` |
 | `Forward.CovDiag` | 7 | `+estimation/BuildEstimationReport.m`, `+estimation/CalculateConfidence.m`, `+estimation/CalculateIntegrityIndex.m` |
 | `Forward.CovFull` | 3 | `+estimation/CalculateIntegrityIndex.m`, `+estimation/RunSmoothing.m` |
@@ -1054,6 +1428,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `Metrics.NEESProtected` | 1 | `+estimation/CalculateEstimationMetrics.m` |
 | `Modes.Mode` | 1 | `+resilience/AnalyzeRecovery.m` |
 | `Modes.Time_s` | 2 | `+resilience/AnalyzeRecovery.m`, `+resilience/ExperimentDiagnosticsView.m` |
+| `Modes.Transitions` | 1 | `+vyom/+ui/faultResults.m` |
 | `NoiseConfig.RandomSeed` | 1 | `production/BuildGenerationConfig.m` |
 | `NoiseModels.QHandle` | 1 | `+estimation/RunFilter.m` |
 | `NoisyAirData.DynamicPressure_Pa` | 1 | `+sensorsimulation/SimulateAirspeed.m` |
@@ -1077,7 +1452,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `Params.B_NED_fixed` | 1 | `+estimation/MeasurementModel.m` |
 | `Params.Magnitude` | 1 | `+resilience/ValidateExperimentConfig.m` |
 | `Pattern.Windows` | 2 | `+estimation/BuildInvestigationEvents.m`, `+estimation/DetectModelMismatch.m` |
-| `Position.Altitude_m` | 8 | `+estimation/EvaluateAgainstGroundTruth.m`, `+groundtruthtelemetry/DetectTermination.m`, `+resilience/GetResilienceExport.m` |
+| `Position.Altitude_m` | 11 | `+estimation/EvaluateAgainstGroundTruth.m`, `+groundtruthtelemetry/DetectTermination.m`, `+resilience/GetResilienceExport.m` |
 | `Position.CoveredFraction` | 1 | `ValidationLab/RunMonteCarlo.m` |
 | `Position.Latitude_rad` | 6 | `+estimation/EvaluateAgainstGroundTruth.m`, `+groundtruthtelemetry/DetectTermination.m`, `+resilience/GetResilienceExport.m` |
 | `Position.Longitude_rad` | 6 | `+estimation/EvaluateAgainstGroundTruth.m`, `+groundtruthtelemetry/DetectTermination.m`, `+resilience/GetResilienceExport.m` |
@@ -1091,6 +1466,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `Proc.RowValid` | 1 | `+preprocessing/RunPreprocessingTests.m` |
 | `Proc.Segments` | 9 | `+preprocessing/RunPreprocessingTests.m` |
 | `R.BranchSummaries` | 1 | `+resilience/ResilienceGUI.m` |
+| `R.Runs` | 3 | `+vyom/+ui/reconstruction.m`, `+vyom/+ui/sensors.m`, `+vyom/+ui/telemetry.m` |
 | `RawExtras.AltitudeAGL_m` | 2 | `+groundtruthtelemetry/ConvertGroundTruthState.m`, `+groundtruthtelemetry/DetectTermination.m` |
 | `Ref.SegmentID` | 1 | `+preprocessing/BuildAlignedSensorData.m` |
 | `Ref.SourceRowIdx` | 1 | `+preprocessing/BuildAlignedSensorData.m` |
@@ -1177,17 +1553,18 @@ Total dependency edges: **772** (call / inherit / import).
 | `Summary.Results` | 1 | `+resilience/RunResilienceTests.m` |
 | `T.Airspeed` | 2 | `+simulation/RunSimulationGUI.m` |
 | `T.Branches` | 1 | `+resilience/RunResilienceMonteCarlo.m` |
-| `T.Euler` | 2 | `+simulation/RunSimulationGUI.m`, `+simulation/Track.m` |
+| `T.Euler` | 3 | `+simulation/RunSimulationGUI.m`, `+simulation/Track.m`, `+vyom/+ui/telemetry.m` |
 | `T.P` | 2 | `+simulation/RefinementTests.m`, `+simulation/RunSimulationGUI.m` |
 | `T.Q` | 3 | `+simulation/RefinementTests.m`, `+simulation/Track.m` |
 | `T.Time_s` | 3 | `+simulation/RefinementTests.m`, `+simulation/TrimInfo.m` |
 | `T.U` | 3 | `+simulation/Flight.m`, `+simulation/RunSimulationGUI.m` |
-| `T.V` | 3 | `+simulation/RefinementTests.m`, `+simulation/RunSimulationGUI.m`, `+simulation/Track.m` |
+| `T.V` | 8 | `+simulation/RefinementTests.m`, `+simulation/RunSimulationGUI.m`, `+simulation/Track.m` |
 | `T.assertEqual` | 14 | `+simulation/PredTests.m` |
 | `T.assertError` | 3 | `+simulation/PredTests.m` |
 | `Table.Selection` | 4 | `+simulation/ExperimentLibrary.m` |
 | `TableData.SourceRowIdx` | 1 | `+preprocessing/ExportPreprocessedData.m` |
 | `Text.Value` | 2 | `+resilience/RunResilienceTests.m` |
+| `Threading.Mutex` | 1 | `VYOMAYAN.m` |
 | `Timeline.Time_s` | 9 | `+flightscenario/BuildControlSchedule.m`, `+groundtruthtelemetry/BuildJSBSimRun.m`, `+groundtruthtelemetry/BuildJSBSimScript.m` |
 | `Track.Euler` | 3 | `+simulation/CoreTests.m`, `+simulation/PlotAnalysis.m` |
 | `Track.P` | 6 | `+simulation/CoreTests.m`, `+simulation/LabScene.m`, `+simulation/LocalResponse.m` |
@@ -1200,19 +1577,19 @@ Total dependency edges: **772** (call / inherit / import).
 | `Truth.VelocityNED_mps` | 1 | `+estimation/EvaluateAgainstGroundTruth.m` |
 | `U.CorrectionNorm` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
 | `U.CovWeights` | 1 | `+simulation/RunPrediction.m` |
-| `U.Innovation` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
-| `U.NIS` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
+| `U.Innovation` | 3 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m`, `+vyom/+ui/reconstruction.m` |
+| `U.NIS` | 3 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m`, `+vyom/+ui/reconstruction.m` |
 | `U.NISNegativeFlag` | 2 | `+estimation/RunFilter.m` |
-| `U.Outcome` | 1 | `+estimation/RunFilter.m` |
+| `U.Outcome` | 2 | `+estimation/RunFilter.m`, `+vyom/+ui/reconstruction.m` |
 | `U.SDiag` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
 | `U.SFull` | 1 | `+estimation/RunFilter.m` |
 | `U.SRCond` | 1 | `+estimation/RunFilter.m` |
 | `U.SegmentID` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
 | `U.SourceRowIdx` | 3 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
 | `U.StateBefore` | 1 | `+estimation/RunFilter.m` |
-| `U.Time_s` | 3 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m`, `RunFullPipeline.m` |
+| `U.Time_s` | 4 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m`, `+vyom/+ui/reconstruction.m` |
 | `U.TraceChange` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
-| `U.Type` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
+| `U.Type` | 3 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m`, `+vyom/+ui/reconstruction.m` |
 | `U.Valid` | 1 | `RunFullPipeline.m` |
 | `U.Z` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
 | `U.ZPredicted` | 2 | `+estimation/ExportEstimationResults.m`, `+estimation/RunFilter.m` |
@@ -1232,6 +1609,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `Updates.Type` | 2 | `+resilience/AnalyzeRecovery.m`, `+resilience/MonitorNavigationModes.m` |
 | `Validation.Issues` | 1 | `+estimation/InspectRun.m` |
 | `Validation.Warnings` | 1 | `+estimation/InspectRun.m` |
+| `View.Layers` | 1 | `+vyom/+ui/lab.m` |
 | `W.Quaternion` | 1 | `+dynamics/TrimState.m` |
 | `Wind.Time_s` | 1 | `+groundtruthtelemetry/BuildJSBSimScript.m` |
 | `X.AltitudeAGL_m` | 1 | `+simulation/Flight.m` |
@@ -1248,6 +1626,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `Z.State` | 1 | `+simulation/PredTests.m` |
 | `Z.Time_s` | 1 | `+simulation/PredTests.m` |
 | `a.Airspeed` | 1 | `+simulation/CompareTrajectories.m` |
+| `a.Available` | 1 | `+vyom/+ui/telemetry.m` |
 | `a.Density` | 1 | `+simulation/CheckReplay.m` |
 | `a.Euler` | 1 | `+simulation/CheckReplay.m` |
 | `a.Events` | 1 | `+simulation/RunBranch.m` |
@@ -1255,22 +1634,33 @@ Total dependency edges: **772** (call / inherit / import).
 | `a.P` | 7 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m`, `+simulation/CoreTests.m` |
 | `a.Q` | 3 | `+simulation/CompareTrajectories.m`, `+simulation/SourceTests.m` |
 | `a.Rates` | 1 | `+simulation/CheckReplay.m` |
-| `a.Time_s` | 3 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m`, `+simulation/SourceTests.m` |
+| `a.Time_s` | 5 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m`, `+simulation/SourceTests.m` |
+| `a.TrueAirspeed_mps` | 3 | `+vyom/+ui/telemetry.m` |
 | `a.V` | 5 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m`, `+simulation/CoreTests.m` |
+| `actual.toString` | 1 | `+vyom/+ui/simName.m` |
+| `api.go` | 5 | `+vyom/+ui/configure.m`, `+vyom/+ui/faultResults.m`, `+vyom/+ui/lab.m` |
+| `api.load` | 1 | `+vyom/+ui/library.m` |
+| `api.run` | 5 | `+vyom/+ui/configure.m`, `+vyom/+ui/lab.m`, `+vyom/+ui/resiliencePanel.m` |
+| `archive.getPath` | 1 | `+vyom/+ui/simName.m` |
+| `archive.lastModified` | 1 | `+vyom/+ui/simName.m` |
 | `attr.HasFlag` | 5 | `+simulation/Flight.m`, `+simulation/ImportNavigation.m`, `+simulation/NavTests.m` |
+| `ax.DataAspectRatio` | 1 | `+vyom/+ui/lab.m` |
+| `ax.InnerPosition` | 5 | `+vyom/+ui/flightCamera.m`, `+vyom/+ui/lab.m` |
 | `ax.XLim` | 2 | `+simulation/PlotAnalysis.m` |
 | `b.Added` | 2 | `+simulation/RunBranch.m` |
 | `b.Airspeed` | 1 | `+simulation/CompareTrajectories.m` |
 | `b.Density` | 1 | `+simulation/CheckReplay.m` |
 | `b.Euler` | 1 | `+simulation/CheckReplay.m` |
-| `b.Events` | 18 | `+simulation/LabControls.m`, `+simulation/PlotAnalysis.m`, `+simulation/Publish.m` |
+| `b.Events` | 19 | `+simulation/LabControls.m`, `+simulation/PlotAnalysis.m`, `+simulation/Publish.m` |
 | `b.ID` | 3 | `+simulation/PlotAnalysis.m`, `+simulation/Publish.m` |
 | `b.P` | 3 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m`, `+simulation/CoreTests.m` |
 | `b.Q` | 1 | `+simulation/CompareTrajectories.m` |
 | `b.Rates` | 1 | `+simulation/CheckReplay.m` |
-| `b.Realized` | 9 | `+simulation/LabScene.m`, `+simulation/PlotAnalysis.m`, `+simulation/Publish.m` |
+| `b.Realized` | 13 | `+simulation/LabScene.m`, `+simulation/PlotAnalysis.m`, `+simulation/Publish.m` |
 | `b.Time_s` | 2 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m` |
 | `b.V` | 2 | `+simulation/CheckReplay.m`, `+simulation/CompareTrajectories.m` |
+| `c.Events` | 5 | `+vyom/+ui/resiliencePanel.m` |
+| `c.sendEventToMATLAB` | 1 | `+vyom/+ui/documents.m` |
 | `codetools.requiredFilesAndProducts` | 2 | `+preprocessing/RunPreprocessingTests.m` |
 | `containers.Map` | 9 | `+estimation/MagneticReferenceNED.m`, `+preprocessing/RunPreprocessingTests.m`, `+resilience/ResiliencePlots.m` |
 | `d.Along` | 1 | `+simulation/CoreTests.m` |
@@ -1278,24 +1668,42 @@ Total dependency edges: **772** (call / inherit / import).
 | `d.Cross` | 1 | `+simulation/CoreTests.m` |
 | `d.Delta` | 7 | `+simulation/CompareTrajectories.m`, `+simulation/PlotAnalysis.m` |
 | `d.Events` | 1 | `+simulation/CoreTests.m` |
+| `d.Help` | 1 | `VYOMAYAN.m` |
 | `d.Horizontal` | 2 | `+simulation/CoreTests.m`, `+simulation/RunSimulationGUI.m` |
+| `d.Options` | 1 | `VYOMAYAN.m` |
 | `d.Separation` | 3 | `+simulation/CompareTrajectories.m`, `+simulation/CoreTests.m`, `+simulation/RunSimulationGUI.m` |
+| `d.Series` | 2 | `+vyom/+ui/faultResults.m`, `+vyom/+ui/lab.m` |
 | `d.Time_s` | 5 | `+simulation/RefinementTests.m` |
 | `d.Vertical` | 1 | `+simulation/RunSimulationGUI.m` |
+| `data.Altitude` | 1 | `+vyom/+ui/chart.m` |
+| `data.Euler` | 1 | `+vyom/+ui/chart.m` |
+| `data.Position` | 1 | `+vyom/+ui/chart.m` |
+| `data.Series` | 5 | `VYOMAYAN.m` |
+| `data.Time` | 5 | `+vyom/+ui/chart.m` |
+| `data.Velocity` | 1 | `+vyom/+ui/chart.m` |
+| `document.querySelectorAll` | 1 | `+vyom/+ui/documents.m` |
 | `e.Kind` | 1 | `+simulation/NavEvents.m` |
+| `event.Indices` | 2 | `+vyom/+ui/faultResults.m`, `+vyom/+ui/resiliencePanel.m` |
 | `ex.stack` | 2 | `+simulation/RunSimulationGUI.m` |
 | `f.Cov` | 2 | `+simulation/ForecastBranch.m`, `+simulation/LabScene.m` |
-| `f.Error_m` | 1 | `+simulation/ForecastBranch.m` |
+| `f.Error_m` | 2 | `+simulation/ForecastBranch.m`, `+vyom/+ui/lab.m` |
 | `f.MinimumEigenvalue` | 2 | `+simulation/IntegrationTests.m` |
 | `f.Time_s` | 11 | `+simulation/LabScene.m`, `+simulation/NavRead.m`, `+simulation/PlotAnalysis.m` |
+| `f.getPath` | 2 | `+vyom/+ui/simName.m` |
+| `f.lastModified` | 1 | `+vyom/+ui/simName.m` |
+| `f.length` | 1 | `+vyom/+ui/simName.m` |
+| `f.toPath` | 1 | `+vyom/+ui/simName.m` |
 | `fig.InnerPosition` | 3 | `+simulation/ExperimentLibrary.m`, `+simulation/RunSimulationGUI.m` |
 | `fig.Position` | 3 | `+simulation/RunSimulationGUI.m` |
+| `file.lastModified` | 4 | `+vyom/+ui/reconstruction.m`, `+vyom/+ui/sensors.m` |
+| `file.length` | 4 | `+vyom/+ui/reconstruction.m`, `+vyom/+ui/sensors.m` |
 | `gps.Available` | 2 | `+simulation/ImportNavigation.m`, `+simulation/Navigate.m` |
 | `gps.Time_s` | 2 | `+simulation/ImportNavigation.m`, `+simulation/Navigate.m` |
+| `group.Matrix` | 1 | `+vyom/+ui/lab.m` |
 | `h.ButtonPushedFcn` | 1 | `+simulation/AcceptanceTests.m` |
 | `h.Entries` | 1 | `+simulation/ImportNavigation.m` |
 | `h.digest` | 1 | `+simulation/Digest.m` |
-| `io.File` | 31 | `+preprocessing/PreprocessRun.m`, `+simulation/AcceptanceTests.m`, `+simulation/CreateExperiment.m` |
+| `io.File` | 41 | `+preprocessing/PreprocessRun.m`, `+simulation/AcceptanceTests.m`, `+simulation/CreateExperiment.m` |
 | `item.Added` | 1 | `+simulation/RunSimulationGUI.m` |
 | `item.Created` | 2 | `+simulation/RunSimulationGUI.m` |
 | `j.exists` | 2 | `+simulation/NavWorkspace.m`, `+simulation/SafePath.m` |
@@ -1310,7 +1718,8 @@ Total dependency edges: **772** (call / inherit / import).
 | `lib.Close` | 1 | `+simulation/AcceptanceTests.m` |
 | `lib.Refresh` | 4 | `+simulation/AcceptanceTests.m` |
 | `m.Altitude` | 1 | `+simulation/RunBranch.m` |
-| `m.Branches` | 1 | `+simulation/ImportNavigation.m` |
+| `m.AttitudeAngularError_rad` | 1 | `+vyom/+ui/reconstruction.m` |
+| `m.Branches` | 2 | `+simulation/ImportNavigation.m`, `+vyom/+ui/faultResults.m` |
 | `m.Cov` | 1 | `+simulation/ReviewTests.m` |
 | `m.Draws` | 1 | `+simulation/ReviewTests.m` |
 | `m.EffectCov` | 1 | `+simulation/ReviewTests.m` |
@@ -1319,18 +1728,23 @@ Total dependency edges: **772** (call / inherit / import).
 | `m.Lower` | 1 | `+simulation/PlotAnalysis.m` |
 | `m.Mean` | 1 | `+simulation/PlotAnalysis.m` |
 | `m.MeanCI` | 1 | `+simulation/ReviewTests.m` |
+| `m.NEES` | 1 | `+vyom/+ui/reconstruction.m` |
 | `m.P` | 1 | `+simulation/LocalResponse.m` |
 | `m.Paths` | 3 | `+simulation/PlotAnalysis.m`, `+simulation/ReviewTests.m` |
 | `m.ProbabilityCI` | 1 | `+simulation/ReviewTests.m` |
 | `m.Reference` | 1 | `+simulation/ReviewTests.m` |
 | `m.RunningMean` | 1 | `+simulation/ReviewTests.m` |
 | `m.Time_s` | 1 | `+simulation/LocalResponse.m` |
+| `m.Trials` | 1 | `+vyom/+ui/faultResults.m` |
 | `m.Upper` | 1 | `+simulation/PlotAnalysis.m` |
 | `m.digest` | 2 | `+simulation/Digest.m`, `+simulation/FileSHA256.m` |
 | `mainApp.Current` | 2 | `+simulation/ExperimentLibrary.m` |
 | `mainApp.Select` | 2 | `+simulation/ExperimentLibrary.m` |
 | `mo.Mode` | 1 | `+simulation/LabScene.m` |
+| `mutex.ReleaseMutex` | 1 | `VYOMAYAN.m` |
+| `mutex.WaitOne` | 1 | `VYOMAYAN.m` |
 | `native.Results` | 1 | `+simulation/RefinementTests.m` |
+| `next.Series` | 2 | `+vyom/+ui/chart.m` |
 | `opt.AccelSigma_mps2` | 1 | `+simulation/RunPrediction.m` |
 | `opt.DeltaRate_radps` | 1 | `+simulation/RunPrediction.m` |
 | `opt.Precision_m` | 1 | `+simulation/RunSimulationMonteCarlo.m` |
@@ -1342,6 +1756,7 @@ Total dependency edges: **772** (call / inherit / import).
 | `p.Time_s` | 1 | `+simulation/LocalResponse.m` |
 | `p.U` | 3 | `+simulation/RefinementTests.m` |
 | `p.WaitForExit` | 1 | `+preprocessing/RunPreprocessingStressTests.m` |
+| `page.Close` | 1 | `VYOMAYAN.m` |
 | `parent.exists` | 1 | `+simulation/NavTests.m` |
 | `parent.getCanonicalPath` | 1 | `+simulation/NavTests.m` |
 | `parent.getParentFile` | 1 | `+simulation/NavTests.m` |
@@ -1361,11 +1776,15 @@ Total dependency edges: **772** (call / inherit / import).
 | `q.Time_s` | 2 | `+simulation/RefinementTests.m` |
 | `q.U` | 3 | `+simulation/RefinementTests.m` |
 | `r.Experiments` | 7 | `+simulation/Registry.m` |
+| `r.ID` | 1 | `+vyom/+ui/library.m` |
 | `r.P` | 1 | `+simulation/PhysicalEnsemble.m` |
 | `r.Runs` | 2 | `+simulation/CreateExperiment.m`, `+simulation/RunSimulationGUI.m` |
 | `r.U` | 1 | `+simulation/PhysicalEnsemble.m` |
+| `r.X` | 1 | `+vyom/+ui/chart.m` |
+| `r.Y` | 1 | `+vyom/+ui/chart.m` |
 | `recorded.Time_s` | 1 | `+simulation/CreateExperiment.m` |
 | `registry.Runs` | 1 | `+simulation/ImportNavigation.m` |
+| `resolved.toString` | 1 | `+vyom/+ui/catalog.m` |
 | `row.RealizedWindow_s` | 2 | `+simulation/RunBranch.m` |
 | `s.CovDiag` | 2 | `+simulation/ForecastBranch.m`, `+simulation/ReviewTests.m` |
 | `s.CovFull` | 2 | `+simulation/ForecastBranch.m`, `+simulation/ReviewTests.m` |
@@ -1374,7 +1793,8 @@ Total dependency edges: **772** (call / inherit / import).
 | `s.State` | 4 | `+simulation/ForecastBranch.m`, `+simulation/LabScene.m`, `+simulation/PlotAnalysis.m` |
 | `s.Time_s` | 2 | `+simulation/ForecastBranch.m` |
 | `s.U` | 1 | `+simulation/PhysicalEnsemble.m` |
-| `scene.Update` | 1 | `+simulation/RunSimulationGUI.m` |
+| `scene.Planes` | 3 | `+vyom/+ui/lab.m` |
+| `scene.Update` | 2 | `+simulation/RunSimulationGUI.m`, `+vyom/+ui/lab.m` |
 | `slider.Limits` | 2 | `+simulation/RunSimulationGUI.m` |
 | `st.ID` | 6 | `+simulation/AcceptanceTests.m` |
 | `st.Parent` | 1 | `+simulation/AcceptanceTests.m` |
@@ -1392,11 +1812,17 @@ Total dependency edges: **772** (call / inherit / import).
 | `tc.verifyNotEmpty` | 1 | `+simulation/CoreTests.m` |
 | `tc.verifyTrue` | 3 | `+simulation/CoreTests.m` |
 | `tl.Time_s` | 3 | `+simulation/CoreTests.m`, `+simulation/CreateExperiment.m`, `+simulation/Flight.m` |
+| `tr.Euler` | 1 | `+vyom/+ui/lab.m` |
+| `tr.P` | 1 | `+vyom/+ui/lab.m` |
+| `tr.V` | 2 | `+vyom/+ui/lab.m` |
+| `trace.XData` | 1 | `+vyom/+ui/chart.m` |
+| `trace.YData` | 1 | `+vyom/+ui/chart.m` |
 | `track.Q` | 1 | `+simulation/LabScene.m` |
+| `truth.Series` | 3 | `+vyom/+ui/reconstruction.m`, `+vyom/+ui/sensors.m` |
 | `truth.Time_s` | 2 | `+simulation/ForecastBranch.m` |
 | `u.Compute` | 1 | `+simulation/CoreTests.m` |
 | `u.Current` | 18 | `+simulation/AcceptanceTests.m`, `+simulation/CoreTests.m`, `+simulation/IntegrationTests.m` |
-| `u.Layers` | 23 | `+simulation/AcceptanceTests.m`, `+simulation/LabLayout.m`, `+simulation/LabScene.m` |
+| `u.Layers` | 30 | `+simulation/AcceptanceTests.m`, `+simulation/LabLayout.m`, `+simulation/LabScene.m` |
 | `u.Load` | 1 | `+simulation/CoreTests.m` |
 | `u.Outcome` | 1 | `+simulation/NavTests.m` |
 | `u.P` | 1 | `+simulation/CoreTests.m` |
@@ -1407,14 +1833,25 @@ Total dependency edges: **772** (call / inherit / import).
 | `u.Select` | 2 | `+simulation/CoreTests.m`, `+simulation/IntegrationTests.m` |
 | `u.Time_s` | 1 | `+simulation/NavTests.m` |
 | `u.Type` | 1 | `+simulation/NavTests.m` |
+| `ui.table` | 3 | `+vyom/+ui/faultResults.m`, `+vyom/+ui/resiliencePanel.m` |
 | `usr.ID` | 1 | `+simulation/AcceptanceTests.m` |
 | `util.ArrayList` | 1 | `+simulation/Flight.m` |
+| `v.Available` | 4 | `+vyom/+ui/sensors.m`, `+vyom/+ui/telemetry.m` |
+| `v.MeasurementValid` | 2 | `+vyom/+ui/sensors.m` |
+| `v.OK` | 2 | `+vyom/+ui/chart.m` |
 | `v.P` | 1 | `+simulation/CoreTests.m` |
+| `v.Time` | 2 | `+vyom/+ui/chart.m` |
+| `v.Time_s` | 4 | `+vyom/+ui/sensors.m` |
+| `v.Value` | 2 | `+vyom/+ui/chart.m` |
+| `w.RealizedWindow_s` | 2 | `+vyom/+ui/faultResults.m` |
+| `window.scrollTo` | 1 | `+vyom/+ui/documents.m` |
 | `x.Altitude_m` | 2 | `+simulation/Track.m` |
 | `x.Branches` | 1 | `+simulation/GetSimulationExport.m` |
 | `x.Created` | 2 | `+simulation/ExperimentLibrary.m` |
 | `x.Latitude_rad` | 2 | `+simulation/Track.m` |
 | `x.Longitude_rad` | 2 | `+simulation/Track.m` |
 | `x.Realized` | 1 | `+simulation/CoreTests.m` |
+| `x.Recovery` | 4 | `+vyom/+ui/faultResults.m` |
+| `x.Windows` | 2 | `+vyom/+ui/faultResults.m` |
 | `z.P` | 1 | `+simulation/CoreTests.m` |
 <!-- END GENERATED: dependency-graph -->

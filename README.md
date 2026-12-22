@@ -1,6 +1,8 @@
 # Adaptive Flight State Reconstruction and Trajectory Estimation Using Multi-Sensor Fusion
 
-MATLAB/JSBSim flight-state reconstruction: generate a Cessna 172P flight with JSBSim, corrupt it with realistic multi-sensor errors, preprocess the measurements, and reconstruct the aircraft state with an EKF/UKF sensor-fusion estimator.
+**Start with [VYOMAYAN.m](VYOMAYAN.m)** — the owner-approved Block 13 workstation. Set MATLAB R2024b Current Folder to MAJOR, open the file and press **Run**. Check **System → Readiness**. To inspect an existing flight without publishing, choose **Library → Active**, preview a record and load it. Startup creates no experiment. [User manual](docs/knowledge/BLOCK13_MANUAL.md) · [Closure and verification](docs/knowledge/BLOCK13_EVIDENCE.md).
+
+Generate a Cessna 172P flight with JSBSim, add realistic multi-sensor errors, preprocess measurements and reconstruct the flight using EKF/UKF sensor fusion. The workstation also exposes navigation resilience and the Flight Laboratory.
 
 ---
 
@@ -10,7 +12,7 @@ Reconstruct the full aircraft state (position, velocity, attitude, inertial-sens
 
 **Core pipeline (Blocks 1–10):** ground-truth generation, ideal and realistic sensor simulation, preprocessing/alignment, and 15-state EKF/UKF estimation with smoothing, evaluation and reporting.
 
-**Blocks 11–12:** navigation resilience, interactive flight simulation and short-horizon prediction. Start with the [Block 12 release record](docs/knowledge/BLOCK12_CLOSURE.md) and [user manual](docs/knowledge/BLOCK12_USER_MANUAL.md). This is research software: **T12-10 remains FAIL (117.67455 m)**. The separate synchronized-event study does not replace the native test. No AI/ML or dashboard is included.
+**Blocks 11–12:** navigation resilience, interactive flight simulation and short-horizon prediction. See the [Block 12 release record](docs/knowledge/BLOCK12_CLOSURE.md). **Research only, not certified. T12-10 FAIL — 117.67455 m** remains; synchronized events do not replace the native test. S5 attitude NEES remains inconsistent. The 15-state estimator has weakly observable biases; air data are not fused and time samples are correlated. The GUI forecast uses forward estimates only, 0.1–5 s within the remaining flight. [Scientific limits](docs/knowledge/KNOWN_LIMITATIONS.md) · [Measured UI latency](docs/knowledge/BLOCK13_CORRECTIONS.md).
 
 ## Environment
 
@@ -56,10 +58,11 @@ EKF + UKF reconstruction, smoothing, evaluation, reporting (Block 10)
 | `+estimation` | EKF/UKF, state/measurement models, consider-parameter propagation, metrics, reporting |
 | `+resilience` | Block 11 matched navigation branches, outage and recovery monitoring, Monte Carlo experiments |
 | `+simulation` | Block 12 physical and navigation alternatives, combined events, prediction, saved flights and read-only export |
+| `+vyom/+ui` | Block 13 presentation and verified calls to existing APIs; logo in `assets/` |
 
-## Production entry point and execution
+## Alternative command and batch execution
 
-**`RunFullPipeline.m`** is the single unified user-facing launcher.
+`RunFullPipeline.m` remains available unchanged for the original interactive menu and programmatic workflows. It is not required to launch VYOMAYAN.
 
 - **Interactive:** `RunFullPipeline` (no arguments) opens a Command-Window menu:
   1 generate + full pipeline · 2 generate flight + sensors only · 3 preprocess an
@@ -141,6 +144,6 @@ Keep `imports/Block11/` next to the source for verified Block 11 overlays. `temp
 
 `ValidationLab/` (BuildValidationRun, GenerateAnalyticGroundTruth, RunMonteCarlo) provides independent-seed Monte Carlo and analytic model-level validation driving the public estimation API. Dimension-agnostic (state count comes from EstimationConfig).
 
-## Next interface
+## Project references
 
-Block 13 is a [consumer handoff only](docs/knowledge/BLOCK13_HANDOFF.md). See the [knowledge map](docs/knowledge/INDEX.md) and [interactive mind map](docs/knowledge/visual/MAJOR_MINDMAP.html).
+The owner archived development files in the sibling `MAJOR_ARCHIVE/temp/` and `MAJOR_ARCHIVE/tests13/`. Neither is required at runtime. Administrative records belong in `MAJOR_ARCHIVE/B13_Close/`. See the [workstation architecture](docs/knowledge/BLOCK13_ARCHITECTURE.md), [knowledge map](docs/knowledge/INDEX.md) and [interactive mind map](docs/knowledge/visual/MAJOR_MINDMAP.html).

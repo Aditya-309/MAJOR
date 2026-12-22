@@ -3,14 +3,15 @@
 [Runtime and archive directories](BLOCK12_CLOSURE.md#storage-and-reproducibility) are distinct from this generated MATLAB source inventory.
 
 <!-- BEGIN GENERATED: inventory -->
-### `(root)` (16 files, 6226 lines)
+### `(root)` (17 files, 6666 lines)
 
 | File | Kind | Lines | Functions / classes |
 |---|---|---|---|
 | `RunFullPipeline.m` | function | 1610 | `RunFullPipeline`, `askEstimatorSelection`, `askGenerationConfig`, `askInt`, `askPercent`, `askResilienceMCConfig`, `askSeedList`, `askString` (+59 more) |
+| `VYOMAYAN.m` | function | 431 | `VYOMAYAN`, `b`, `cancel`, `changeMode`, `chart`, `clearAll`, `collapse`, `disposeApp` (+34 more) |
 | `ValidationLab/BuildValidationRun.m` | function | 190 | `BuildValidationRun`, `addField`, `addGeodeticNoise`, `checkPair`, `findAirNoise`, `writeJson` |
 | `ValidationLab/GenerateAnalyticGroundTruth.m` | function | 169 | `GenerateAnalyticGroundTruth` |
-| `ValidationLab/RunMonteCarlo.m` | function | 492 | `RunMonteCarlo`, `meanOrNaN`, `numOrNaN`, `ternary`, `trialLevelCI` |
+| `ValidationLab/RunMonteCarlo.m` | function | 501 | `RunMonteCarlo`, `meanOrNaN`, `numOrNaN`, `ternary`, `trialLevelCI` |
 | `production/ApplyScenarioSensorEvents.m` | function | 87 | `ApplyScenarioSensorEvents` |
 | `production/BuildGenerationConfig.m` | function | 166 | `BuildGenerationConfig`, `revisionHashes`, `sha256File` |
 | `production/CreateProductionRun.m` | function | 223 | `CreateProductionRun` |
@@ -308,4 +309,30 @@
 | `+simulation/VerifiedEquivalent.m` | function | 63 | `VerifiedEquivalent` |
 | `+simulation/VerifyExperiment.m` | function | 78 | `VerifyExperiment` |
 | `+simulation/Workspace.m` | function | 5 | `Workspace` |
+
+### `vyom.ui` (21 files, 3523 lines)
+
+| File | Kind | Lines | Functions / classes |
+|---|---|---|---|
+| `+vyom/+ui/catalog.m` | function | 353 | `catalog`, `declared`, `detail`, `displayOf`, `eventText`, `experiments`, `getv`, `metadata` (+7 more) |
+| `+vyom/+ui/chart.m` | function | 156 | `chart`, `current`, `describe`, `fitVisible`, `pad3D`, `readAt`, `replace`, `reset` (+2 more) |
+| `+vyom/+ui/configure.m` | function | 92 | `button`, `configure`, `field`, `reset`, `submit`, `toggle` |
+| `+vyom/+ui/describeFields.m` | function | 21 | `describeFields` |
+| `+vyom/+ui/documents.m` | function | 151 | `documents`, `escape`, `follow`, `inlineText`, `page`, `render`, `row`, `show` |
+| `+vyom/+ui/faultCatalog.m` | function | 74 | `add`, `faultCatalog`, `meaning` |
+| `+vyom/+ui/faultResults.m` | function | 344 | `add`, `back`, `branchName`, `chartData`, `chooseTrial`, `emptyView`, `ensemble`, `evidence` (+11 more) |
+| `+vyom/+ui/flightCamera.m` | function | 57 | `attach`, `capture`, `down`, `flightCamera`, `magnify`, `move`, `orbit`, `over` (+5 more) |
+| `+vyom/+ui/graphTools.m` | function | 33 | `button`, `call`, `describe`, `graphTools`, `savePlot` |
+| `+vyom/+ui/lab.m` | function | 581 | `adjust`, `analysis`, `arrange`, `axesFor`, `breakReset`, `button`, `changeRef`, `compute` (+48 more) |
+| `+vyom/+ui/library.m` | function | 249 | `clearFilters`, `current`, `grid`, `label`, `library`, `loadSelected`, `loadable`, `preview` (+3 more) |
+| `+vyom/+ui/limitationsPage.m` | function | 102 | `grid`, `label`, `limitationsPage`, `show` |
+| `+vyom/+ui/limits.m` | function | 11 | `limits` |
+| `+vyom/+ui/metrics.m` | function | 41 | `metrics` |
+| `+vyom/+ui/pipeline.m` | function | 34 | `pipeline` |
+| `+vyom/+ui/readiness.m` | function | 15 | `readiness` |
+| `+vyom/+ui/reconstruction.m` | function | 329 | `checked`, `eulerDifference`, `evaluated`, `evaluationMask`, `linesFor`, `observed`, `reconstruction`, `registered` (+7 more) |
+| `+vyom/+ui/resiliencePanel.m` | function | 347 | `append`, `button`, `changeType`, `check`, `choose`, `commit`, `configure`, `dataTable` (+16 more) |
+| `+vyom/+ui/sensors.m` | function | 242 | `cached`, `channel`, `checked`, `linesFor`, `number`, `raw`, `registered`, `revision` (+3 more) |
+| `+vyom/+ui/simName.m` | function | 106 | `formatName`, `localPath`, `lookup`, `registry`, `simName` |
+| `+vyom/+ui/telemetry.m` | function | 185 | `checked`, `linesFor`, `registered`, `stream`, `telemetry`, `truth` |
 <!-- END GENERATED: inventory -->
