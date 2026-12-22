@@ -1,149 +1,151 @@
 # Adaptive Flight State Reconstruction and Trajectory Estimation Using Multi-Sensor Fusion
 
-**Start with [VYOMAYAN.m](VYOMAYAN.m)** — the owner-approved Block 13 workstation. Set MATLAB R2024b Current Folder to MAJOR, open the file and press **Run**. Check **System → Readiness**. To inspect an existing flight without publishing, choose **Library → Active**, preview a record and load it. Startup creates no experiment. [User manual](docs/knowledge/BLOCK13_MANUAL.md) · [Closure and verification](docs/knowledge/BLOCK13_EVIDENCE.md).
+**VYOMAYAN — Integrated Flight Reconstruction & Simulation**
 
-Generate a Cessna 172P flight with JSBSim, add realistic multi-sensor errors, preprocess measurements and reconstruct the flight using EKF/UKF sensor fusion. The workstation also exposes navigation resilience and the Flight Laboratory.
+VYOMAYAN is a MATLAB and JSBSim research platform for simulating aircraft motion, reconstructing flight states from noisy sensor measurements, investigating navigation degradation and comparing alternative flight trajectories. It integrates the simulation, estimation and analysis workflows in a single graphical application.
 
----
+![VYOMAYAN logo](assets/VYOMAYAN_logo.png)
 
-## Objective and current scope
+## Key capabilities
 
-Reconstruct the full aircraft state (position, velocity, attitude, inertial-sensor biases) from a noisy multi-sensor stream (GNSS, IMU, magnetometer, air data), and report statistically defensible accuracy and consistency metrics.
+- **Flight generation:** simulate a Cessna 172P using JSBSim across seven flight scenarios.
+- **Sensor simulation and analysis:** generate ideal and realistic GNSS, IMU, magnetometer and air-data measurements, with configurable noise and corruption.
+- **State reconstruction:** estimate position, velocity, attitude and inertial sensor biases using 15-state EKF and UKF algorithms.
+- **Navigation resilience:** compare GNSS-aided and degraded navigation during sensor outages, including recovery and convergence.
+- **Flight Laboratory:** visualize recorded flight trajectories, explore physical and sensor-related What-If scenarios, and compare parent and alternative flights.
+- **Future prediction:** generate short-horizon causal trajectory forecasts and inspect covariance and Monte Carlo results.
+- **Experiment Library:** search, filter, load and compare saved flight and analysis results.
+- **Interactive analysis:** inspect component-wise plots, estimation errors, uncertainty and statistical consistency metrics.
 
-**Core pipeline (Blocks 1–10):** ground-truth generation, ideal and realistic sensor simulation, preprocessing/alignment, and 15-state EKF/UKF estimation with smoothing, evaluation and reporting.
-
-**Blocks 11–12:** navigation resilience, interactive flight simulation and short-horizon prediction. See the [Block 12 release record](docs/knowledge/BLOCK12_CLOSURE.md). **Research only, not certified. T12-10 FAIL — 117.67455 m** remains; synchronized events do not replace the native test. S5 attitude NEES remains inconsistent. The 15-state estimator has weakly observable biases; air data are not fused and time samples are correlated. The GUI forecast uses forward estimates only, 0.1–5 s within the remaining flight. [Scientific limits](docs/knowledge/KNOWN_LIMITATIONS.md) · [Measured UI latency](docs/knowledge/BLOCK13_CORRECTIONS.md).
-
-## Environment
-
-- **MATLAB R2024b** (Sensor Fusion and Tracking Toolbox trackingEKF/trackingUKF).
-- **JSBSim 1.3.1** (%LOCALAPPDATA%\JSBSim), **Cessna 172P** (c172p) model.
-- Conventions: SI units, WGS-84, NED navigation frame, quaternion [w x y z] / ZYX Euler, double precision.
-
-## Core architecture and execution flow
+## System architecture
 
 ```
-Scenario (Block 1) -> JSBSim ground truth (Blocks 2-4, 7)
-                            |  [flightscenario, groundtruthtelemetry, dynamics, coordinates]
-                            v
-Ideal sensors (Block 5) -> Realistic sensors + noise + bias (Block 6)
-                            |  [sensormodels, noisemodels, sensorsimulation]
-                            v
-Corruption injection (Block 8) -> Preprocessing / alignment / quality (Block 9)
-                            |  [preprocessing]
-                            v
-EKF + UKF reconstruction, smoothing, evaluation, reporting (Block 10)
-                            |  [estimation]
-                            v
-                  production/Estimation/ + RunRegistry.json
+Flight scenario
+      |
+      v
+JSBSim ground truth
+      |
+      v
+Ideal sensors -> Realistic sensors + noise, bias and corruption
+      |
+      v
+Preprocessing and time alignment
+      |
+      v
+EKF / UKF state reconstruction
+      |
+      +--> Accuracy and consistency evaluation
+      +--> Navigation resilience analysis
+      +--> Flight simulation and prediction
+      |
+      v
+VYOMAYAN graphical workstation
 ```
 
-- **Blocks 1-8** - frozen generation modules (scenario -> ground truth -> sensors -> corruption).
-- **Block 9** - preprocessing: timestamp alignment, normalization, outlier/quality flags.
-- **Block 10** - estimation: 15-state EKF/UKF forward filter, backward smoothing, ground-truth evaluation, structured reporting.
+## Supported flight scenarios
+
+| Scenario | Description |
+|---|---|
+| S1 | Straight and level cruise |
+| S2 | Controlled climb |
+| S3 | Coordinated turn |
+| S4 | Combined maneuver |
+| S5 | Wind disturbance |
+| S6 | GNSS outage reference |
+| S7 | Simulated control failure |
+
+## Sensor models
+
+| Sensor | Measurements |
+|---|---|
+| GNSS | Position and velocity |
+| IMU | Accelerometer and gyroscope |
+| Magnetometer | Magnetic field |
+| Air data | True airspeed and dynamic pressure |
+
+The simulated measurement models include sensor noise, biases, drift and configurable additional corruption. Air-data measurements are available for analysis but are not fused into the navigation estimator.
+
+## State estimation
+
+The production estimator uses a 15-state Extended Kalman Filter (EKF) or Unscented Kalman Filter (UKF):
+
+- Position and velocity in the local North-East-Down (NED) frame.
+- Roll, pitch and yaw.
+- Accelerometer and gyroscope biases.
+
+Both estimation methods support forward reconstruction and offline smoothing. Weakly observable nuisance parameters are accounted for through consider-parameter uncertainty propagation. Sensor health monitoring provides diagnostic information about anomalous measurements and gating.
+
+Evaluation includes RMSE, NEES, NIS, covariance and uncertainty coverage. Independent-seed Monte Carlo and analytic validation tools are available in `ValidationLab/`.
+
+## Requirements
+
+- MATLAB R2024b with the Sensor Fusion and Tracking Toolbox and Statistics and Machine Learning Toolbox.
+- JSBSim 1.3.1 with the Cessna 172P (`c172p`) aircraft model.
+- Windows workstation with the required dependencies installed and configured.
+
+## Getting started
+
+1. Clone or download this repository.
+2. Open MATLAB and set the current folder to the repository root.
+3. Open [VYOMAYAN.m](VYOMAYAN.m) and select **Run**, or enter:
+
+   ```matlab
+   VYOMAYAN
+   ```
+
+4. Check **System → Readiness** to verify dependency availability.
+5. Use **Flight Generation** to create a flight, or **Library → Active** to load an available local result.
+
+Startup does not run a simulation. Numerical operations require explicit confirmation. Saved production data and local import datasets are not distributed with the Git repository, so existing records depend on the datasets available on the workstation.
+
+## Application modules
+
+| Module | Purpose |
+|---|---|
+| Home | Project overview and workflow guidance |
+| Flight Generation | Configure scenarios and generate flight and sensor data |
+| Sensor Analysis | Inspect sensor channels, sample availability and data quality |
+| Reconstruction | Preprocess data, run estimation and analyze reconstructed states |
+| Resilience | Study sensor outages, navigation modes and recovery |
+| Flight Laboratory | Replay flights, explore What-If scenarios, predict and compare trajectories |
+| Library | Find, load and inspect saved experiments |
+| System | Dependency readiness, activity history, documentation and limitations |
 
 ## MATLAB packages
 
 | Package | Responsibility |
 |---|---|
-| `+config` | Aircraft configuration constants (mass, inertia, aerodynamics) |
-| `+coordinates` | WGS-84, NED/ECEF/LLA, DCM and quaternion math |
-| `+dynamics` | 6-DOF equations of motion, atmosphere, gravity, propulsion, trim |
-| `+flightscenario` | Scenario definitions, control schedules, wind profiles, timelines |
-| `+groundtruthtelemetry` | JSBSim script/init/output build & run, truth conversion, termination |
-| `+noisemodels` | GNSS/IMU/magnetometer/airspeed noise & bias models, independent RNG streams |
-| `+sensormodels` | Ideal sensor generation (GNSS, IMU, magnetometer, air data) |
-| `+sensorsimulation` | Realistic sensor simulation and telemetry writing |
-| `+preprocessing` | Alignment, normalization, quality/outlier flags, contracts |
-| `+estimation` | EKF/UKF, state/measurement models, consider-parameter propagation, metrics, reporting |
-| `+resilience` | Block 11 matched navigation branches, outage and recovery monitoring, Monte Carlo experiments |
-| `+simulation` | Block 12 physical and navigation alternatives, combined events, prediction, saved flights and read-only export |
-| `+vyom/+ui` | Block 13 presentation and verified calls to existing APIs; logo in `assets/` |
+| `+config` | Aircraft configuration |
+| `+coordinates` | Coordinate transformations and attitude mathematics |
+| `+dynamics` | Flight dynamics, atmosphere and propulsion |
+| `+flightscenario` | Flight scenarios and control schedules |
+| `+groundtruthtelemetry` | JSBSim integration and ground-truth processing |
+| `+sensormodels`, `+noisemodels`, `+sensorsimulation` | Sensor measurements, noise and simulation |
+| `+preprocessing` | Measurement alignment and quality assessment |
+| `+estimation` | EKF/UKF reconstruction, smoothing and evaluation |
+| `+resilience` | Navigation outage and recovery analysis |
+| `+simulation` | Alternative flight simulation, prediction and comparison |
+| `+vyom/+ui` | VYOMAYAN graphical interface |
 
-## Alternative command and batch execution
+The command-line and programmatic workflow remains available through `RunFullPipeline.m`. See the [interface reference](docs/knowledge/INTERFACES.md) for API details.
 
-`RunFullPipeline.m` remains available unchanged for the original interactive menu and programmatic workflows. It is not required to launch VYOMAYAN.
+## Scientific limitations
 
-- **Interactive:** `RunFullPipeline` (no arguments) opens a Command-Window menu:
-  1 generate + full pipeline · 2 generate flight + sensors only · 3 preprocess an
-  existing run · 4 EKF+UKF on existing preprocessed data · 5 preprocess + estimate an
-  existing run · 6 view existing results and plots · 7 browse registered runs · 8–11 resilience GUI, browsing, loading and Monte Carlo ·
-  12 project information · 13 resilience archive · 14 flight lab · 15 lab with Library · 0 exit.
-  Select runs by number (no manual RunID typing); the menu returns after each operation.
+VYOMAYAN is **research software, not certified for flight navigation or safety-of-flight decisions**.
 
-- **Programmatic (batch/tests):** `RunFullPipeline(Options)` dispatches on
-  `Options.Operation` (`FullPipeline` default, `GenerateOnly`, `PreprocessExisting`,
-  `EstimateExisting`, `PreprocessAndEstimate`, `ViewResults`, `BrowseRuns`), plus
-  `ScenarioSelector`, `NoiseSeed`, `Corruption`, `ExperimentLabel`, `SkipEstimation`,
-  `RunID`, `PreprocessID`, `EstimationID`. Explicit batch operations do not prompt; GUI operations open windows.
-  `LaunchSimulationGUI` returns `App`; `BrowseSimulationExperiments` returns `App` and its linked `Library`.
-  `LoadSimulationExperiment` takes `ExperimentID` (immutable `B12_…`), verifies ancestry and returns `Experiment` without recomputation. See [all contracts](docs/knowledge/INTERFACES.md).
+- Navigation uses a local flat-Earth approximation within its documented modelling envelope.
+- Inertial bias observability is limited, and attitude-NEES inconsistency remains unresolved in the wind-disturbance scenario.
+- NEES and NIS samples from an individual flight are time-correlated; they are not independent statistical trials.
+- The timestep comparison retains an unresolved maximum discrepancy of **117.67455 m** at the initialization/trim reset.
+- Future prediction uses a reduced-order causal model, not a future JSBSim intervention simulation. The GUI forecast horizon is **0.1–5 seconds**, subject to the remaining recorded flight.
+- Monte Carlo empirical bounds are pointwise, not simultaneous confidence bands.
 
-```matlab
-cd('<project-root>'); addpath(pwd); addpath(fullfile(pwd,'production'));
-RunFullPipeline();                                        % interactive menu
-R = RunFullPipeline(struct('ScenarioSelector',5));         % full pipeline, scenario 5
-R = RunFullPipeline(struct('Operation','EstimateExisting', ...  % EKF+UKF only
-    'RunID','Run_...','PreprocessID','Run_...__PP_...'));
-```
+See [Known limitations](docs/knowledge/KNOWN_LIMITATIONS.md) and [Scientific validation](docs/knowledge/VALIDATION.md) for further details.
 
-The production estimator is the approved 15-state EKF/UKF only; unsupported augmented
-models are rejected clearly.
+## Documentation
 
-### Interactive Flight Simulation Laboratory
-
-Choose a registered flight or new scenario. Set span, noise seed and sensor severities in Settings; 0% means no additional Block 8 corruption, not necessarily noise-free. Load, play and pause after initialization. Physical What-If changes a command or wind; Navigation What-If changes measurements and reconstructs the flight with EKF, UKF or both. Combined applies both. Future Prediction propagates a forward estimate and covariance; compare against paired Monte Carlo results, not a safety guarantee.
-
-Open the Library to search, filter and sort. Confirm the loaded `SIMnnn` summary, not just the pending selection. Details gives the ID, hashes and ancestry. Each computed branch has a parent, root and immutable ID; failed numbers are never reassigned. For read-only consumption use `simulation.GetSimulationExport(id)` ([schema](docs/knowledge/BLOCK13_HANDOFF.md)).
-
-## Supported flight scenarios
-
-`1 StraightAndLevelCruise` - `2 ControlledClimb` - `3 CoordinatedTurn` - `4 CombinedManeuver` - `5 WindDisturbance` - `6 GPSOutageReference` - `7 SimulatedControlFailure` (registered in ScenarioConfig).
-
-## Four sensor categories
-
-1. **GNSS** - position + velocity (with Gauss-Markov position bias).
-2. **IMU** - accelerometer + gyroscope (turn-on bias, in-run bias random walk, scale factor).
-3. **Magnetometer** - magnetic field (WMM reference).
-4. **Air data** - true airspeed + dynamic pressure.
-
-## Estimator
-
-- **Production 15-state EKF and UKF** (identical measurement/covariance treatment): x = [pN pE pD, vN vE vD, roll pitch yaw, bax bay baz, bgx bgy bgz] - position, velocity, attitude, accelerometer biases, gyroscope biases. An optional 18-state model (GNSS-bias states) exists but is **not** the production default.
-- **Non-estimated consider-parameter uncertainty propagation:** weakly observable nuisance terms are propagated into the state covariance as *considered* uncertainty (not estimated as states), so reported covariance reflects their effect without the state-estimate ambiguity that estimating them would introduce.
-- **Sensor health monitoring** (SensorHealthMonitor, MonitorUpdate) flags anomalous measurements and gating. **Limitations:** it is a diagnostic aid - it detects and reports anomalies but is **not** a safety monitor and provides no operational guarantee.
-
-## Current validated performance and operating limitations
-
-Performance is validated statistically (block NEES, per-type NIS, sigma-coverage, RMSE) across the registered scenarios and independent-seed Monte Carlo; the authoritative numbers live in the run/estimation reports under `production/Estimation/` and the validation evidence (see the archive). Key operating limitations:
-
-- Consistency is reported from NEES/NIS statistics over **correlated** time samples; these are indicative of a single flight, not formal guarantees.
-- This is **research/validation** software: it is **not** certified and makes **no** operational or safety-of-flight claims.
-- Nominal Monte Carlo performance (fault-free) is reported separately from fault-scenario performance (corruption / GPS outage / control failure); the two are not interchangeable.
-- Weakly observable states (inertial biases) rely on consider-parameter propagation; their individual estimates are not directly observable from the sensor set.
-
-## Runtime output directory structure
-
-```
-production/
-  Runs/Run_<nnn>_<YYYYMMDD_HHMMSS>/      per-run ground truth + ideal/realistic sensors
-  Preprocessed/<RunID>/<PreprocessID>/   Block 9 aligned/normalized output
-  Estimation/<RunID>/<EstimationID>/     EKF/UKF results, reports, figures
-  Resilience/                            Block 11 experiments and handoffs
-  Simulation/                            experiment registry, category folders and derived indexes
-  WorkingRuns/                           in-progress runs (transient)
-  FailedRuns/                            failed runs (transient)
-  RunRegistry.json                       active run registry (metadata)
-```
-
-## Historical archive
-
-Keep `imports/Block11/` next to the source for verified Block 11 overlays. `temp/Block12Work/` is created on demand. Production data and local imports are not distributed via Git. The sibling `MAJOR_ARCHIVE/Simulation/` contains read-only historical results; `MAJOR_ARCHIVE/B12_Close/` contains recovery, verification and migration evidence. Do not redirect runtime reads to archived scratch folders.
-
-## ValidationLab
-
-`ValidationLab/` (BuildValidationRun, GenerateAnalyticGroundTruth, RunMonteCarlo) provides independent-seed Monte Carlo and analytic model-level validation driving the public estimation API. Dimension-agnostic (state count comes from EstimationConfig).
-
-## Project references
-
-The owner archived development files in the sibling `MAJOR_ARCHIVE/temp/` and `MAJOR_ARCHIVE/tests13/`. Neither is required at runtime. Administrative records belong in `MAJOR_ARCHIVE/B13_Close/`. See the [workstation architecture](docs/knowledge/BLOCK13_ARCHITECTURE.md), [knowledge map](docs/knowledge/INDEX.md) and [interactive mind map](docs/knowledge/visual/MAJOR_MINDMAP.html).
+- [VYOMAYAN user manual](docs/knowledge/BLOCK13_MANUAL.md)
+- [Flight Laboratory manual](docs/knowledge/BLOCK12_USER_MANUAL.md)
+- [State estimation methodology](docs/knowledge/STATE_ESTIMATION.md)
+- [Scientific validation](docs/knowledge/VALIDATION.md)
+- [Known limitations](docs/knowledge/KNOWN_LIMITATIONS.md)
