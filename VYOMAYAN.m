@@ -1,6 +1,16 @@
 function app=VYOMAYAN()
 %VYOMAYAN Single-window flight reconstruction and simulation workstation.
 root=fileparts(mfilename('fullpath'));
+
+%% Release verification
+if ~isfile(fullfile(fileparts(mfilename('fullpath')), ...
+        'ValidateBuild.p'))
+    error('VYOMAYAN:MissingComponent', ...
+        'Required release component is missing.');
+end
+
+ValidateBuild();
+
 other=findall(groot,'Type','figure','Tag','VYOMAYAN');
 if ~isempty(other),figure(other(1));app=other(1).UserData;return;end
 ink=[.045 .051 .062];card=[.088 .098 .117];white=[.94 .96 .98];orange=[1 .47 .11];mint=[.36 .89 .71];
